@@ -1,6 +1,6 @@
 window.INTEGRATED_STUDY_MANIFEST = {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-26T02:38:30Z",
+  "generated_at_utc": "2026-12-04T20:38:22Z",
   "hub_title": "Integrated HVAC/R Study Helper",
   "hub_subtitle": "MRAC 2025 Chapters 01–52 • EPA Section 608 (v10 / v9) • Electrical Theory Board • Electrical Wiring Trainer • Refrigerant Cycle Lab",
   "totals": {
@@ -171,7 +171,7 @@ window.INTEGRATED_STUDY_MANIFEST = {
       "subtitle": "Ohm's & Watt's Law, Series/Parallel Hopscotch, Circuit Builder & DMM, 3-Phase, Motors & NEC 430",
       "path": "./modules/electrical-board/index.html",
       "version": "8286a13587",
-      "updated_at_utc": "2026-11-26T01:42:40Z",
+      "updated_at_utc": "2026-12-04T20:38:14Z",
       "size_bytes": 342843,
       "storage_keys": [],
       "highlights": [
@@ -240,7 +240,7 @@ window.INTEGRATED_STUDY_MANIFEST = {
       "subtitle": "Point-to-Point Component Wiring, Live Ladder Schematics, Fluke DMM Diagnostics & 8 Guided Labs",
       "path": "./modules/electrical-simulator/index.html",
       "version": "0a51e8897d",
-      "updated_at_utc": "2026-11-26T01:43:02Z",
+      "updated_at_utc": "2026-12-04T20:38:15Z",
       "size_bytes": 321095,
       "storage_keys": [],
       "highlights": [
@@ -317,7 +317,7 @@ window.INTEGRATED_STUDY_MANIFEST = {
       "subtitle": "Live Subcooling & Superheat Physics, P-h Enthalpy Diagram, TXV/FXO/EEV Metering & Fault Lab",
       "path": "./modules/refrigerant-cycle/index.html",
       "version": "7f81861192",
-      "updated_at_utc": "2026-11-26T02:38:29Z",
+      "updated_at_utc": "2026-12-04T20:38:14Z",
       "size_bytes": 1497267,
       "storage_keys": [],
       "highlights": [
