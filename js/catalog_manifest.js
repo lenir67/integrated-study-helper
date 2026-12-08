@@ -1,6 +1,6 @@
 window.INTEGRATED_STUDY_MANIFEST = {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T02:23:43Z",
+  "generated_at_utc": "2026-12-08T02:26:37Z",
   "hub_title": "Integrated HVAC/R Study Helper",
   "hub_subtitle": "MRAC 2025 Chapters 01–52 • EPA Section 608 (v10 / v9) • Electrical Theory Board • Electrical Wiring Trainer • Refrigerant Cycle Lab",
   "totals": {
@@ -413,9 +413,9 @@ window.INTEGRATED_STUDY_MANIFEST = {
         "6 second popup"
       ],
       "handout": {
-        "title": "Year 1 Semester 1 Student Interactive Worksheet (Answer-Free)",
+        "title": "Year 1 Semester 1 Printable Study Guide Handout (Blank Lines)",
         "path": "./modules/exams/year1_semester1_handout.html",
-        "version": "775ddea4e2"
+        "version": "4ac35bc891"
       }
     }
   ],

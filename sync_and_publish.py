@@ -129,7 +129,7 @@ EXAM_GUIDE_SPECS: List[Dict[str, Any]] = [
         "dest_rel": "modules/exams/year1_semester1_exam.html",
         "handout_src_path": SEMESTER1_EXAM_DIR / "Semester1_Study_Guide_Student_Interactive_No_Key.html",
         "handout_dest_rel": "modules/exams/year1_semester1_handout.html",
-        "handout_title": "Year 1 Semester 1 Student Interactive Worksheet (Answer-Free)",
+        "handout_title": "Year 1 Semester 1 Printable Study Guide Handout (Blank Lines)",
         "storage_key": "mrac_sem1_match_study_v1",
         "study_item_count": 50,
         "exam_question_count": 30,

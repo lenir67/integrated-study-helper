@@ -1233,7 +1233,7 @@
       const pct = studyTotal > 0 ? Math.min(100, Math.max(0, Math.round((masteredCount / studyTotal) * 100))) : 0;
 
       const handoutBtn = ex.handout
-        ? '<button type="button" class="btn-secondary" data-nav-id="' + escapeHtml(ex.id) + '" data-nav-query="handout=1" title="Open Student Worksheet: ' + escapeHtml(ex.handout.title || 'Student Worksheet') + '">📄 Worksheet</button>'
+        ? '<button type="button" class="btn-secondary" data-nav-id="' + escapeHtml(ex.id) + '" data-nav-query="handout=1" title="Open Printable Handout: ' + escapeHtml(ex.handout.title || 'Printable Handout') + '">📄 Printable Handout</button>'
         : '';
 
       return (
