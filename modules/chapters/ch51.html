@@ -2290,6 +2290,144 @@ button.note-blank.flash-wrong {
   color: #94a3b8;
 }
 
+/* === UNIFIED 6-SECOND FIELD KNOWLEDGE POPUP === */
+.insight-dialog {
+  max-width: 660px;
+  border: 2px solid rgba(16, 185, 129, 0.58);
+}
+
+.insight-head-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.insight-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.insight-title {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fbbf24;
+}
+
+.insight-takeaway {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.insight-ans-pill {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  padding: 0 6px;
+  border-radius: 5px;
+  font-weight: 800;
+}
+
+.insight-card {
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.54;
+  color: #e2e8f0;
+}
+
+.insight-card.why {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-left: 4px solid var(--cyan);
+}
+
+.insight-card.vocab {
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-left: 4px solid #818cf8;
+}
+
+.insight-card.trap {
+  background: rgba(245, 158, 11, 0.11);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-left: 4px solid var(--amber);
+}
+
+.insight-card-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.insight-card.why .insight-card-lbl { color: #7dd3fc; }
+.insight-card.vocab .insight-card-lbl { color: #a5b4fc; }
+.insight-card.trap .insight-card-lbl { color: #fcd34d; }
+
+.insight-source {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.insight-lock-wrap {
+  margin: 14px 0 11px 0;
+}
+
+.insight-lock-track {
+  height: 9px;
+  background: #020617;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.insight-lock-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--emerald));
+  transition: width 0.08s linear;
+}
+
+.insight-continue-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.insight-continue-btn:disabled {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #475569;
+  cursor: not-allowed;
+}
+
+.insight-continue-btn:not(:disabled) {
+  background: var(--emerald);
+  color: #052e16;
+}
+
 /* === TOASTS & CONFETTI === */
 .toast-stack {
   position: fixed;
@@ -2621,6 +2759,7 @@ button.note-blank.flash-wrong {
   .card-choice-grid,
   .note-context-btn,
   #context-quote-modal,
+  #answer-insight-modal,
   #figures-drawer-modal,
   .badge,
   .badge.epa608-badge {
@@ -3197,9 +3336,34 @@ html.theme-light .sandbox-modal-textarea {
   border-color: var(--border);
 }
 html.theme-light .context-quote-excerpt,
-html.theme-light .context-quote-figure {
+html.theme-light .context-quote-figure,
+html.theme-light .insight-takeaway {
   background: #f8fafc;
   color: #0f172a;
+}
+html.theme-light .insight-title {
+  color: #0f172a;
+}
+html.theme-light .insight-ans-pill {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #10b981;
+}
+html.theme-light .insight-card {
+  color: #1e293b;
+}
+html.theme-light .insight-card.why .insight-card-lbl { color: #0369a1; }
+html.theme-light .insight-card.vocab .insight-card-lbl { color: #4338ca; }
+html.theme-light .insight-card.trap .insight-card-lbl { color: #b45309; }
+html.theme-light .insight-source { color: #475569; }
+html.theme-light .insight-lock-track {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+html.theme-light .insight-continue-btn:disabled {
+  background: #e2e8f0;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 html.theme-light .tg1-select,
 html.theme-light .tg1-btn,
@@ -5894,6 +6058,37 @@ html.theme-light .tg2-alert-bar.is-warn {
       <blockquote class="context-quote-excerpt" id="context-quote-body"></blockquote>
       <div class="context-quote-figure hidden" id="context-quote-figure"></div>
       <div class="context-quote-hint">Read the chapter excerpt above, then choose the matching term from the Scrambled Word List.</div>
+    </div>
+  </div>
+  <div id="answer-insight-modal" class="modal-backdrop context-quote-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="insight-modal-title">
+    <div class="context-quote-dialog insight-dialog">
+      <div class="insight-head-badges">
+        <div class="insight-badge-group">
+          <span class="badge emerald" id="insight-status-badge">✅ Correct!</span>
+          <span class="badge cyan" id="insight-meta-badge"></span>
+          <span class="badge epa608-badge hidden" id="insight-epa-badge"></span>
+        </div>
+      </div>
+      <h2 class="insight-title" id="insight-modal-title"></h2>
+      <div class="insight-takeaway" id="insight-takeaway"></div>
+      <div class="insight-card why hidden" id="insight-body-card">
+        <div class="insight-card-lbl" id="insight-body-lbl">📖 Textbook Context &amp; Field Takeaway</div>
+        <div id="insight-body-text"></div>
+        <div class="insight-source hidden" id="insight-source-text"></div>
+      </div>
+      <div class="insight-card vocab hidden" id="insight-vocab-card">
+        <div class="insight-card-lbl">📘 Key Term Definition</div>
+        <div id="insight-vocab-text"></div>
+      </div>
+      <div class="insight-card trap hidden" id="insight-trap-card">
+        <div class="insight-card-lbl">⚠️ Watch Out / Exam Trap</div>
+        <div id="insight-trap-text"></div>
+      </div>
+      <div class="context-quote-figure hidden" id="insight-figure-wrap"></div>
+      <div class="insight-lock-wrap">
+        <div class="insight-lock-track"><div class="insight-lock-fill" id="insight-lock-fill"></div></div>
+      </div>
+      <button type="button" class="insight-continue-btn" id="insight-continue-btn" disabled>⏳ Read &amp; Review — Continue in 6s...</button>
     </div>
   </div>
   <div id="figures-drawer-modal" class="modal-backdrop context-quote-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="figures-modal-title">
@@ -13326,6 +13521,22 @@ window.ARENA_MODES = window.ARENA_MODES || {};
             cardFlipped = true;
             renderFilterBar();
             renderFlipCards();
+            openAnswerInsightModal({
+              statusLabel: "✅ Card Unlocked!",
+              metaLabel: sectionLabel(card.section_id),
+              title: card.back || card.guided_blank || "Concept Mastered",
+              takeawayHtml: buildFilledNoteTakeawayHtml(card),
+              contextQuote: card.context_quote,
+              contextSource: card.context_source,
+              explanation: card.explanation || card.detail,
+              trapNote: card.trap_note,
+              vocab: findRelatedVocab([card.back, card.guided_blank, card.term]),
+              imageUri: resolveItemImageUri(card),
+              imageCaption: resolveItemImageCaption(card),
+              isEpa608: Boolean(card.is_epa_608),
+              epaCategory: card.epa_608_category,
+              epaTopic: card.epa_608_topic
+            });
           } else {
             window.playSound("wrong");
             everWrongCardIds[card.id] = true;
@@ -13605,6 +13816,24 @@ window.ARENA_MODES = window.ARENA_MODES || {};
       }
       renderFilterBar();
       renderGuidedNotes();
+      if (allNoteSolved) {
+        openAnswerInsightModal({
+          statusLabel: "✅ Study Guide #" + String(meta.note.num || "") + " Complete!",
+          metaLabel: sectionLabel(meta.note.section_id),
+          title: meta.expectedAnswer || meta.note.back || ("Item #" + String(meta.note.num || "")),
+          takeawayHtml: buildFilledNoteTakeawayHtml(meta.note),
+          contextQuote: meta.note.context_quote,
+          contextSource: meta.note.context_source,
+          explanation: meta.note.explanation || meta.note.detail,
+          trapNote: meta.note.trap_note,
+          vocab: findRelatedVocab([meta.expectedAnswer, meta.note.back, meta.note.guided_blank]),
+          imageUri: resolveItemImageUri(meta.note),
+          imageCaption: resolveItemImageCaption(meta.note),
+          isEpa608: Boolean(meta.note.is_epa_608),
+          epaCategory: meta.note.epa_608_category,
+          epaTopic: meta.note.epa_608_topic
+        });
+      }
     } else {
       window.playSound("wrong");
       if (!wrongAttemptsByBlank[bKey]) wrongAttemptsByBlank[bKey] = Object.create(null);
@@ -14649,6 +14878,7 @@ window.ARENA_MODES = window.ARENA_MODES || {};
     elapsedSec: 0,
     timerId: null,
     started: false,
+    paused: false,
     cleared: false
   };
 
@@ -14700,6 +14930,7 @@ window.ARENA_MODES = window.ARENA_MODES || {};
     matchState.streak = 0;
     matchState.elapsedSec = 0;
     matchState.started = false;
+    matchState.paused = false;
     matchState.cleared = false;
   }
 
@@ -14707,6 +14938,7 @@ window.ARENA_MODES = window.ARENA_MODES || {};
     if (matchState.started || matchState.cleared) return;
     matchState.started = true;
     matchState.timerId = window.setInterval(function () {
+      if (matchState.paused || insightPopupOpen) return;
       matchState.elapsedSec++;
       const el = document.getElementById("match-timer-val");
       if (el) el.textContent = "⏱️ " + formatSec(matchState.elapsedSec);
@@ -14869,7 +15101,29 @@ window.ARENA_MODES = window.ARENA_MODES || {};
         } else {
           window.playSound("correct");
         }
+        const matchedPair = matchState.pairs.find(function (p) { return p.id === matchedPairId; }) ||
+          matchPairs.find(function (p) { return p.id === matchedPairId; });
         renderMatchUp(true);
+        if (matchedPair) {
+          const linkedNote = findRelatedStudyItem([matchedPair.term, matchedPair.definition], matchedPair.section_id);
+          const relVocab = findRelatedVocab([matchedPair.term]);
+          openAnswerInsightModal({
+            statusLabel: "✅ Match Verified!",
+            metaLabel: matchedPair.section_id ? sectionLabel(matchedPair.section_id) : "Term Match-Up",
+            title: matchedPair.term,
+            takeawayHtml: escHtml(matchedPair.definition),
+            contextQuote: linkedNote && linkedNote.context_quote,
+            contextSource: linkedNote && linkedNote.context_source,
+            explanation: linkedNote && (linkedNote.explanation || linkedNote.detail),
+            trapNote: linkedNote && linkedNote.trap_note,
+            vocab: relVocab,
+            imageUri: linkedNote ? resolveItemImageUri(linkedNote) : "",
+            imageCaption: linkedNote ? resolveItemImageCaption(linkedNote) : "",
+            isEpa608: Boolean(matchedPair.is_epa_608 || (linkedNote && linkedNote.is_epa_608)),
+            epaCategory: matchedPair.epa_608_category || (linkedNote && linkedNote.epa_608_category),
+            epaTopic: matchedPair.epa_608_topic || (linkedNote && linkedNote.epa_608_topic)
+          });
+        }
       } else {
         window.playSound("wrong");
         matchState.streak = 0;
@@ -14891,6 +15145,7 @@ window.ARENA_MODES = window.ARENA_MODES || {};
 
     host.querySelectorAll("[data-term-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (insightPopupOpen) return;
         startMatchTimerIfNeeded();
         window.playSound("click");
         const id = btn.getAttribute("data-term-id");
@@ -14902,6 +15157,7 @@ window.ARENA_MODES = window.ARENA_MODES || {};
 
     host.querySelectorAll("[data-def-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (insightPopupOpen) return;
         startMatchTimerIfNeeded();
         window.playSound("click");
         const id = btn.getAttribute("data-def-id");
@@ -15075,6 +15331,23 @@ window.ARENA_MODES = window.ARENA_MODES || {};
             window.awardXP(15, "Analyzed field scenario");
           }
           renderScenariosAndLabs();
+          const solvedSc = criticalThinking.find(function (c) { return c.id === scId; });
+          if (solvedSc) {
+            openAnswerInsightModal({
+              statusLabel: "✅ Field Scenario Solved!",
+              metaLabel: sectionLabel(solvedSc.section_id),
+              title: solvedSc.title || "Field Diagnosis",
+              takeawayHtml: escHtml(solvedSc.prompt),
+              bodyLabel: "🔧 Field Tech Analysis",
+              explanation: solvedSc.analysis,
+              vocab: findRelatedVocab([solvedSc.title]),
+              imageUri: resolveItemImageUri(solvedSc),
+              imageCaption: resolveItemImageCaption(solvedSc),
+              isEpa608: Boolean(solvedSc.is_epa_608),
+              epaCategory: solvedSc.epa_608_category,
+              epaTopic: solvedSc.epa_608_topic
+            });
+          }
         } else {
           window.playSound("wrong");
           everWrongScenarioIds[scId] = true;
@@ -15692,6 +15965,30 @@ window.ARENA_MODES = window.ARENA_MODES || {};
       }
     }
     renderSoloQuestion();
+    if (isCorrect && q && picked) {
+      const qPromptText = q.question || q.prompt || "";
+      const linked = findRelatedStudyItem([picked.text, qPromptText], q.section_id);
+      const relVocab = findRelatedVocab([picked.text]);
+      const richQExp = !isGenericExplanation(q.explanation) ? q.explanation : "";
+      const linkedCtx = linked && linked.context_quote ? linked.context_quote : "";
+      const linkedExp = linked && !isGenericExplanation(linked.explanation || linked.detail) ? (linked.explanation || linked.detail) : "";
+      openAnswerInsightModal({
+        statusLabel: "✅ Right On Target!",
+        metaLabel: sectionLabel(q.section_id),
+        title: picked.text,
+        takeawayHtml: escHtml(qPromptText) + '<br><span class="insight-ans-pill">' + escHtml(picked.text) + '</span>',
+        contextQuote: linkedCtx || (!richQExp && linkedExp ? linkedExp : ""),
+        contextSource: linked && linked.context_source,
+        explanation: richQExp,
+        trapNote: q.trap_note || (linked && linked.trap_note),
+        vocab: relVocab,
+        imageUri: resolveItemImageUri(q) || (linked ? resolveItemImageUri(linked) : ""),
+        imageCaption: resolveItemImageCaption(q) || (linked ? resolveItemImageCaption(linked) : ""),
+        isEpa608: Boolean(q.is_epa_608 || (linked && linked.is_epa_608)),
+        epaCategory: q.epa_608_category || (linked && linked.epa_608_category),
+        epaTopic: q.epa_608_topic || (linked && linked.epa_608_topic)
+      });
+    }
   }
 
   function advanceSoloOrCrate() {
@@ -16111,6 +16408,274 @@ window.ARENA_MODES = window.ARENA_MODES || {};
     }
   }
 
+  // === UNIFIED 6-SECOND FIELD KNOWLEDGE POPUP ===
+  const ANSWER_INSIGHT_LOCK_MS = 6000;
+  let insightPopupOpen = false;
+  let insightLockedUntil = 0;
+  let insightTickHandle = null;
+  let insightUnlockChimed = false;
+
+  function isGenericExplanation(str) {
+    const s = String(str || "").trim();
+    return !s || /^verified answer\s*:/i.test(s);
+  }
+
+  function findRelatedVocab(candidates) {
+    if (!Array.isArray(vocabList) || vocabList.length === 0) return null;
+    const norms = (candidates || []).map(normTerm).filter(Boolean);
+    if (norms.length === 0) return null;
+    for (let i = 0; i < norms.length; i++) {
+      const exact = vocabList.find(function (v) { return normTerm(v.term) === norms[i]; });
+      if (exact) return exact;
+    }
+    for (let i = 0; i < norms.length; i++) {
+      const n = norms[i];
+      if (n.length < 4) continue;
+      const partial = vocabList.find(function (v) {
+        const vt = normTerm(v.term);
+        return vt.length >= 4 && (vt.indexOf(n) !== -1 || n.indexOf(vt) !== -1);
+      });
+      if (partial) return partial;
+    }
+    return null;
+  }
+
+  function findRelatedStudyItem(hintTerms, secId) {
+    if (!Array.isArray(guidedNotes) || guidedNotes.length === 0) return null;
+    const norms = (hintTerms || []).map(normTerm).filter(Boolean);
+    if (norms.length === 0) return null;
+    const secStr = secId ? String(secId) : "";
+    let best = null;
+    let bestScore = 0;
+    for (let i = 0; i < guidedNotes.length; i++) {
+      const n = guidedNotes[i];
+      const blankN = normTerm(n.guided_blank);
+      const backN = normTerm(n.back);
+      const frontN = normTerm(n.front);
+      let score = 0;
+      for (let j = 0; j < norms.length; j++) {
+        const h = norms[j];
+        if (!h) continue;
+        if ((blankN && blankN === h) || (backN && backN === h)) {
+          score += 10;
+        } else if (h.length >= 4 && ((blankN && blankN.indexOf(h) !== -1) || (backN && backN.indexOf(h) !== -1))) {
+          score += 5;
+        } else if (h.length >= 12 && frontN && frontN.indexOf(h) !== -1) {
+          score += 4;
+        }
+      }
+      if (score > 0 && secStr && String(n.section_id || "") === secStr) {
+        score += 3;
+      }
+      if (score > bestScore && ((n.context_quote && n.context_quote.trim()) || !isGenericExplanation(n.explanation || n.detail))) {
+        bestScore = score;
+        best = n;
+      }
+    }
+    return best;
+  }
+
+  function buildFilledNoteTakeawayHtml(note) {
+    if (!note) return "";
+    if (Array.isArray(note.parsedSegs) && note.parsedSegs.length > 0) {
+      return note.parsedSegs.map(function (seg) {
+        return seg.blank
+          ? '<span class="insight-ans-pill">' + escHtml(seg.text) + "</span>"
+          : escHtml(seg.text);
+      }).join("");
+    }
+    const frontTxt = String(note.front || "").trim();
+    const backTxt = String(note.back || note.guided_blank || "").trim();
+    if (frontTxt.indexOf("[?]") !== -1 && backTxt) {
+      const idx = frontTxt.indexOf("[?]");
+      return escHtml(frontTxt.slice(0, idx)) +
+        '<span class="insight-ans-pill">' + escHtml(backTxt) + "</span>" +
+        escHtml(frontTxt.slice(idx + 3));
+    }
+    if (frontTxt && backTxt) {
+      return escHtml(frontTxt) + '<br><span class="insight-ans-pill">' + escHtml(backTxt) + "</span>";
+    }
+    return escHtml(frontTxt || backTxt);
+  }
+
+  function openAnswerInsightModal(info) {
+    const modal = document.getElementById("answer-insight-modal");
+    if (!modal || !info) return;
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+
+    insightPopupOpen = true;
+    matchState.paused = true;
+    insightUnlockChimed = false;
+    const startedAt = performance.now();
+    insightLockedUntil = startedAt + ANSWER_INSIGHT_LOCK_MS;
+
+    const statusBadge = document.getElementById("insight-status-badge");
+    const metaBadge = document.getElementById("insight-meta-badge");
+    const epaBadge = document.getElementById("insight-epa-badge");
+    const titleEl = document.getElementById("insight-modal-title");
+    const takeawayEl = document.getElementById("insight-takeaway");
+    const bodyCard = document.getElementById("insight-body-card");
+    const bodyLbl = document.getElementById("insight-body-lbl");
+    const bodyTextEl = document.getElementById("insight-body-text");
+    const sourceEl = document.getElementById("insight-source-text");
+    const vocabCard = document.getElementById("insight-vocab-card");
+    const vocabTextEl = document.getElementById("insight-vocab-text");
+    const trapCard = document.getElementById("insight-trap-card");
+    const trapTextEl = document.getElementById("insight-trap-text");
+    const figWrapEl = document.getElementById("insight-figure-wrap");
+    const fillEl = document.getElementById("insight-lock-fill");
+    const continueBtn = document.getElementById("insight-continue-btn");
+
+    if (statusBadge) statusBadge.textContent = info.statusLabel || "✅ Correct!";
+    if (metaBadge) {
+      const mTxt = String(info.metaLabel || "").trim();
+      metaBadge.textContent = mTxt;
+      metaBadge.classList.toggle("hidden", !mTxt);
+    }
+    if (epaBadge) {
+      if (info.isEpa608) {
+        const epaCat = info.epaCategory ? ("🌿 EPA 608 • " + String(info.epaCategory)) : "🌿 EPA 608";
+        epaBadge.textContent = info.epaTopic ? (epaCat + " — " + String(info.epaTopic)) : epaCat;
+        epaBadge.classList.remove("hidden");
+      } else {
+        epaBadge.textContent = "";
+        epaBadge.classList.add("hidden");
+      }
+    }
+    if (titleEl) titleEl.textContent = String(info.title || "Concept Verified");
+    if (takeawayEl) {
+      takeawayEl.innerHTML = info.takeawayHtml || escHtml(info.takeawayText || info.title || "");
+    }
+
+    const bodyParts = [];
+    const ctxText = String(info.contextQuote || "").trim();
+    const expText = !isGenericExplanation(info.explanation) ? String(info.explanation).trim() : "";
+    if (expText) bodyParts.push(expText);
+    if (ctxText && normTerm(ctxText) !== normTerm(expText)) {
+      bodyParts.push(ctxText);
+    }
+    if (bodyCard && bodyTextEl) {
+      if (bodyParts.length > 0) {
+        if (bodyLbl) {
+          bodyLbl.textContent = info.bodyLabel || (ctxText ? "📖 Textbook Context & Field Insight" : "🔧 Field Tech Explanation");
+        }
+        bodyTextEl.textContent = bodyParts.join(" — ");
+        if (sourceEl) {
+          const srcTxt = String(info.contextSource || "").trim();
+          sourceEl.textContent = srcTxt ? ("Source: " + srcTxt) : "";
+          sourceEl.classList.toggle("hidden", !srcTxt);
+        }
+        bodyCard.classList.remove("hidden");
+      } else {
+        bodyTextEl.textContent = "";
+        if (sourceEl) sourceEl.classList.add("hidden");
+        bodyCard.classList.add("hidden");
+      }
+    }
+
+    if (vocabCard && vocabTextEl) {
+      const vObj = info.vocab;
+      if (vObj && vObj.definition && normTerm(vObj.definition) !== normTerm(ctxText)) {
+        const pgTxt = Number(vObj.page) > 0 ? (" (p. " + vObj.page + ")") : "";
+        vocabTextEl.innerHTML = "<strong>" + escHtml(vObj.term) + escHtml(pgTxt) + ":</strong> " + escHtml(vObj.definition);
+        vocabCard.classList.remove("hidden");
+      } else {
+        vocabTextEl.innerHTML = "";
+        vocabCard.classList.add("hidden");
+      }
+    }
+
+    if (trapCard && trapTextEl) {
+      const tTxt = String(info.trapNote || "").trim();
+      if (tTxt) {
+        trapTextEl.textContent = tTxt;
+        trapCard.classList.remove("hidden");
+      } else {
+        trapTextEl.textContent = "";
+        trapCard.classList.add("hidden");
+      }
+    }
+
+    if (figWrapEl) {
+      const figUri = String(info.imageUri || "").trim();
+      const figCap = String(info.imageCaption || "").trim();
+      if (figUri) {
+        figWrapEl.innerHTML =
+          '<img class="note-diagram-img" src="' + escHtml(figUri) + '" alt="' + escHtml(figCap || "Reference diagram") + '">' +
+          (figCap ? '<div class="note-diagram-caption">' + escHtml(figCap) + "</div>" : "");
+        const figImg = figWrapEl.querySelector("img.note-diagram-img");
+        if (figImg) {
+          figImg.addEventListener("click", function () {
+            openDiagramLightbox(figImg);
+          });
+        }
+        figWrapEl.classList.remove("hidden");
+      } else {
+        figWrapEl.innerHTML = "";
+        figWrapEl.classList.add("hidden");
+      }
+    }
+
+    function updateInsightLock() {
+      const now = performance.now();
+      const elapsed = now - startedAt;
+      const remainingMs = Math.max(0, insightLockedUntil - now);
+      if (fillEl) {
+        fillEl.style.width = Math.min(100, (elapsed / ANSWER_INSIGHT_LOCK_MS) * 100).toFixed(1) + "%";
+      }
+      if (continueBtn) {
+        if (remainingMs > 0) {
+          const secsLeft = Math.ceil(remainingMs / 1000);
+          continueBtn.disabled = true;
+          continueBtn.textContent = "⏳ Read & Review — Continue in " + secsLeft + "s...";
+        } else {
+          continueBtn.disabled = false;
+          continueBtn.textContent = "✅ Got It — Continue";
+          if (!insightUnlockChimed) {
+            insightUnlockChimed = true;
+            window.playSound("click");
+          }
+          if (insightTickHandle) {
+            window.clearInterval(insightTickHandle);
+            insightTickHandle = null;
+          }
+        }
+      }
+    }
+
+    if (insightTickHandle) window.clearInterval(insightTickHandle);
+    updateInsightLock();
+    insightTickHandle = window.setInterval(updateInsightLock, 80);
+    modal.classList.remove("hidden");
+  }
+
+  function closeAnswerInsightModal() {
+    if (!insightPopupOpen || performance.now() < insightLockedUntil) return;
+    if (insightTickHandle) {
+      window.clearInterval(insightTickHandle);
+      insightTickHandle = null;
+    }
+    insightPopupOpen = false;
+    matchState.paused = false;
+    const modal = document.getElementById("answer-insight-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  const insightContinueBtn = document.getElementById("insight-continue-btn");
+  if (insightContinueBtn) {
+    insightContinueBtn.addEventListener("click", closeAnswerInsightModal);
+  }
+  const insightBackdrop = document.getElementById("answer-insight-modal");
+  if (insightBackdrop) {
+    insightBackdrop.addEventListener("click", function (e) {
+      if (e && e.target === insightBackdrop && performance.now() >= insightLockedUntil) {
+        closeAnswerInsightModal();
+      }
+    });
+  }
+
   // === REFERENCE FIGURES DRAWER MODAL ===
   function openFiguresModal() {
     const figs = getValidFiguresList();
@@ -16500,6 +17065,15 @@ window.ARENA_MODES = window.ARENA_MODES || {};
       if (e.key === "Escape" || e.key === "Esc") {
         e.preventDefault();
         closeDiagramLightbox();
+      }
+      return;
+    }
+    if (insightPopupOpen) {
+      if (e.key === "Escape" || e.key === "Esc" || e.key === "Enter" || e.code === "Space" || e.key === " ") {
+        e.preventDefault();
+        if ((e.key === "Enter" || e.code === "Space" || e.key === " ") && performance.now() >= insightLockedUntil) {
+          closeAnswerInsightModal();
+        }
       }
       return;
     }
