@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T02:42:56Z",
+  "generated_at_utc": "2026-12-08T14:24:43Z",
   "hub_title": "Integrated HVAC/R Study Helper",
   "hub_subtitle": "MRAC 2025 Chapters 01–52 • EPA Section 608 (v10 / v9) • Electrical Theory Board • Electrical Wiring Trainer • Refrigerant Cycle Lab",
   "totals": {
-    "total_modules": 57,
+    "total_modules": 58,
     "chapter_count": 52,
-    "exam_guide_count": 1,
+    "exam_guide_count": 2,
     "handout_count": 1,
     "total_exam_questions": 2127,
     "total_study_items": 2566,
@@ -416,6 +416,47 @@
         "title": "Year 1 Semester 1 Printable Study Guide Handout (Blank Lines)",
         "path": "./modules/exams/year1_semester1_handout.html",
         "version": "4ac35bc891"
+      }
+    },
+    {
+      "id": "year2-semester1-epa608-exam",
+      "term_badge": "Year 2 • Semester 1",
+      "chapters_covered": "EPA 608 Core + Type I–III",
+      "title": "Year 2 EPA Section 608 Final Exam Study Guide & Matching Game",
+      "subtitle": "50 highest-impact ESCO v10 EPA 608 topics (Core, Type I, Type II, Type III) paired with the 30-question Final Exam • Mandatory 6-second Field Tech Knowledge Popups",
+      "path": "./modules/exams/year2_epa608_exam.html",
+      "version": "826f0b3c28",
+      "updated_at_utc": "2026-12-08T14:21:38Z",
+      "size_bytes": 129794,
+      "storage_key": "mrac_yr2_epa608_match_study_v1",
+      "study_item_count": 50,
+      "exam_question_count": 30,
+      "unit_count": 4,
+      "popup_lock_sec": 6,
+      "epa_608_count": 50,
+      "keywords": [
+        "year 2",
+        "epa 608",
+        "universal",
+        "core",
+        "type i",
+        "type ii",
+        "type iii",
+        "a2l",
+        "aim act",
+        "r-454b",
+        "r-32",
+        "r-1233zd",
+        "recovery",
+        "evacuation",
+        "leak repair",
+        "matching game",
+        "6 second popup"
+      ],
+      "handout": {
+        "title": "Year 2 EPA 608 Printable Study Guide Handout (Blank Lines)",
+        "path": "./modules/exams/year2_epa608_handout.html",
+        "version": "987eaa9c0a"
       }
     }
   ],

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 2 EPA Section 608 Final Exam Study Guide — Printable Handout</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --border: #d1d5db;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.52;
+      font-size: 10pt;
+    }
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 14px auto;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .toolbar-title { font-weight: 600; font-size: 14px; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn.secondary { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+    .page {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background: #fff;
+      padding: 0.45in 0.55in;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border-radius: 4px;
+    }
+    .header-box {
+      border-bottom: 2.5px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .course-tag {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 { font-size: 14.5pt; margin: 0 0 8px 0; color: #0f172a; }
+    .student-meta {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 14px;
+      font-size: 9.8pt;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .meta-line {
+      border-bottom: 1px solid #374151;
+      display: inline-block;
+      width: 72%;
+      height: 15px;
+    }
+    .directions {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 7px 11px;
+      font-size: 9.2pt;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+    h2 {
+      font-size: 10.5pt;
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 4px 9px;
+      margin: 12px 0 7px 0;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      break-after: avoid;
+    }
+    ol.questions { margin: 0; padding-left: 24px; }
+    ol.questions li { margin-bottom: 7px; padding-left: 4px; break-inside: avoid; }
+    .blank {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 1.5px solid #111827;
+      padding: 0 4px;
+      line-height: 1.15;
+    }
+    .blank.short { min-width: 76px; }
+    .blank.long { min-width: 185px; }
+    table.match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 9.2pt;
+    }
+    table.match-table th, table.match-table td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      vertical-align: top;
+    }
+    table.match-table th { background: #f1f5f9; text-align: left; font-weight: 700; }
+    table.match-table tr { break-inside: avoid; }
+    .match-blank {
+      display: inline-block;
+      width: 34px;
+      border-bottom: 1.5px solid #111827;
+    }
+    .word-bank {
+      margin-top: 14px;
+      border: 1.5px dashed #64748b;
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #fafafa;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    .word-bank-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+    }
+    .word-bank-items { line-height: 1.55; color: #334155; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .page { box-shadow: none; padding: 0.3in 0.42in; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">Printable Student Study Guide Handout — Year 2 EPA Section 608 (Core, Type I–III)</div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn secondary" onclick="var wb=document.getElementById('wordBankBox');wb.style.display=wb.style.display==='none'?'block':'none'">Toggle Word Bank</button>
+      <button type="button" class="btn" onclick="window.print()">Print / Save Handout as PDF</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="header-box">
+      <div class="course-tag">EPA Section 608 Universal Certification (ESCO 10th Ed. v10) • Year 2 Semester 1 Final Review</div>
+      <h1>Year 2 EPA Section 608 Final Exam Study Guide (50 Core EPA 608 Topics)</h1>
+      <div class="student-meta">
+        <div>Name: <span class="meta-line"></span></div>
+        <div>Date: <span class="meta-line"></span></div>
+        <div>Block: <span class="meta-line"></span></div>
+      </div>
+    </div>
+    <div class="directions">
+      <strong>Directions:</strong> Fill in each blank across Units 1–4 (<strong>#1–50</strong>) and complete the <strong>Part 5 Core EPA 608 Terminology Match-Up (A–J)</strong> to prepare for the 30-question Final Exam.
+    </div>
+    <h2>Unit 1: Core — Clean Air Act, AIM Act, Safety Classes &amp; Cylinders (#1–#16)</h2>
+    <ol class="questions" start="1">
+      <li>When properly fitted with low-loss shutoffs, a tiny puff of refrigerant escaping during hose disconnect is permitted under EPA rules as a <span class="blank long">&nbsp;</span>.</li>
+      <li>EPA recovery evacuation targets are expressed in psig or <span class="blank long">&nbsp;</span>, whereas deep pump dehydration before recharging is measured in <span class="blank short">&nbsp;</span>.</li>
+      <li>UV sunlight liberates free chlorine atoms from CFCs/HCFCs to break down O3 molecules into breathable oxygen (O2) and <span class="blank long">&nbsp;</span>.</li>
+      <li>EPA indices assign an Ozone Depletion Potential (ODP) benchmark of 1.0 to R-11 and a Global Warming Potential (GWP) baseline of 1.0 to <span class="blank">&nbsp;</span>.</li>
+      <li>Subsection (h) of the federal <span class="blank">&nbsp;</span> enforces leak-repair and reclamation mandates for HFC refrigerants and substitutes carrying a <span class="blank">&nbsp;</span>.</li>
+      <li>Under ASHRAE Standard 34, subclass 2L denotes mildly flammable refrigerants exhibiting a maximum flame propagation speed of <span class="blank">&nbsp;</span>.</li>
+      <li>On the ASHRAE Standard 34 safety matrix, R-454B, R-32, and R-1234yf are rated Class <span class="blank short">&nbsp;</span>, while toxic ammonia (R-717) carries Class <span class="blank short">&nbsp;</span>.</li>
+      <li>When charging zeotropic 400-series blends using a P/T table, check condenser subcooling with the <span class="blank long">&nbsp;</span> column and suction superheat with the <span class="blank long">&nbsp;</span> column.</li>
+      <li>Because direct drop-in replacements do not exist, federal law strictly prohibits a technician from using R-454B or R-32 to <span class="blank long">&nbsp;</span>.</li>
+      <li>Knowingly releasing regulated refrigerant during service or violating Clean Air Act Section 608 carries civil penalties exceeding <span class="blank long">&nbsp;</span>.</li>
+      <li>Natural zero-ODP gases exempt from Section 608 sales restrictions and recovery mandates include ammonia (R-717), propane (R-290), isobutane (R-600a), and <span class="blank">&nbsp;</span>.</li>
+      <li>Used refrigerant may be recycled back into systems owned by the same owner, but before resale to another owner it must be chemically reprocessed to <span class="blank">&nbsp;</span> purity specifications.</li>
+      <li>During an isolated 500-micron decay test, a pressure climb that levels off indicates lingering moisture, whereas a <span class="blank">&nbsp;</span> proves a system leak exists.</li>
+      <li>Piping and process stubs containing flammable refrigerants require a permanent red sleeve or paint band extending at least <span class="blank long">&nbsp;</span> from service connections, and frost on sight glasses should be cleared with alcohol spray.</li>
+      <li>Unlike single-use A1 tanks fitted with fusible rupture discs, disposable A2L cylinders safeguard against overpressure using <span class="blank long">&nbsp;</span>.</li>
+      <li>Disposable A2L refrigerant jugs carry a red shoulder stripe and feature a reverse <span class="blank long">&nbsp;</span> outlet preventing accidental hose hookup to standard A1 manifolds.</li>
+    </ol>
+    <h2>Unit 2: Type I — Small Appliances (&lt;= 5 lbs), Recovery &amp; A3 Hydrocarbons (#17–#26)</h2>
+    <ol class="questions" start="17">
+      <li>Federal rules classify a Type I small appliance strictly as a factory-charged, hermetically sealed product holding <span class="blank">&nbsp;</span> of refrigerant (excluding MVACs and split systems).</li>
+      <li>When using post-11/15/1993 recovery equipment on a small appliance whose compressor is operative, technicians must capture at least <span class="blank short">&nbsp;</span> of the factory refrigerant charge.</li>
+      <li>When a Type I small appliance arrives with an inoperative (burned-out or seized) compressor, post-1993 equipment must recover at least <span class="blank short">&nbsp;</span> of the charge.</li>
+      <li>Passive (system-dependent) recovery using a non-pressurized bag or container on HCFC/HFC appliances is restricted to a maximum system charge of <span class="blank short">&nbsp;</span>.</li>
+      <li>Because tiny capillary tubes and internal compressor valves choke off flow when a compressor fails, tapping both high and low sides helps <span class="blank long">&nbsp;</span>.</li>
+      <li>Because gasketed solderless piercing valves tend to seep slowly over time, always leak-check them first and <span class="blank long">&nbsp;</span> after service.</li>
+      <li>At 80°F ambient temperature, pure R-134a rests near <span class="blank short">&nbsp;</span>; any cylinder reading significantly higher signals trapped air/non-condensables requiring venting or reclamation.</li>
+      <li>Under UL 60335-2-24 and EPA SNAP Ruling 22, flammable Class A3 hydrocarbon charges (R-290, R-600a, R-441A) in household refrigerators cannot exceed <span class="blank">&nbsp;</span>.</li>
+      <li>Flammable Class A3 hydrocarbon refrigerants are certified solely for new factory-built enclosures and are <span class="blank long">&nbsp;</span> into existing refrigerators or split systems.</li>
+      <li>Never overheat or weld near lines holding CFC/HCFC vapor: open flames plus oxygen decompose those refrigerants into acidic fumes and deadly <span class="blank">&nbsp;</span>.</li>
+    </ol>
+    <h2>Unit 3: Type II — High-Pressure Systems, Leak Repair &amp; A2L Charging (#27–#40)</h2>
+    <ol class="questions" start="27">
+      <li>At 104°F condensing temperature, High-Pressure refrigerants (like R-22 and R-410A) fall between 155 and 340 psig, whereas Very-High-Pressure gases (like R-744) measure <span class="blank long">&nbsp;</span>.</li>
+      <li>Under ESCO 10th Edition Section 608 standards, mandatory annual leak-rate tracking and repair rules trigger at a full charge of <span class="blank">&nbsp;</span>.</li>
+      <li>EPA maximum annual leak thresholds for 50+ lb appliances are 10% Comfort Cooling, 20% Commercial Refrigeration, and <span class="blank long">&nbsp;</span>, governed by whichever category uses the largest cooling share.</li>
+      <li>Once a 50+ lb appliance crosses its annual leak threshold, repairs and the initial pre-charge verification test must finish within <span class="blank short">&nbsp;</span>.</li>
+      <li>If a regulated 50+ lb system experiences a leak rate of 35% or higher, federal rules mandate a <span class="blank long">&nbsp;</span> (initial before charging plus follow-up under normal operation).</li>
+      <li>If a 50+ lb regulated appliance leaks <span class="blank">&nbsp;</span> of its nameplate charge within a calendar year, the owner/operator must file a leak report with the EPA.</li>
+      <li>Following repairs, Commercial and IPR systems exceeding 500 lbs must be leak-inspected <span class="blank">&nbsp;</span> until four consecutive quarters prove compliant.</li>
+      <li>Using post-11/15/1993 recovery equipment before major service, High-Pressure systems holding 200 lbs or more must pull down to <span class="blank short">&nbsp;</span> (while &lt;200 lbs pulls to 0&quot; Hg, and Medium &gt;=200 lbs pulls to 15&quot; Hg).</li>
+      <li>Always pause a few minutes after reaching recovery vacuum to watch for trapped oil outgassing; if severe leaks prevent vacuum, stop recovery at <span class="blank long">&nbsp;</span>.</li>
+      <li>Even though R-410A is half R-32, switching a recovery machine from R-410A to R-32 requires that the machine <span class="blank long">&nbsp;</span> to eliminate cross-contamination.</li>
+      <li>When inspecting a quiet system or idle open-drive compressor shaft seal for slow winter leaks, first scan for <span class="blank">&nbsp;</span> before applying soap bubbles.</li>
+      <li>Never energize a hermetic compressor while under deep vacuum because thin evacuated vapor cannot insulate high voltage, causing arcing that destroys <span class="blank long">&nbsp;</span>.</li>
+      <li>To prevent fractionation while topping up an operating unit with a 400-series blend, meter liquid refrigerant carefully <span class="blank long">&nbsp;</span> through a charging adapter.</li>
+      <li>To prevent freezing water tubes when charging an evacuated R-454B water-cooled heat exchanger, introduce vapor first to roughly <span class="blank long">&nbsp;</span> before opening liquid feed.</li>
+    </ol>
+    <h2>Unit 4: Type III — Low-Pressure Chillers, Purge Units &amp; R-1233zd (#41–#50)</h2>
+    <ol class="questions" start="41">
+      <li>EPA groups chillers using R-123 or R-1233zd into Type III low-pressure appliances because they run under a vacuum and condense below <span class="blank">&nbsp;</span>.</li>
+      <li>Continuous moisture collecting inside a low-pressure chiller&#x27;s high-efficiency purge unit strongly signals a <span class="blank long">&nbsp;</span>.</li>
+      <li>When pressuring a low-pressure centrifugal chiller with dry nitrogen to hunt leaks, never exceed <span class="blank short">&nbsp;</span> or you will burst the 15 psig evaporator rupture disc.</li>
+      <li>Under ASHRAE Guideline 3 standing vacuum leak testing starting at 1 mm Hg, a chiller must be leak-repaired if pressure rebounds past <span class="blank short">&nbsp;</span>.</li>
+      <li>Unless tube leaks are present, recover a Type III chiller with the <span class="blank long">&nbsp;</span> so evaporating liquid never freezes stagnant barrel water.</li>
+      <li>Before draining compressor oil from a low-pressure chiller during teardown, warm the sump oil to <span class="blank short">&nbsp;</span> so trapped dissolved refrigerant boils out of the oil.</li>
+      <li>Federal EPA regulations require pulling low-pressure Type III chillers down to an evacuation level of <span class="blank">&nbsp;</span> prior to major repair or disposal.</li>
+      <li>In an evacuated R-1233zd chiller, adding liquid deeper than <span class="blank">&nbsp;</span> freezes barrel water—vapor-charge past ~13&quot; Hg (~40°F) first, then charge liquid into the lowest evaporator valve.</li>
+      <li>Replacing legacy higher-toxicity R-123 (Class B1), next-generation low-pressure HFO refrigerant R-1233zd achieves ASHRAE Standard 34 Group <span class="blank short">&nbsp;</span>.</li>
+      <li>When concentration passes the TLV-TWA, ASHRAE Standard 15 mandates chiller-room detectors and alarms for ALL safety groups because refrigerants are <span class="blank long">&nbsp;</span>.</li>
+    </ol>
+    <h2>Part 5: Core EPA 608 Terminology Match-Up Practice</h2>
+    <table class="match-table">
+      <thead>
+        <tr>
+          <th style="width: 65px; text-align: center;">Answer</th>
+          <th>Functional Description</th>
+          <th style="width: 260px;">Term Bank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>1.</strong> Tiny, unavoidable refrigerant puff released when disconnecting service hoses fitted with approved low-loss fittings.</td>
+          <td><strong>A.</strong> 15 psig Rupture Disc</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>2.</strong> Federal law mandating HFC phasedowns plus subsection (h) leak-repair rules for substitutes with GWP over 53.</td>
+          <td><strong>B.</strong> 500-Micron Decay Test</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>3.</strong> Lower-toxicity, mildly flammable refrigerant rating (&lt; 10 cm/s flame velocity) covering R-32, R-454B, and R-1234yf.</td>
+          <td><strong>C.</strong> 80% / 90% Type I Recovery</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>4.</strong> Pair of T/P columns used for zeotropic 400-series blends—liquid column for subcooling and vapor column for superheat.</td>
+          <td><strong>D.</strong> AHRI 700 Standard</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>5.</strong> Virgin chemical purity standard reclaimed refrigerant must meet before being resold to a different owner.</td>
+          <td><strong>E.</strong> AIM Act (GWP &gt; 53)</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>6.</strong> Post-11/15/1993 small-appliance capture targets: 90% with an operative compressor and 80% when inoperative.</td>
+          <td><strong>F.</strong> ASHRAE 34 Class A2L</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>7.</strong> Isolated vacuum hold check where a continuous steady pressure climb confirms an active system leak.</td>
+          <td><strong>G.</strong> Bubble Point vs. Dew Point</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>8.</strong> Poisonous gas created when CFC or HCFC vapor contacts open torch flames or red-hot metal with oxygen present.</td>
+          <td><strong>H.</strong> De-Minimis Release</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>9.</strong> Low-pressure chiller evaporator safety relief vented outdoors—forcing nitrogen leak checks to stay &lt;= 10 psig.</td>
+          <td><strong>I.</strong> Phosgene Gas</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span class="match-blank">&nbsp;</span></td>
+          <td><strong>10.</strong> Modern lower-toxicity HFO centrifugal chiller refrigerant requiring vapor pre-charging past 14&quot; Hg vacuum before liquid.</td>
+          <td><strong>J.</strong> R-1233zd (Class A1)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="word-bank" id="wordBankBox">
+      <div class="word-bank-title">Scrambled Word Bank (For Units 1–4, #1–50)</div>
+      <div class="word-bank-items">$40,000 per day, per violation &bull; 0 psig (atmospheric pressure) &bull; 1 inch in both directions &bull; 1/4-inch left-hand thread &bull; 10 psig &bull; 10&quot; Hg &bull; 110 psig (about 40°F) &bull; 130°F &bull; 14 inches Hg vacuum &bull; 15 pounds &bull; 150 g (5.3 oz) &bull; 2.5 mm Hg &bull; 25 mm of Hg absolute &bull; 30 days &bull; 30 psig at 104°F &bull; 30% Industrial Process Refrigeration &bull; 50 pounds or greater &bull; 80% &bull; 87 psig &bull; 90% &bull; A1 &bull; A2L &bull; AHRI 700 &bull; AIM Act of 2020 &bull; B2L &bull; bubble point (liquid) &bull; chlorine monoxide (ClO) &bull; compressor motor windings &bull; condenser or chiller barrel tube leak &bull; de-minimis release &bull; dew point (vapor) &bull; five pounds or less &bull; GWP greater than 53 &bull; heavier than air and displace oxygen &bull; improve the speed of recovery &bull; inches/millimeters of Hg &bull; less than 10 cm/s &bull; microns &bull; minimum of two successful verification tests &bull; more than 125% &bull; must first be cleaned out &bull; never leave them on the system &bull; not approved for retrofit &bull; once every three months &bull; over 340 psig at 104°F &bull; phosgene gas &bull; R-744 (CO2) &bull; spring-loaded pressure relief valves &bull; steady rise &bull; throttled into the low side &bull; top off an R-410A system &bull; traces of oil &bull; water pumps and recovery compressor running</div>
+    </div>
+  </div>
+</body>
+</html>

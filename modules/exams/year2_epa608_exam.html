@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 2 EPA Section 608 Interactive Study Guide &amp; Matching Game</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 48px 18px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(30,41,59,0.96), rgba(15,23,42,0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .mastery-box {
+      min-width: 245px;
+      background: rgba(11,17,32,0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .mastery-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--cyan);
+      color: #0f172a;
+      border-color: var(--cyan);
+    }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--card-hover); }
+    .btn.primary { background: var(--cyan); color: #0f172a; border-color: var(--cyan); }
+    .btn.emerald { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .btn.gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .match-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .badge.cyan { color: #7dd3fc; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
+    .badge.emerald { color: #6ee7b7; border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); }
+    .badge.amber { color: #fde68a; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .badge.epa { color: #a7f3d0; border-color: #10b981; background: rgba(16,185,129,0.22); font-size: 11px; padding: 2px 7px; }
+    .select-input {
+      background: #020617;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .r-pill {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .r-pill.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+    .match-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-col-head {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .match-card {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      line-height: 1.42;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .match-card:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .match-card.selected {
+      background: rgba(56,189,248,0.18);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.35);
+    }
+    .match-card.matched {
+      background: rgba(16,185,129,0.14);
+      border-color: rgba(16,185,129,0.45);
+      color: #6ee7b7;
+      cursor: default;
+      opacity: 0.85;
+    }
+    .match-card.flash-wrong {
+      background: rgba(244,63,94,0.22);
+      border-color: var(--rose);
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .clear-banner {
+      margin-top: 14px;
+      background: rgba(16,185,129,0.14);
+      border: 1.5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Mandatory 6s Knowledge Popup */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2,6,23,0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .popup-backdrop.open { display: flex; }
+    .popup-modal {
+      width: min(650px, 95vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 2px solid var(--emerald);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .popup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .popup-title {
+      margin: 0 0 10px 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .takeaway-box {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #f8fafc;
+      margin-bottom: 12px;
+    }
+    mark.hl-blank {
+      background: rgba(251,191,36,0.22);
+      color: #fde68a;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .info-card {
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 11px;
+      font-size: 14.2px;
+      line-height: 1.5;
+    }
+    .info-card.why {
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.35);
+      border-left: 4px solid var(--cyan);
+    }
+    .info-card.warn {
+      background: rgba(245,158,11,0.11);
+      border: 1px solid rgba(245,158,11,0.38);
+      border-left: 4px solid var(--amber);
+    }
+    .info-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .info-card.why .info-lbl { color: #7dd3fc; }
+    .info-card.warn .info-lbl { color: #fcd34d; }
+    .lock-bar-wrap { margin: 14px 0 12px 0; }
+    .lock-bar-track {
+      height: 9px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .lock-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      transition: width 0.08s linear;
+    }
+    .popup-continue {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .popup-continue:disabled {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      cursor: not-allowed;
+    }
+    .popup-continue:not(:disabled) {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Study Guide Tab */
+    .sg-unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .sg-unit-card h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      color: var(--gold);
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+    .sg-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(51,65,85,0.45);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .sg-item:last-child { border-bottom: none; }
+    .sg-select {
+      background: #020617;
+      color: #f8fafc;
+      border: 1.5px solid var(--cyan);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 1px 3px;
+      max-width: 100%;
+      cursor: pointer;
+    }
+    .sg-select:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+    .sg-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .sg-select.ok {
+      border-color: var(--emerald);
+      background: rgba(16,185,129,0.18);
+      color: #6ee7b7;
+    }
+    .sg-select.wrong {
+      border-color: var(--rose);
+      background: rgba(244,63,94,0.18);
+      color: #fda4af;
+    }
+    .sg-learn-box {
+      display: none;
+      margin-top: 9px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .sg-learn-box.open {
+      display: block;
+      animation: sgNotePop 0.28s ease-out;
+    }
+    .sg-learn-head {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      margin-bottom: 5px;
+    }
+    @keyframes sgNotePop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Flashcards Tab */
+    .fc-wrap { max-width: 740px; margin: 0 auto; }
+    .fc-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--cyan);
+      border-radius: 16px;
+      padding: 28px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      margin: 14px 0;
+    }
+    .fc-face-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .fc-main { font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+    .fc-body { font-size: 16px; line-height: 1.55; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="kicker">Taylor CTE HVAC/R &bull; Year 2 EPA Section 608 (ESCO 10th Ed. v10)</div>
+          <h1>Year 2 EPA Section 608 Interactive Study Guide &amp; Matching Game</h1>
+          <p class="sub">Match all 50 EPA 608 concepts or complete the 50-item 6-choice Study Guide. Every match or completed line opens a <strong>6-second Field Tech Knowledge Popup</strong>.</p>
+        </div>
+        <div class="mastery-box">
+          <div class="mastery-row">
+            <span>EPA 608 Mastery</span>
+            <span id="masteryText">0 / 50</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="masteryBar"></div></div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" data-tab="panel-match">🔗 Term Match-Up (6s Info Popups)</button>
+          <button type="button" class="tab-btn" data-tab="panel-study">📝 50-Item Study Guide (6-Choice)</button>
+          <button type="button" class="tab-btn" data-tab="panel-cards">🃏 Flashcards (50)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn" id="btnSound">🔊 Sound: On</button>
+          <button type="button" class="btn" id="btnResetProgress">↺ Reset Mastery</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: MATCHING GAME -->
+    <section id="panel-match" class="panel active">
+      <div class="round-pills" id="roundPills"></div>
+      <div class="match-toolbar">
+        <div class="stats-row">
+          <span class="badge cyan" id="matchTimer">⏱️ 00:00</span>
+          <span class="badge emerald" id="matchCount">Matched: 0 / 0</span>
+          <span class="badge amber" id="matchStreak">🔥 Streak: 0</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn primary" id="btnShuffleRound">🔄 Reshuffle Round</button>
+        </div>
+      </div>
+      <div class="match-grid" id="match-grid"></div>
+      <div id="clearBannerHost"></div>
+    </section>
+
+    <!-- TAB 2: 50-ITEM MULTIPLE-CHOICE STUDY GUIDE -->
+    <section id="panel-study" class="panel">
+      <div class="match-toolbar">
+        <div class="stats-row">
+          <span class="badge emerald" id="sgProgress">Correct Choices: 0 / 0</span>
+          <span class="badge cyan">Answer a line correctly to open its 6s Field Tech Knowledge Popup</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnClearSG">Reset Choices</button>
+        </div>
+      </div>
+      <div id="sgHost"></div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <section id="panel-cards" class="panel">
+      <div class="fc-wrap">
+        <div class="match-toolbar">
+          <select class="select-input" id="fcFilter" aria-label="Filter flashcards by EPA section">
+            <option value="ALL">All 50 EPA Section 608 Concepts</option>
+          </select>
+          <span class="badge cyan" id="fcCounter">Card 1 / 50</span>
+        </div>
+        <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flip flashcard"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;">
+          <button type="button" class="btn" id="fcPrev">&larr; Previous</button>
+          <button type="button" class="btn gold" id="fcFlip">Flip Card (Space)</button>
+          <button type="button" class="btn primary" id="fcNext">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MANDATORY 6-SECOND KNOWLEDGE POPUP -->
+  <div class="popup-backdrop" id="matchPopup" role="dialog" aria-modal="true" aria-labelledby="popupTermTitle">
+    <div class="popup-modal">
+      <div class="popup-head">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge emerald" id="popupStatusBadge">✅ Match Verified!</span>
+          <span class="badge cyan" id="popupUnitBadge">Core &bull; Topic #1</span>
+          <span class="badge epa" id="popupEpaBadge" style="display:none;">AIM Act / A2L / A3</span>
+        </div>
+        <span class="badge amber" id="popupCounterBadge">+1 Mastered</span>
+      </div>
+      <h2 class="popup-title" id="popupTermTitle">Term</h2>
+      <div class="takeaway-box" id="popupTakeaway"></div>
+      <div class="info-card why">
+        <div class="info-lbl">🔧 Why It Matters on the Job &amp; Exam</div>
+        <div id="popupWhy"></div>
+      </div>
+      <div class="info-card warn">
+        <div class="info-lbl">⚠️ Watch Out / Exam Trap</div>
+        <div id="popupWatch"></div>
+      </div>
+      <div class="lock-bar-wrap">
+        <div class="lock-bar-track"><div class="lock-bar-fill" id="popupProgressBar"></div></div>
+      </div>
+      <button type="button" class="popup-continue" id="popupContinueBtn" disabled>
+        ⏳ Read &amp; Review — Continue in 6s...
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"title": "Year 2 EPA Section 608 Interactive Study Guide & Matching Game", "subtitle": "ESCO 10th Edition (v10) • 50 Universal EPA 608 Concepts with Mandatory 6-Second Knowledge Popups", "min_lock_ms": 6000, "units": [{"unit": 1, "title": "Unit 1: Core — Clean Air Act, AIM Act, Safety Classes & Cylinders (#1–#16)", "chapters": "EPA 608 Core (16 Topics • 10 Exam Qs)"}, {"unit": 2, "title": "Unit 2: Type I — Small Appliances (<= 5 lbs), Recovery & A3 Hydrocarbons (#17–#26)", "chapters": "EPA 608 Type I (10 Topics • 6 Exam Qs)"}, {"unit": 3, "title": "Unit 3: Type II — High-Pressure Systems, Leak Repair & A2L Charging (#27–#40)", "chapters": "EPA 608 Type II (14 Topics • 8 Exam Qs)"}, {"unit": 4, "title": "Unit 4: Type III — Low-Pressure Chillers, Purge Units & R-1233zd (#41–#50)", "chapters": "EPA 608 Type III (10 Topics • 6 Exam Qs)"}], "match_items": [{"id": "y2m01", "num": 1, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "De-Minimis Release Exemption", "clue": "Tiny hose-disconnect refrigerant puff permitted under Section 608 when low-loss fittings are used properly.", "takeaway_html": "When properly fitted with low-loss shutoffs, a tiny puff of refrigerant escaping during hose disconnect is permitted under EPA rules as a <mark class=\"hl-blank\">de-minimis release<\/mark>.", "why_it_matters": "Low-loss manual shutoffs or self-sealing fittings trap almost all liquid inside the hoses so disconnecting gauges releases only microscopic vapor. Good technique keeps emissions compliant and protects technicians from liquid frostbite.", "watch_out": "Knowing releases or venting because you skipped low-loss fittings does NOT qualify as de-minimis."}, {"id": "y2m02", "num": 2, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "Recovery Units vs. Microns", "clue": "EPA recovery levels use psig or in./mm Hg, whereas deep dehydration vacuum uses microns.", "takeaway_html": "EPA recovery evacuation targets are expressed in psig or <mark class=\"hl-blank\">inches/millimeters of Hg<\/mark>, whereas deep pump dehydration before recharging is measured in <mark class=\"hl-blank\">microns<\/mark>.", "why_it_matters": "On both the EPA exam and real jobsites, EPA recovery targets confirm refrigerant mass has been removed, while a micron gauge verifies non-condensables and moisture are boiled out (< 500 microns) before recharging.", "watch_out": "Never choose 'microns' for a federal Section 608 recovery evacuation level—look for psig, in. Hg, or mm Hg absolute!"}, {"id": "y2m03", "num": 3, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "Chlorine Monoxide (ClO)", "clue": "Destructive radical formed immediately when UV-freed chlorine strips one oxygen atom off stratospheric ozone (O3).", "takeaway_html": "UV sunlight liberates free chlorine atoms from CFCs/HCFCs to break down O3 molecules into breathable oxygen (O2) and <mark class=\"hl-blank\">chlorine monoxide (ClO)<\/mark>.", "why_it_matters": "One CFC/HCFC chlorine atom acts as a catalyst, forming ClO + O2, releasing chlorine back again, and destroying up to 100,000 ozone molecules over decades in the stratosphere.", "watch_out": "Ozone is destroyed chemically by ClO formation—not by carbon monoxide or nitrogen displacement."}, {"id": "y2m04", "num": 4, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "ODP & GWP Reference Baselines", "clue": "Benchmark refrigerants assigned 1.0: R-11 (CFC-11) for Ozone Depletion Potential and R-744 (CO2) for GWP.", "takeaway_html": "EPA indices assign an Ozone Depletion Potential (ODP) benchmark of 1.0 to R-11 and a Global Warming Potential (GWP) baseline of 1.0 to <mark class=\"hl-blank\">R-744 (CO2)<\/mark>.", "why_it_matters": "Every ODP and GWP rating on modern spec sheets compares against these two reference substances. That is why R-410A shows GWP = 2,088 (2,088 times worse per pound than CO2 over 100 years) while HFO blends cut that sharply.", "watch_out": "Do not swap ODP (R-11 = 1.0) and GWP (CO2 / R-744 = 1.0) baselines on test questions."}, {"id": "y2m05", "num": 5, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "AIM Act of 2020 (GWP > 53)", "clue": "Federal law regulating HFC supply phasedowns and subsection (h) leak-repair rules for substitutes with GWP above 53.", "takeaway_html": "Subsection (h) of the federal <mark class=\"hl-blank\">AIM Act of 2020<\/mark> enforces leak-repair and reclamation mandates for HFC refrigerants and substitutes carrying a <mark class=\"hl-blank\">GWP greater than 53<\/mark>.", "why_it_matters": "Enacted in late 2020, the American Innovation and Manufacturing (AIM) Act drives the U.S. transition from R-410A/R-404A to A2L and HFO refrigerants while expanding EPA repair, recovery, and cylinder tracking mandates.", "watch_out": "ESCO v10 highlights the GWP > 53 threshold under subsection (h); pure HFOs like R-1234yf (< 1 GWP) fall below it."}, {"id": "y2m06", "num": 6, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "ASHRAE 34 Class 2L (< 10 cm/s)", "clue": "Mildly flammable safety subclass whose maximum burning velocity stays under 10 centimeters per second.", "takeaway_html": "Under ASHRAE Standard 34, subclass 2L denotes mildly flammable refrigerants exhibiting a maximum flame propagation speed of <mark class=\"hl-blank\">less than 10 cm/s<\/mark>.", "why_it_matters": "Low burning velocity (< 10 cm/s) means an A2L flame front moves slowly and self-extinguishes easily compared with fast hydrocarbon A3 gases—allowing residential equipment up to dozens of pounds with proper airflow mitigation.", "watch_out": "Only subclass 2L carries the < 10 cm/s velocity cap; Class 2 and Class 3 burn much faster and with higher energy."}, {"id": "y2m07", "num": 7, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "ASHRAE Safety Ratings (A2L vs. B2L)", "clue": "Classification placing R-454B, R-32, and R-1234yf in Group A2L while toxic ammonia (R-717) sits in Group B2L.", "takeaway_html": "On the ASHRAE Standard 34 safety matrix, R-454B, R-32, and R-1234yf are rated Class <mark class=\"hl-blank\">A2L<\/mark>, while toxic ammonia (R-717) carries Class <mark class=\"hl-blank\">B2L<\/mark>.", "why_it_matters": "Letters A/B indicate lower vs. higher toxicity, and numbers 1/2L/2/3 track flammability. Knowing your refrigerant's ASHRAE group determines which sensors, ventilation rates, and recovery equipment you must deploy.", "watch_out": "R-717 ammonia is mildly flammable AND higher toxicity (B2L)—never lump it into A2L or A3!"}, {"id": "y2m08", "num": 8, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "Bubble Point vs. Dew Point T/P Columns", "clue": "Zeotropic charging rule: use Bubble Point (liquid) for subcooling and Dew Point (vapor) for superheat.", "takeaway_html": "When charging zeotropic 400-series blends using a P/T table, check condenser subcooling with the <mark class=\"hl-blank\">bubble point (liquid)<\/mark> column and suction superheat with the <mark class=\"hl-blank\">dew point (vapor)<\/mark> column.", "why_it_matters": "Blends like R-407C and R-454B boil and condense across a temperature glide rather than at one flat temperature. Reading the wrong column on your T/P app throws off target superheat/subcooling calculations.", "watch_out": "Think 'Bubble = Boiler/Liquid = Subcooling' and 'Dew = Vapor = Superheat' so you never invert the columns."}, {"id": "y2m09", "num": 9, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "No R-454B / R-32 Drop-In Top-Offs", "clue": "Federal ban prohibiting technicians from topping off an undercharged R-410A unit with R-454B or R-32.", "takeaway_html": "Because direct drop-in replacements do not exist, federal law strictly prohibits a technician from using R-454B or R-32 to <mark class=\"hl-blank\">top off an R-410A system<\/mark>.", "why_it_matters": "Mixing R-410A with A2L refrigerants turns the entire system into a non-reclaimable mixed waste stream, alters pressures unpredictably, voids UL listings/warranties, and violates Section 608 / AIM Act rules.", "watch_out": "Never be fooled by similar ~120 psig evaporator pressures—R-454B and R-32 are NEVER drop-ins for R-410A."}, {"id": "y2m10", "num": 10, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "Section 608 Civil Fines (> $40,000/day)", "clue": "Federal Clean Air Act penalty rate applied per day, per violation for knowingly venting regulated refrigerants.", "takeaway_html": "Knowingly releasing regulated refrigerant during service or violating Clean Air Act Section 608 carries civil penalties exceeding <mark class=\"hl-blank\">$40,000 per day, per violation<\/mark>.", "why_it_matters": "EPA enforces Section 608 with severe fines, court costs, public whistleblower bounties, and permanent certification revocation—making proper recovery mandatory on every single service call.", "watch_out": "Outdated study sheets quote lower legacy numbers; ESCO v10 specifically states more than $40,000 per day, per violation."}, {"id": "y2m11", "num": 11, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "Recovery-Exempt Natural Refrigerants", "clue": "Zero-ODP natural gases (R-717, R-290, R-600a, R-744 CO2) exempt from mandatory Section 608 recovery and purchase cards.", "takeaway_html": "Natural zero-ODP gases exempt from Section 608 sales restrictions and recovery mandates include ammonia (R-717), propane (R-290), isobutane (R-600a), and <mark class=\"hl-blank\">R-744 (CO2)<\/mark>.", "why_it_matters": "Because ammonia, propane, isobutane, and carbon dioxide do not deplete stratospheric ozone or carry high GWP, EPA does not mandate 608 recovery—though shop safety and local fire codes still strictly apply.", "watch_out": "Only these exempt natural gases skip recovery; ALL HFCs, HCFCs, CFCs, and HFOs still require certified recovery in ESCO v10!"}, {"id": "y2m12", "num": 12, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "AHRI 700 Reclamation Standard", "clue": "Virgin chemical purity specification reclaimed refrigerant must meet before resale to a different system owner.", "takeaway_html": "Used refrigerant may be recycled back into systems owned by the same owner, but before resale to another owner it must be chemically reprocessed to <mark class=\"hl-blank\">AHRI 700<\/mark> purity specifications.", "why_it_matters": "Field recycling machines only filter moisture and oil so refrigerant can go back into the SAME owner's appliances. Only EPA-certified reclaimers restore mixed acids, oils, and moisture to AHRI 700 virgin specs for resale.", "watch_out": "Do not confuse AHRI 740 (recovery/recycling equipment performance rating) with AHRI 700 (chemical purity for resale)."}, {"id": "y2m13", "num": 13, "unit": 1, "sec": "Core", "aim_a2l": false, "term": "500-Micron Decay Test (Steady Rise)", "clue": "Standing vacuum check where continuous unending pressure rise proves an active leak rather than trapped moisture.", "takeaway_html": "During an isolated 500-micron decay test, a pressure climb that levels off indicates lingering moisture, whereas a <mark class=\"hl-blank\">steady rise<\/mark> proves a system leak exists.", "why_it_matters": "After closing the manifold valves at <= 500 microns, trapped water vaporizes until reaching equilibrium and levels off, whereas an air leak keeps driving pressure steadily up toward atmospheric pressure.", "watch_out": "Always connect the electronic micron gauge far from the vacuum pump so pump blank-off doesn't mask wet coils or leaks."}, {"id": "y2m14", "num": 14, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "Flammable Piping Red Marking (1 Inch)", "clue": "Mandatory red sleeve or paint extending >= 1 inch in both directions from probable service points on A2L/A3 lines.", "takeaway_html": "Piping and process stubs containing flammable refrigerants require a permanent red sleeve or paint band extending at least <mark class=\"hl-blank\">1 inch in both directions<\/mark> from service connections, and frost on sight glasses should be cleared with alcohol spray.", "why_it_matters": "Clear red process-tube markers immediately alert future technicians and firefighters that flammable refrigerant occupies the circuit before cutting, piercing, or lighting a brazing torch.", "watch_out": "If ice obscures a flammable system's sight glass, melt it safely with alcohol spray—never heat it with a torch or scrape metal."}, {"id": "y2m15", "num": 15, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "A2L Spring-Loaded Relief Valves", "clue": "Re-closing overpressure valve installed on disposable A2L cylinders instead of one-shot rupture discs.", "takeaway_html": "Unlike single-use A1 tanks fitted with fusible rupture discs, disposable A2L cylinders safeguard against overpressure using <mark class=\"hl-blank\">spring-loaded pressure relief valves<\/mark>.", "why_it_matters": "If a disposable A2L jug gets too warm in a service van, a spring-loaded relief valve bleeds excess vapor pressure and reseats once pressure drops—preventing an entire tank of mildly flammable gas from dumping continuously.", "watch_out": "Legacy A1 disposable tanks used rupture discs; A2L disposable cylinders switch to spring-loaded pressure relief valves."}, {"id": "y2m16", "num": 16, "unit": 1, "sec": "Core", "aim_a2l": true, "term": "A2L Left-Hand Thread & Red Stripe", "clue": "Physical cylinder identification combining a red shoulder stripe with 1/4-inch left-hand outlet threads.", "takeaway_html": "Disposable A2L refrigerant jugs carry a red shoulder stripe and feature a reverse <mark class=\"hl-blank\">1/4-inch left-hand thread<\/mark> outlet preventing accidental hose hookup to standard A1 manifolds.", "why_it_matters": "Left-hand CGA-166 threads prevent accidentally connecting standard A1 charging hoses to mildly flammable A2L cylinders and remind technicians to verify leak detectors and recovery machines are A2L-rated.", "watch_out": "Trying to crank a standard right-hand 1/4\" hose onto an A2L valve strips the brass threads—spin a LH adapter counterclockwise to tighten."}, {"id": "y2m17", "num": 17, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Type I Definition (<= 5 lbs Sealed)", "clue": "Factory-charged, hermetically sealed small appliance containing 5 lbs or less of refrigerant (excludes MVACs & splits).", "takeaway_html": "Federal rules classify a Type I small appliance strictly as a factory-charged, hermetically sealed product holding <mark class=\"hl-blank\">five pounds or less<\/mark> of refrigerant (excluding MVACs and split systems).", "why_it_matters": "Dorm refrigerators, ice makers, window ACs, and dehumidifiers arrive completely brazed and charged at the factory with <= 5 lbs, falling under Type I recovery rules.", "watch_out": "A field-piped ductless mini-split holding only 3 lbs is STILL NOT Type I—field assembly puts it under Type II!"}, {"id": "y2m18", "num": 18, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Type I Operative Recovery (90%)", "clue": "Minimum percentage recovery required by post-11/15/1993 gear when the small appliance compressor still runs.", "takeaway_html": "When using post-11/15/1993 recovery equipment on a small appliance whose compressor is operative, technicians must capture at least <mark class=\"hl-blank\">90%<\/mark> of the factory refrigerant charge.", "why_it_matters": "When an appliance's compressor operates, its pumping action drives warm vapor cleanly out of the evaporator into the recovery tank—allowing recovery machines to hit the 90% EPA benchmark quickly.", "watch_out": "ESCO v10 specifies 90% only (no outdated 'or 4 inches Hg vacuum' fallback)."}, {"id": "y2m19", "num": 19, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Type I Inoperative Recovery (80%)", "clue": "Minimum recovery percentage required on post-1993 Type I equipment when the appliance compressor has failed.", "takeaway_html": "When a Type I small appliance arrives with an inoperative (burned-out or seized) compressor, post-1993 equipment must recover at least <mark class=\"hl-blank\">80%<\/mark> of the charge.", "why_it_matters": "A dead compressor leaves cold liquid refrigerant trapped in the evaporator and compressor oil sump, so active recovery pumps (assisted by dual high/low taps and mild heat) must capture at least 80%.", "watch_out": "Remember: 80% for INOPERATIVE compressor, 90% for OPERATIVE compressor."}, {"id": "y2m20", "num": 20, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Passive Recovery Ceiling (15 lbs)", "clue": "Maximum HCFC/HFC charge size allowed for system-dependent (non-pressurized bag/container) recovery.", "takeaway_html": "Passive (system-dependent) recovery using a non-pressurized bag or container on HCFC/HFC appliances is restricted to a maximum system charge of <mark class=\"hl-blank\">15 pounds<\/mark>.", "why_it_matters": "Passive recovery relies purely on internal system pressure to push vapor out without an active recovery compressor—valid only on small systems under 15 lbs, and Type I techs don't legally have to own an active recovery unit.", "watch_out": "Over 15 lbs, system-dependent recovery is insufficient and an active self-contained EPA recovery machine is mandatory."}, {"id": "y2m21", "num": 21, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Dual High & Low Side Taps", "clue": "Installing piercing access valves on both high and low sides of a dead domestic fridge to speed recovery.", "takeaway_html": "Because tiny capillary tubes and internal compressor valves choke off flow when a compressor fails, tapping both high and low sides helps <mark class=\"hl-blank\">improve the speed of recovery<\/mark>.", "why_it_matters": "Tiny capillary tubes and sealed compressor discharge check valves restrict vapor flow to a trickle when pulling from only one port. Accessing both sides pulls liquid and vapor out smoothly from both halves of the loop.", "watch_out": "Pulling solely from one port on a plugged capillary refrigerator can leave pounds of liquid trapped inside the evaporator!"}, {"id": "y2m22", "num": 22, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Piercing Valve Removal Rule", "clue": "Mandatory Type I rule: leak-test piercing valves before recovery and never leave saddle piercing valves permanently installed.", "takeaway_html": "Because gasketed solderless piercing valves tend to seep slowly over time, always leak-check them first and <mark class=\"hl-blank\">never leave them on the system<\/mark> after service.", "why_it_matters": "Rubber-gasketed bolt-on piercing valves loosen through thermal heating/cooling cycles and vibration, causing chronic slow leaks months later.", "watch_out": "Always braze on a proper copper access port or pinch/braze shut piercing stubs before completing repairs."}, {"id": "y2m23", "num": 23, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "80°F R-134a Air Contamination Check", "clue": "Using ~87 psig at 80°F room temperature as the T/P threshold showing trapped non-condensable air inside a cylinder.", "takeaway_html": "At 80°F ambient temperature, pure R-134a rests near <mark class=\"hl-blank\">87 psig<\/mark>; any cylinder reading significantly higher signals trapped air/non-condensables requiring venting or reclamation.", "why_it_matters": "Dalton's Law means trapped air stacks partial pressure on top of pure R-134a vapor pressure. Letting a recovery tank stabilize to ambient room temperature and checking a P/T chart prevents ruining reclaimed batches.", "watch_out": "Never try to check air contamination immediately after vigorous recovery—wait for cylinder temperature to equalize to room temp first!"}, {"id": "y2m24", "num": 24, "unit": 2, "sec": "Type I", "aim_a2l": true, "term": "UL Hydrocarbon Cap (150 g / 5.3 oz)", "clue": "Maximum A3 flammable refrigerant charge (R-290, R-600a, R-441A) permitted per circuit under UL 60335-2-24 / SNAP 22.", "takeaway_html": "Under UL 60335-2-24 and EPA SNAP Ruling 22, flammable Class A3 hydrocarbon charges (R-290, R-600a, R-441A) in household refrigerators cannot exceed <mark class=\"hl-blank\">150 g (5.3 oz)<\/mark>.", "why_it_matters": "Limiting household refrigerators and freezers to <= 150 grams ensures that even a complete catastrophic leak cannot fill a typical kitchen with an explosive lower-flammability-limit cloud.", "watch_out": "Never confuse the 5-lb EPA Type I statutory definition with the 150 g (5.3 oz) UL 60335-2-24 A3 charge limit!"}, {"id": "y2m25", "num": 25, "unit": 2, "sec": "Type I", "aim_a2l": true, "term": "Class A3 Hydrocarbon Retrofit Ban", "clue": "Federal prohibition against dropping R-290 or R-600a into existing R-134a, R-12, or split systems.", "takeaway_html": "Flammable Class A3 hydrocarbon refrigerants are certified solely for new factory-built enclosures and are <mark class=\"hl-blank\">not approved for retrofit<\/mark> into existing refrigerators or split systems.", "why_it_matters": "Older appliances contain unsealed thermostat contacts, relays, and arcing overload switches capable of igniting leaking propane/isobutane immediately.", "watch_out": "Even though A3 gases are environmentally exempt from 608 recovery, retrofitting them into legacy equipment is strictly illegal."}, {"id": "y2m26", "num": 26, "unit": 2, "sec": "Type I", "aim_a2l": false, "term": "Phosgene Gas Thermal Hazard", "clue": "Deadly poisonous gas formed when CFC/HCFC refrigerants hit open brazing flames or red-hot metal in oxygen.", "takeaway_html": "Never overheat or weld near lines holding CFC/HCFC vapor: open flames plus oxygen decompose those refrigerants into acidic fumes and deadly <mark class=\"hl-blank\">phosgene gas<\/mark>.", "why_it_matters": "Inhalation of phosgene gas and hydrochloric/hydrofluoric acid mists causes severe chemical lung injury—plus venting creates extreme combustion corrosion inside copper lines.", "watch_out": "Always recover refrigerant completely and flow dry nitrogen before using any brazing torch or leak-checking near open flames."}, {"id": "y2m27", "num": 27, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "High vs. Very-High Pressure Tiers", "clue": "Classification based on 104°F condensing pressure: High = 155–340 psig (R-22, R-410A, R-454B); Very-High = over 340 psig.", "takeaway_html": "At 104°F condensing temperature, High-Pressure refrigerants (like R-22 and R-410A) fall between 155 and 340 psig, whereas Very-High-Pressure gases (like R-744) measure <mark class=\"hl-blank\">over 340 psig at 104°F<\/mark>.", "why_it_matters": "These pressure classifications govern which DOT cylinder ratings, hose burst limits, and EPA recovery vacuum levels apply to commercial rooftop and supermarket racks.", "watch_out": "R-410A (~338 psig @ 104°F) sits at the top of High-Pressure (<340 psig), whereas CO2 (R-744) jumps well into Very-High-Pressure!"}, {"id": "y2m28", "num": 28, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "50-Pound Leak Repair Threshold", "clue": "ESCO v10 minimum appliance charge (50 lbs or greater) triggering mandatory leak calculations and repairs.", "takeaway_html": "Under ESCO 10th Edition Section 608 standards, mandatory annual leak-rate tracking and repair rules trigger at a full charge of <mark class=\"hl-blank\">50 pounds or greater<\/mark>.", "why_it_matters": "Facility owners maintaining rooftop chillers and supermarket racks >= 50 lbs must track every pound added, calculate annualized leak rates, and meet strict federal repair deadlines.", "watch_out": "On ESCO v10 certification exams, always stick to '50 pounds or greater' as the regulated threshold!"}, {"id": "y2m29", "num": 29, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Annual Leak Rate Categories (10/20/30%)", "clue": "Regulated limits: 10% Comfort Cooling, 20% Commercial Refrigeration, 30% IPR (highest capacity share governs).", "takeaway_html": "EPA maximum annual leak thresholds for 50+ lb appliances are 10% Comfort Cooling, 20% Commercial Refrigeration, and <mark class=\"hl-blank\">30% Industrial Process Refrigeration<\/mark>, governed by whichever category uses the largest cooling share.", "why_it_matters": "Commercial refrigeration food-storage systems and industrial process chillers endure harsh thermal vibration, earning higher allowances than office comfort chillers. Dual-use racks use whichever side exceeds 50% of capacity.", "watch_out": "Watch dual-use questions carefully: 55% industrial manufacturing + 45% office AC means 30% IPR rules apply!"}, {"id": "y2m30", "num": 30, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "30-Day Repair & Initial Test Window", "clue": "Federal deadline (30 days) to fix leaks and pass an initial verification test before recharging a 50+ lb system.", "takeaway_html": "Once a 50+ lb appliance crosses its annual leak threshold, repairs and the initial pre-charge verification test must finish within <mark class=\"hl-blank\">30 days<\/mark>.", "why_it_matters": "Facilities cannot continually dump refrigerant into leaking supermarkets or chillers—if repairs cannot finish in 30 days, the owner must obtain an extension, mothball, or implement a 12-month (or 18-month exempt-conversion) retirement plan.", "watch_out": "Initial verification happens BEFORE full recharging; follow-up verification happens AFTER returning to normal operation (within 10 days)."}, {"id": "y2m31", "num": 31, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "35% Leak Double Verification Rule", "clue": "ESCO v10 mandate requiring at least two successful verification tests whenever a 50+ lb unit leaks >= 35%.", "takeaway_html": "If a regulated 50+ lb system experiences a leak rate of 35% or higher, federal rules mandate a <mark class=\"hl-blank\">minimum of two successful verification tests<\/mark> (initial before charging plus follow-up under normal operation).", "why_it_matters": "High leak rates signal multiple loose joints or cracked heat-exchanger headers, so passing a static initial check before charging AND a second dynamic test under full operating vibration within 10 days prevents immediate repeat losses.", "watch_out": "Record BOTH initial and follow-up test dates and keep logs for 3 years!"}, {"id": "y2m32", "num": 32, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "125% Annual Chronic-Leaker Report", "clue": "Mandatory EPA notification threshold when a 50+ lb system loses more than 125% of full charge in one calendar year.", "takeaway_html": "If a 50+ lb regulated appliance leaks <mark class=\"hl-blank\">more than 125%<\/mark> of its nameplate charge within a calendar year, the owner/operator must file a leak report with the EPA.", "why_it_matters": "Losing more than 1.25x the entire system charge across twelve months triggers direct EPA scrutiny detailing all repair dates, refrigerant additions, and corrective actions.", "watch_out": "Even if individual repairs finished inside 30 days, exceeding >125% total annual loss still requires reporting to the EPA!"}, {"id": "y2m33", "num": 33, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Quarterly Post-Repair Inspections", "clue": "Mandatory once-every-3-months leak monitoring schedule for repaired Commercial/IPR appliances exceeding 500 lbs.", "takeaway_html": "Following repairs, Commercial and IPR systems exceeding 500 lbs must be leak-inspected <mark class=\"hl-blank\">once every three months<\/mark> until four consecutive quarters prove compliant.", "why_it_matters": "Large supermarket racks over 500 lbs require quarterly inspections until four consecutive quarterly calculations demonstrate compliance below the 20%/30% limit (smaller 50–500 lb systems inspect annually).", "watch_out": "Keep >=500 lb (quarterly) distinct from 50–500 lb Com/IPR and >=50 lb Comfort Cooling (annually)."}, {"id": "y2m34", "num": 34, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Type II Vacuum Chart (0\" / 10\" / 15\" Hg)", "clue": "Post-1993 recovery targets: High >= 200 lbs pulls to 10\" Hg (while < 200 lbs pulls 0\" Hg and Medium >= 200 lbs pulls 15\" Hg).", "takeaway_html": "Using post-11/15/1993 recovery equipment before major service, High-Pressure systems holding 200 lbs or more must pull down to <mark class=\"hl-blank\">10&quot; Hg<\/mark> (while &lt;200 lbs pulls to 0&quot; Hg, and Medium &gt;=200 lbs pulls to 15&quot; Hg).", "why_it_matters": "Pulling heavy commercial systems into specified vacuums captures dense residual vapor dissolved in compressor crankcases before torches or open atmosphere enter the piping.", "watch_out": "R-410A holding 240 lbs IS >= 200 lbs High-Pressure—so it requires 10\" Hg vacuum, NOT 0\" Hg!"}, {"id": "y2m35", "num": 35, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Oil Outgassing & Major-Leak Exception", "clue": "Waiting after shutdown for outgassing rebound—and stopping recovery at 0 psig if major leaks prevent pulling vacuum.", "takeaway_html": "Always pause a few minutes after reaching recovery vacuum to watch for trapped oil outgassing; if severe leaks prevent vacuum, stop recovery at <mark class=\"hl-blank\">0 psig (atmospheric pressure)<\/mark>.", "why_it_matters": "Warm compressor oil releases trapped refrigerant slowly; waiting confirms recovery is truly complete. Conversely, pulling vacuum against a snapped copper header draws air and moisture inside and risks cylinder explosion.", "watch_out": "Recovering to 0 psig under a major leak applies ONLY when vacuum is physically unattainable due to the leak—document the leak on the work order."}, {"id": "y2m36", "num": 36, "unit": 3, "sec": "Type II", "aim_a2l": true, "term": "R-410A vs. R-32 Machine Cleaning", "clue": "Requirement to thoroughly flush/clean R-410A out of a recovery unit before using it on pure R-32 systems.", "takeaway_html": "Even though R-410A is half R-32, switching a recovery machine from R-410A to R-32 requires that the machine <mark class=\"hl-blank\">must first be cleaned out<\/mark> to eliminate cross-contamination.", "why_it_matters": "Although R-410A contains 50% R-32, its other half is R-125. Mixing even residual R-125 into pure R-32 ruins purity, shifts pressures, and turns recovered R-32 into un-reclaimable hazardous waste.", "watch_out": "Never assume shared chemical components make A2L R-32 and A1 R-410A interchangeable inside the same uncleaned recovery rig!"}, {"id": "y2m37", "num": 37, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Oil Traces Around Shaft Seals", "clue": "Primary visual indicator pointing technicians to leaks on idle belt-driven open compressors or flare joints.", "takeaway_html": "When inspecting a quiet system or idle open-drive compressor shaft seal for slow winter leaks, first scan for <mark class=\"hl-blank\">traces of oil<\/mark> before applying soap bubbles.", "why_it_matters": "Circulating POE or mineral oil accumulates grime right at slow pinholes or hardened lip seals during winter shutdowns—narrowing leak checks before energizing nitrogen.", "watch_out": "Confirm suspect oily seals with soap solution or an electronic detector before condemning expensive compressor seals."}, {"id": "y2m38", "num": 38, "unit": 3, "sec": "Type II", "aim_a2l": false, "term": "Deep-Vacuum Hermetic Arcing Hazard", "clue": "Safety ban against starting a hermetic compressor under deep vacuum because high-voltage arcing burns out motor windings.", "takeaway_html": "Never energize a hermetic compressor while under deep vacuum because thin evacuated vapor cannot insulate high voltage, causing arcing that destroys <mark class=\"hl-blank\">compressor motor windings<\/mark>.", "why_it_matters": "Under deep vacuum there are too few gas molecules to carry dielectric strength or cool motor windings—causing terminal-to-terminal flashover inside the sealed shell.", "watch_out": "Always ensure refrigerant vapor breaks vacuum past atmospheric pressure (or use an external recovery machine) before powering any hermetic compressor."}, {"id": "y2m39", "num": 39, "unit": 3, "sec": "Type II", "aim_a2l": true, "term": "Throttled Liquid Blend Charging", "clue": "Feeding 400-series zeotropic liquid slowly into an operating system's low-side suction line to prevent fractionation and slugging.", "takeaway_html": "To prevent fractionation while topping up an operating unit with a 400-series blend, meter liquid refrigerant carefully <mark class=\"hl-blank\">throttled into the low side<\/mark> through a charging adapter.", "why_it_matters": "Zeotropic blends must leave the cylinder as liquid so lower-boiling fractions don't escape first. Using a throttling valve/manifold adapter converts that metered liquid into cold mist before entering the compressor.", "watch_out": "Never charge wide-open raw liquid straight into the suction valve of an active compressor!"}, {"id": "y2m40", "num": 40, "unit": 3, "sec": "Type II", "aim_a2l": true, "term": "A2L/HFO Chiller Vapor Pre-Charge (~110 psig)", "clue": "Pre-charging evacuated R-454B water-cooled heat exchangers with vapor (~110 psig / ~40°F) before introducing liquid.", "takeaway_html": "To prevent freezing water tubes when charging an evacuated R-454B water-cooled heat exchanger, introduce vapor first to roughly <mark class=\"hl-blank\">110 psig (about 40°F)<\/mark> before opening liquid feed.", "why_it_matters": "Dropping liquid R-454B into an evacuated heat exchanger drops refrigerant boiling temperature far below 32°F, bursting water-side tubes immediately. Same rule applies to R-32 (~120 psig) and R-1234yf (~40 psig).", "watch_out": "Know ESCO v10's exact ~40°F vapor targets: 110 psig (R-454B), 120 psig (R-32), 40 psig (R-1234yf)."}, {"id": "y2m41", "num": 41, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "Type III Low-Pressure Chillers (< 30 psig)", "clue": "Centrifugal water chillers operating under vacuum with refrigerants condensing under 30 psig at 104°F (R-123, R-1233zd).", "takeaway_html": "EPA groups chillers using R-123 or R-1233zd into Type III low-pressure appliances because they run under a vacuum and condense below <mark class=\"hl-blank\">30 psig at 104°F<\/mark>.", "why_it_matters": "Large commercial centrifugal chillers rely on huge vapor volume flow at sub-atmospheric evaporator pressures, requiring specialized purge systems, low-pressure rupture discs, and millimeter-Hg vacuum targets.", "watch_out": "Because evaporator and idle shells sit under vacuum, leaks suck outside air and cooling-tower water IN!"}, {"id": "y2m42", "num": 42, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "Chiller Purge Moisture Diagnostics", "clue": "Symptom matching: constant moisture in purge collector signals a leaky condenser or evaporator water tube.", "takeaway_html": "Continuous moisture collecting inside a low-pressure chiller&#x27;s high-efficiency purge unit strongly signals a <mark class=\"hl-blank\">condenser or chiller barrel tube leak<\/mark>.", "why_it_matters": "Reading purge runtime and sight-glass water volume prevents catastrophic chiller acid/corrosion damage: high purge minutes = air leak; high purge + high head pressure = purge failure; liquid water = tube breach!", "watch_out": "Always drain water boxes BEFORE recovering refrigerant when a water-tube leak is suspected!"}, {"id": "y2m43", "num": 43, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "10 psig Test vs. 15 psig Rupture Disc", "clue": "Critical Type III pressure guard: never test chiller shells above 10 psig nitrogen or the 15 psig rupture disc blows.", "takeaway_html": "When pressuring a low-pressure centrifugal chiller with dry nitrogen to hunt leaks, never exceed <mark class=\"hl-blank\">10 psig<\/mark> or you will burst the 15 psig evaporator rupture disc.", "why_it_matters": "Thin-walled low-pressure centrifugal shells and 15 psig safety rupture discs protect vessels designed for vacuum service. Over-pressuring destroys the disc and forces costly outage repairs.", "watch_out": "Keep pressure regulated strictly <= 10 psig while checking low-pressure chillers—and remember all 15 psig discs pipe outdoors!"}, {"id": "y2m44", "num": 44, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "ASHRAE Guideline 3 Vacuum Rise (2.5 mm Hg)", "clue": "Standing vacuum threshold above which a chiller starting at 1 mm Hg must undergo immediate leak-checking.", "takeaway_html": "Under ASHRAE Guideline 3 standing vacuum leak testing starting at 1 mm Hg, a chiller must be leak-repaired if pressure rebounds past <mark class=\"hl-blank\">2.5 mm Hg<\/mark>.", "why_it_matters": "During vacuum dehydration, if pressure rebounds past 2.5 mm Hg, outside air is actively infiltrating through O-rings, shaft seals, or flanges and must be fixed before charging.", "watch_out": "Also check that hot water or heating blankets safely raise charged chiller pressure > 0 psig for non-major leak repairs."}, {"id": "y2m45", "num": 45, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "Type III Water-Pump Freeze Guard", "clue": "Running system water pumps continuously during liquid/vapor recovery so dropping pressure does not freeze barrel tubes.", "takeaway_html": "Unless tube leaks are present, recover a Type III chiller with the <mark class=\"hl-blank\">water pumps and recovery compressor running<\/mark> so evaporating liquid never freezes stagnant barrel water.", "why_it_matters": "Boiling residual R-123 or R-1233zd under decreasing pressure drives shell temperatures below 32°F rapidly. Flowing water rejects heat into the boiling refrigerant and protects fragile copper/titanium tubes.", "watch_out": "Only stop water pumps if you suspect a burst tube—in that case, drain the water sides first!"}, {"id": "y2m46", "num": 46, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "130°F Chiller Oil Degassing Temp", "clue": "Target temperature to heat centrifugal compressor sump oil before draining so dissolved refrigerant vaporizes.", "takeaway_html": "Before draining compressor oil from a low-pressure chiller during teardown, warm the sump oil to <mark class=\"hl-blank\">130°F<\/mark> so trapped dissolved refrigerant boils out of the oil.", "why_it_matters": "Cold chiller oil absorbs massive amounts of low-pressure liquid refrigerant. Warming the oil to 130°F drives out dissolved refrigerant for capture before disposing of used oil.", "watch_out": "Draining cold saturated oil releases hazardous refrigerant vapors inside the mechanical room and overpressurizes oil jugs."}, {"id": "y2m47", "num": 47, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "25 mm Hg Absolute Evacuation Level", "clue": "Mandatory federal Section 608 recovery depth required on low-pressure chillers prior to major repair or disposal.", "takeaway_html": "Federal EPA regulations require pulling low-pressure Type III chillers down to an evacuation level of <mark class=\"hl-blank\">25 mm of Hg absolute<\/mark> prior to major repair or disposal.", "why_it_matters": "Because roughly 100 lbs of heavy vapor remains after draining liquid down to 0 psig in a 350-ton R-123 chiller, deep recovery down to 25 mm Hg absolute (~29\" Hg vacuum) is essential.", "watch_out": "Wait several minutes after hitting 25 mm Hg abs for rebound—if major leaks block reaching it, do NOT proceed with recovery!"}, {"id": "y2m48", "num": 48, "unit": 4, "sec": "Type III", "aim_a2l": true, "term": "R-1233zd Liquid Charge Cutoff (14\" Hg)", "clue": "ESCO v10 freeze-prevention threshold: vapor-charge R-1233zd past 14 inches Hg vacuum (~40°F @ 13\" Hg) before adding liquid.", "takeaway_html": "In an evacuated R-1233zd chiller, adding liquid deeper than <mark class=\"hl-blank\">14 inches Hg vacuum<\/mark> freezes barrel water—vapor-charge past ~13&quot; Hg (~40°F) first, then charge liquid into the lowest evaporator valve.", "why_it_matters": "Just like water-cooled A2L units, dumping raw liquid R-1233zd into a deep vacuum freezes water inside evaporator tubes instantly. Bring vapor past 14\" Hg vacuum first, then feed liquid via the lowest evaporator charging valve.", "watch_out": "Use ESCO v10's R-1233zd value (14 inches Hg vacuum)—NOT older R-123 (~20\" Hg) study guides!"}, {"id": "y2m49", "num": 49, "unit": 4, "sec": "Type III", "aim_a2l": true, "term": "R-123 (B1) vs. R-1233zd (A1)", "clue": "Safety upgrade replacing toxic HCFC R-123 (Class B1) with lower-toxicity HFO R-1233zd (Class A1).", "takeaway_html": "Replacing legacy higher-toxicity R-123 (Class B1), next-generation low-pressure HFO refrigerant R-1233zd achieves ASHRAE Standard 34 Group <mark class=\"hl-blank\">A1<\/mark>.", "why_it_matters": "R-1233zd(E) gives building owners non-flammable Class A1 safety with near-zero ODP and GWP of 1–4.5—becoming the standard drop-in successor for modern centrifugal chillers.", "watch_out": "Keep R-123 (B1, higher toxicity) vs. R-1233zd (A1, lower toxicity) straight on ASHRAE 34 comparisons."}, {"id": "y2m50", "num": 50, "unit": 4, "sec": "Type III", "aim_a2l": false, "term": "ASHRAE 15 Oxygen Displacement Rule", "clue": "Machinery-room rule requiring detectors/alarms for ALL safety groups because refrigerants are heavier than air and displace oxygen.", "takeaway_html": "When concentration passes the TLV-TWA, ASHRAE Standard 15 mandates chiller-room detectors and alarms for ALL safety groups because refrigerants are <mark class=\"hl-blank\">heavier than air and displace oxygen<\/mark>.", "why_it_matters": "Even non-flammable, non-toxic A1 gases like R-134a or R-1233zd silently pool along chiller-room floors and suffocate technicians when leaks pass the TLV-TWA without warning sensors and exhaust fans.", "watch_out": "Continuous mechanical ventilation only waives the detector rule for R-717 ammonia—all other chiller rooms still require detectors!"}], "study_items": [{"num": 1, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "When properly fitted with low-loss shutoffs, a tiny puff of refrigerant escaping during hose disconnect is permitted under EPA rules as a "}, {"t": "blank", "v": "de-minimis release", "w": "long", "choices": ["negligible leak exemption", "passive reclamation", "authorized purge vent", "de-minimis release", "routine blowout", "system mothballing"]}, {"t": "text", "v": "."}], "blanks": ["de-minimis release"], "why_it_matters": "Low-loss manual shutoffs or self-sealing fittings trap almost all liquid inside the hoses so disconnecting gauges releases only microscopic vapor. Good technique keeps emissions compliant and protects technicians from liquid frostbite.", "watch_out": "Knowing releases or venting because you skipped low-loss fittings does NOT qualify as de-minimis."}, {"num": 2, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "EPA recovery evacuation targets are expressed in psig or "}, {"t": "blank", "v": "inches/millimeters of Hg", "w": "long", "choices": ["feet of static head", "pounds per cubic foot", "BTU per pound", "inches of water column (w.c.)", "microns", "inches/millimeters of Hg"]}, {"t": "text", "v": ", whereas deep pump dehydration before recharging is measured in "}, {"t": "blank", "v": "microns", "w": "short", "choices": ["microns", "mm Hg absolute", "atmospheres", "psig", "inches Hg", "in. w.c."]}, {"t": "text", "v": "."}], "blanks": ["inches/millimeters of Hg", "microns"], "why_it_matters": "On both the EPA exam and real jobsites, EPA recovery targets confirm refrigerant mass has been removed, while a micron gauge verifies non-condensables and moisture are boiled out (< 500 microns) before recharging.", "watch_out": "Never choose 'microns' for a federal Section 608 recovery evacuation level—look for psig, in. Hg, or mm Hg absolute!"}, {"num": 3, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "UV sunlight liberates free chlorine atoms from CFCs/HCFCs to break down O3 molecules into breathable oxygen (O2) and "}, {"t": "blank", "v": "chlorine monoxide (ClO)", "w": "long", "choices": ["carbon dioxide (CO2)", "sulfur dioxide (SO2)", "hydrogen fluoride (HF)", "phosgene (COCl2)", "chlorine monoxide (ClO)", "nitrogen oxide (NOx)"]}, {"t": "text", "v": "."}], "blanks": ["chlorine monoxide (ClO)"], "why_it_matters": "One CFC/HCFC chlorine atom acts as a catalyst, forming ClO + O2, releasing chlorine back again, and destroying up to 100,000 ozone molecules over decades in the stratosphere.", "watch_out": "Ozone is destroyed chemically by ClO formation—not by carbon monoxide or nitrogen displacement."}, {"num": 4, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "EPA indices assign an Ozone Depletion Potential (ODP) benchmark of 1.0 to R-11 and a Global Warming Potential (GWP) baseline of 1.0 to "}, {"t": "blank", "v": "R-744 (CO2)", "w": "med", "choices": ["R-1234yf (HFO)", "R-11 (CFC-11)", "R-22 (HCFC-22)", "R-410A (Blend)", "R-744 (CO2)", "R-134a (HFC-134a)"]}, {"t": "text", "v": "."}], "blanks": ["R-744 (CO2)"], "why_it_matters": "Every ODP and GWP rating on modern spec sheets compares against these two reference substances. That is why R-410A shows GWP = 2,088 (2,088 times worse per pound than CO2 over 100 years) while HFO blends cut that sharply.", "watch_out": "Do not swap ODP (R-11 = 1.0) and GWP (CO2 / R-744 = 1.0) baselines on test questions."}, {"num": 5, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Subsection (h) of the federal "}, {"t": "blank", "v": "AIM Act of 2020", "w": "med", "choices": ["Clean Water Act", "ASHRAE Standard 34", "Montreal Protocol of 1987", "OSHA Hazard Standard", "AIM Act of 2020", "Kyoto Protocol"]}, {"t": "text", "v": " enforces leak-repair and reclamation mandates for HFC refrigerants and substitutes carrying a "}, {"t": "blank", "v": "GWP greater than 53", "w": "med", "choices": ["charge over 5 pounds", "boiling point below 0°F", "flame speed over 10 cm/s", "ODP equal to 1.0", "ODP greater than 0.05", "GWP greater than 53"]}, {"t": "text", "v": "."}], "blanks": ["AIM Act of 2020", "GWP greater than 53"], "why_it_matters": "Enacted in late 2020, the American Innovation and Manufacturing (AIM) Act drives the U.S. transition from R-410A/R-404A to A2L and HFO refrigerants while expanding EPA repair, recovery, and cylinder tracking mandates.", "watch_out": "ESCO v10 highlights the GWP > 53 threshold under subsection (h); pure HFOs like R-1234yf (< 1 GWP) fall below it."}, {"num": 6, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Under ASHRAE Standard 34, subclass 2L denotes mildly flammable refrigerants exhibiting a maximum flame propagation speed of "}, {"t": "blank", "v": "less than 10 cm/s", "w": "med", "choices": ["exactly 25 cm/s", "zero flame propagation", "between 20 and 50 cm/s", "greater than 67 cm/s", "less than 10 cm/s", "above 100 cm/s"]}, {"t": "text", "v": "."}], "blanks": ["less than 10 cm/s"], "why_it_matters": "Low burning velocity (< 10 cm/s) means an A2L flame front moves slowly and self-extinguishes easily compared with fast hydrocarbon A3 gases—allowing residential equipment up to dozens of pounds with proper airflow mitigation.", "watch_out": "Only subclass 2L carries the < 10 cm/s velocity cap; Class 2 and Class 3 burn much faster and with higher energy."}, {"num": 7, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "On the ASHRAE Standard 34 safety matrix, R-454B, R-32, and R-1234yf are rated Class "}, {"t": "blank", "v": "A2L", "w": "short", "choices": ["B1", "A2", "A3", "A2L", "A1", "B2L"]}, {"t": "text", "v": ", while toxic ammonia (R-717) carries Class "}, {"t": "blank", "v": "B2L", "w": "short", "choices": ["B2L", "A3", "B3", "B1", "A1", "A2L"]}, {"t": "text", "v": "."}], "blanks": ["A2L", "B2L"], "why_it_matters": "Letters A/B indicate lower vs. higher toxicity, and numbers 1/2L/2/3 track flammability. Knowing your refrigerant's ASHRAE group determines which sensors, ventilation rates, and recovery equipment you must deploy.", "watch_out": "R-717 ammonia is mildly flammable AND higher toxicity (B2L)—never lump it into A2L or A3!"}, {"num": 8, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "When charging zeotropic 400-series blends using a P/T table, check condenser subcooling with the "}, {"t": "blank", "v": "bubble point (liquid)", "w": "long", "choices": ["triple point", "bubble point (liquid)", "saturated enthalpy", "dew point (vapor)", "glide average", "critical pressure"]}, {"t": "text", "v": " column and suction superheat with the "}, {"t": "blank", "v": "dew point (vapor)", "w": "long", "choices": ["ambient dry-bulb", "bubble point (liquid)", "discharge curve", "critical pressure", "subcooled liquid", "dew point (vapor)"]}, {"t": "text", "v": " column."}], "blanks": ["bubble point (liquid)", "dew point (vapor)"], "why_it_matters": "Blends like R-407C and R-454B boil and condense across a temperature glide rather than at one flat temperature. Reading the wrong column on your T/P app throws off target superheat/subcooling calculations.", "watch_out": "Think 'Bubble = Boiler/Liquid = Subcooling' and 'Dew = Vapor = Superheat' so you never invert the columns."}, {"num": 9, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Because direct drop-in replacements do not exist, federal law strictly prohibits a technician from using R-454B or R-32 to "}, {"t": "blank", "v": "top off an R-410A system", "w": "long", "choices": ["evacuate an A2L chiller", "top off an R-410A system", "label a recovery cylinder", "pressure test with nitrogen", "recover an R-410A system", "seal a flare connection"]}, {"t": "text", "v": "."}], "blanks": ["top off an R-410A system"], "why_it_matters": "Mixing R-410A with A2L refrigerants turns the entire system into a non-reclaimable mixed waste stream, alters pressures unpredictably, voids UL listings/warranties, and violates Section 608 / AIM Act rules.", "watch_out": "Never be fooled by similar ~120 psig evaporator pressures—R-454B and R-32 are NEVER drop-ins for R-410A."}, {"num": 10, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "Knowingly releasing regulated refrigerant during service or violating Clean Air Act Section 608 carries civil penalties exceeding "}, {"t": "blank", "v": "$40,000 per day, per violation", "w": "long", "choices": ["$100,000 per contractor", "$2,500 per pound vented", "$10,000 per calendar year", "$40,000 per day, per violation", "$5,000 per appliance", "$15,000 one-time citation"]}, {"t": "text", "v": "."}], "blanks": ["$40,000 per day, per violation"], "why_it_matters": "EPA enforces Section 608 with severe fines, court costs, public whistleblower bounties, and permanent certification revocation—making proper recovery mandatory on every single service call.", "watch_out": "Outdated study sheets quote lower legacy numbers; ESCO v10 specifically states more than $40,000 per day, per violation."}, {"num": 11, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Natural zero-ODP gases exempt from Section 608 sales restrictions and recovery mandates include ammonia (R-717), propane (R-290), isobutane (R-600a), and "}, {"t": "blank", "v": "R-744 (CO2)", "w": "med", "choices": ["R-404A", "R-454B", "R-410A", "R-22", "R-744 (CO2)", "R-134a"]}, {"t": "text", "v": "."}], "blanks": ["R-744 (CO2)"], "why_it_matters": "Because ammonia, propane, isobutane, and carbon dioxide do not deplete stratospheric ozone or carry high GWP, EPA does not mandate 608 recovery—though shop safety and local fire codes still strictly apply.", "watch_out": "Only these exempt natural gases skip recovery; ALL HFCs, HCFCs, CFCs, and HFOs still require certified recovery in ESCO v10!"}, {"num": 12, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "Used refrigerant may be recycled back into systems owned by the same owner, but before resale to another owner it must be chemically reprocessed to "}, {"t": "blank", "v": "AHRI 700", "w": "med", "choices": ["DOT-4BA400", "AHRI 700", "ASHRAE 34", "AHRI 740", "UL 60335-2-24", "ASHRAE 15"]}, {"t": "text", "v": " purity specifications."}], "blanks": ["AHRI 700"], "why_it_matters": "Field recycling machines only filter moisture and oil so refrigerant can go back into the SAME owner's appliances. Only EPA-certified reclaimers restore mixed acids, oils, and moisture to AHRI 700 virgin specs for resale.", "watch_out": "Do not confuse AHRI 740 (recovery/recycling equipment performance rating) with AHRI 700 (chemical purity for resale)."}, {"num": 13, "unit": 1, "sec": "Core", "aim_a2l": false, "segments": [{"t": "text", "v": "During an isolated 500-micron decay test, a pressure climb that levels off indicates lingering moisture, whereas a "}, {"t": "blank", "v": "steady rise", "w": "med", "choices": ["oscillating vacuum pulse", "constant level for 10 minutes", "brief dip below 100 microns", "steady rise", "stabilized plateau at 450 microns", "sudden drop to zero"]}, {"t": "text", "v": " proves a system leak exists."}], "blanks": ["steady rise"], "why_it_matters": "After closing the manifold valves at <= 500 microns, trapped water vaporizes until reaching equilibrium and levels off, whereas an air leak keeps driving pressure steadily up toward atmospheric pressure.", "watch_out": "Always connect the electronic micron gauge far from the vacuum pump so pump blank-off doesn't mask wet coils or leaks."}, {"num": 14, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Piping and process stubs containing flammable refrigerants require a permanent red sleeve or paint band extending at least "}, {"t": "blank", "v": "1 inch in both directions", "w": "long", "choices": ["3 inches around the compressor", "1/4 inch on the fitting", "1 inch in both directions", "12 inches across the valve", "6 inches on one side only", "2 inches on the high side only"]}, {"t": "text", "v": " from service connections, and frost on sight glasses should be cleared with alcohol spray."}], "blanks": ["1 inch in both directions"], "why_it_matters": "Clear red process-tube markers immediately alert future technicians and firefighters that flammable refrigerant occupies the circuit before cutting, piercing, or lighting a brazing torch.", "watch_out": "If ice obscures a flammable system's sight glass, melt it safely with alcohol spray—never heat it with a torch or scrape metal."}, {"num": 15, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Unlike single-use A1 tanks fitted with fusible rupture discs, disposable A2L cylinders safeguard against overpressure using "}, {"t": "blank", "v": "spring-loaded pressure relief valves", "w": "long", "choices": ["one-time rupture discs", "manual Schrader stems", "spring-loaded pressure relief valves", "fusible lead plugs", "non-resettable burst caps", "copper shear pins"]}, {"t": "text", "v": "."}], "blanks": ["spring-loaded pressure relief valves"], "why_it_matters": "If a disposable A2L jug gets too warm in a service van, a spring-loaded relief valve bleeds excess vapor pressure and reseats once pressure drops—preventing an entire tank of mildly flammable gas from dumping continuously.", "watch_out": "Legacy A1 disposable tanks used rupture discs; A2L disposable cylinders switch to spring-loaded pressure relief valves."}, {"num": 16, "unit": 1, "sec": "Core", "aim_a2l": true, "segments": [{"t": "text", "v": "Disposable A2L refrigerant jugs carry a red shoulder stripe and feature a reverse "}, {"t": "blank", "v": "1/4-inch left-hand thread", "w": "long", "choices": ["3/4-inch NPT taper", "1/4-inch left-hand thread", "1/4-inch right-hand thread", "5/16-inch mini-split SAE", "3/8-inch standard flare", "1/2-inch ACME automotive"]}, {"t": "text", "v": " outlet preventing accidental hose hookup to standard A1 manifolds."}], "blanks": ["1/4-inch left-hand thread"], "why_it_matters": "Left-hand CGA-166 threads prevent accidentally connecting standard A1 charging hoses to mildly flammable A2L cylinders and remind technicians to verify leak detectors and recovery machines are A2L-rated.", "watch_out": "Trying to crank a standard right-hand 1/4\" hose onto an A2L valve strips the brass threads—spin a LH adapter counterclockwise to tighten."}, {"num": 17, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "Federal rules classify a Type I small appliance strictly as a factory-charged, hermetically sealed product holding "}, {"t": "blank", "v": "five pounds or less", "w": "med", "choices": ["two pounds or less", "under one hundred pounds", "ten pounds or less", "five pounds or less", "fifty pounds or less", "fifteen pounds or less"]}, {"t": "text", "v": " of refrigerant (excluding MVACs and split systems)."}], "blanks": ["five pounds or less"], "why_it_matters": "Dorm refrigerators, ice makers, window ACs, and dehumidifiers arrive completely brazed and charged at the factory with <= 5 lbs, falling under Type I recovery rules.", "watch_out": "A field-piped ductless mini-split holding only 3 lbs is STILL NOT Type I—field assembly puts it under Type II!"}, {"num": 18, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "When using post-11/15/1993 recovery equipment on a small appliance whose compressor is operative, technicians must capture at least "}, {"t": "blank", "v": "90%", "w": "short", "choices": ["80%", "90%", "95%", "70%", "50%", "100%"]}, {"t": "text", "v": " of the factory refrigerant charge."}], "blanks": ["90%"], "why_it_matters": "When an appliance's compressor operates, its pumping action drives warm vapor cleanly out of the evaporator into the recovery tank—allowing recovery machines to hit the 90% EPA benchmark quickly.", "watch_out": "ESCO v10 specifies 90% only (no outdated 'or 4 inches Hg vacuum' fallback)."}, {"num": 19, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "When a Type I small appliance arrives with an inoperative (burned-out or seized) compressor, post-1993 equipment must recover at least "}, {"t": "blank", "v": "80%", "w": "short", "choices": ["95%", "80%", "90%", "65%", "50%", "75%"]}, {"t": "text", "v": " of the charge."}], "blanks": ["80%"], "why_it_matters": "A dead compressor leaves cold liquid refrigerant trapped in the evaporator and compressor oil sump, so active recovery pumps (assisted by dual high/low taps and mild heat) must capture at least 80%.", "watch_out": "Remember: 80% for INOPERATIVE compressor, 90% for OPERATIVE compressor."}, {"num": 20, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "Passive (system-dependent) recovery using a non-pressurized bag or container on HCFC/HFC appliances is restricted to a maximum system charge of "}, {"t": "blank", "v": "15 pounds", "w": "short", "choices": ["15 pounds", "5 pounds", "25 pounds", "200 pounds", "50 pounds", "10 pounds"]}, {"t": "text", "v": "."}], "blanks": ["15 pounds"], "why_it_matters": "Passive recovery relies purely on internal system pressure to push vapor out without an active recovery compressor—valid only on small systems under 15 lbs, and Type I techs don't legally have to own an active recovery unit.", "watch_out": "Over 15 lbs, system-dependent recovery is insufficient and an active self-contained EPA recovery machine is mandatory."}, {"num": 21, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "Because tiny capillary tubes and internal compressor valves choke off flow when a compressor fails, tapping both high and low sides helps "}, {"t": "blank", "v": "improve the speed of recovery", "w": "long", "choices": ["raise compressor winding temperature", "improve the speed of recovery", "bypass EPA evacuation limits", "separate POE oil from copper", "convert passive tanks to active", "flush non-condensables out"]}, {"t": "text", "v": "."}], "blanks": ["improve the speed of recovery"], "why_it_matters": "Tiny capillary tubes and sealed compressor discharge check valves restrict vapor flow to a trickle when pulling from only one port. Accessing both sides pulls liquid and vapor out smoothly from both halves of the loop.", "watch_out": "Pulling solely from one port on a plugged capillary refrigerator can leave pounds of liquid trapped inside the evaporator!"}, {"num": 22, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "Because gasketed solderless piercing valves tend to seep slowly over time, always leak-check them first and "}, {"t": "blank", "v": "never leave them on the system", "w": "long", "choices": ["never leave them on the system", "paint them silk grey", "wrap them in black tape", "pump nitrogen past them annually", "tighten them with thread locker", "leave both caps vented outdoors"]}, {"t": "text", "v": " after service."}], "blanks": ["never leave them on the system"], "why_it_matters": "Rubber-gasketed bolt-on piercing valves loosen through thermal heating/cooling cycles and vibration, causing chronic slow leaks months later.", "watch_out": "Always braze on a proper copper access port or pinch/braze shut piercing stubs before completing repairs."}, {"num": 23, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "At 80°F ambient temperature, pure R-134a rests near "}, {"t": "blank", "v": "87 psig", "w": "short", "choices": ["118 psig", "40 psig", "62 psig", "87 psig", "235 psig", "134 psig"]}, {"t": "text", "v": "; any cylinder reading significantly higher signals trapped air/non-condensables requiring venting or reclamation."}], "blanks": ["87 psig"], "why_it_matters": "Dalton's Law means trapped air stacks partial pressure on top of pure R-134a vapor pressure. Letting a recovery tank stabilize to ambient room temperature and checking a P/T chart prevents ruining reclaimed batches.", "watch_out": "Never try to check air contamination immediately after vigorous recovery—wait for cylinder temperature to equalize to room temp first!"}, {"num": 24, "unit": 2, "sec": "Type I", "aim_a2l": true, "segments": [{"t": "text", "v": "Under UL 60335-2-24 and EPA SNAP Ruling 22, flammable Class A3 hydrocarbon charges (R-290, R-600a, R-441A) in household refrigerators cannot exceed "}, {"t": "blank", "v": "150 g (5.3 oz)", "w": "med", "choices": ["300 g (10.6 oz)", "150 g (5.3 oz)", "1.5 lbs (680 g)", "60 g (2.1 oz)", "500 g (17.6 oz)", "5.0 lbs (2,268 g)"]}, {"t": "text", "v": "."}], "blanks": ["150 g (5.3 oz)"], "why_it_matters": "Limiting household refrigerators and freezers to <= 150 grams ensures that even a complete catastrophic leak cannot fill a typical kitchen with an explosive lower-flammability-limit cloud.", "watch_out": "Never confuse the 5-lb EPA Type I statutory definition with the 150 g (5.3 oz) UL 60335-2-24 A3 charge limit!"}, {"num": 25, "unit": 2, "sec": "Type I", "aim_a2l": true, "segments": [{"t": "text", "v": "Flammable Class A3 hydrocarbon refrigerants are certified solely for new factory-built enclosures and are "}, {"t": "blank", "v": "not approved for retrofit", "w": "long", "choices": ["safe with standard spark relays", "not approved for retrofit", "approved for split systems only", "mandatory in 50+ lb chillers", "exempt from ASHRAE 34 labeling", "allowed as drop-ins for R-134a"]}, {"t": "text", "v": " into existing refrigerators or split systems."}], "blanks": ["not approved for retrofit"], "why_it_matters": "Older appliances contain unsealed thermostat contacts, relays, and arcing overload switches capable of igniting leaking propane/isobutane immediately.", "watch_out": "Even though A3 gases are environmentally exempt from 608 recovery, retrofitting them into legacy equipment is strictly illegal."}, {"num": 26, "unit": 2, "sec": "Type I", "aim_a2l": false, "segments": [{"t": "text", "v": "Never overheat or weld near lines holding CFC/HCFC vapor: open flames plus oxygen decompose those refrigerants into acidic fumes and deadly "}, {"t": "blank", "v": "phosgene gas", "w": "med", "choices": ["hydrogen peroxide", "phosgene gas", "pure nitrogen oxide", "ammonia vapor", "chlorine dioxide", "carbonic mist"]}, {"t": "text", "v": "."}], "blanks": ["phosgene gas"], "why_it_matters": "Inhalation of phosgene gas and hydrochloric/hydrofluoric acid mists causes severe chemical lung injury—plus venting creates extreme combustion corrosion inside copper lines.", "watch_out": "Always recover refrigerant completely and flow dry nitrogen before using any brazing torch or leak-checking near open flames."}, {"num": 27, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "At 104°F condensing temperature, High-Pressure refrigerants (like R-22 and R-410A) fall between 155 and 340 psig, whereas Very-High-Pressure gases (like R-744) measure "}, {"t": "blank", "v": "over 340 psig at 104°F", "w": "long", "choices": ["exactly 110 psig at 104°F", "over 340 psig at 104°F", "100 to 200 psig at 104°F", "below 30 psig at 104°F", "30 to 155 psig at 104°F", "below 0 psig at 104°F"]}, {"t": "text", "v": "."}], "blanks": ["over 340 psig at 104°F"], "why_it_matters": "These pressure classifications govern which DOT cylinder ratings, hose burst limits, and EPA recovery vacuum levels apply to commercial rooftop and supermarket racks.", "watch_out": "R-410A (~338 psig @ 104°F) sits at the top of High-Pressure (<340 psig), whereas CO2 (R-744) jumps well into Very-High-Pressure!"}, {"num": 28, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Under ESCO 10th Edition Section 608 standards, mandatory annual leak-rate tracking and repair rules trigger at a full charge of "}, {"t": "blank", "v": "50 pounds or greater", "w": "med", "choices": ["500 pounds or greater", "200 pounds or greater", "15 pounds or greater", "100 pounds or greater", "50 pounds or greater", "5 pounds or greater"]}, {"t": "text", "v": "."}], "blanks": ["50 pounds or greater"], "why_it_matters": "Facility owners maintaining rooftop chillers and supermarket racks >= 50 lbs must track every pound added, calculate annualized leak rates, and meet strict federal repair deadlines.", "watch_out": "On ESCO v10 certification exams, always stick to '50 pounds or greater' as the regulated threshold!"}, {"num": 29, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "EPA maximum annual leak thresholds for 50+ lb appliances are 10% Comfort Cooling, 20% Commercial Refrigeration, and "}, {"t": "blank", "v": "30% Industrial Process Refrigeration", "w": "long", "choices": ["20% Commercial Refrigeration", "50% Ammonia Refrigeration", "10% Comfort Cooling", "35% Dual-Use Chillers", "30% Industrial Process Refrigeration", "15% Small Appliances"]}, {"t": "text", "v": ", governed by whichever category uses the largest cooling share."}], "blanks": ["30% Industrial Process Refrigeration"], "why_it_matters": "Commercial refrigeration food-storage systems and industrial process chillers endure harsh thermal vibration, earning higher allowances than office comfort chillers. Dual-use racks use whichever side exceeds 50% of capacity.", "watch_out": "Watch dual-use questions carefully: 55% industrial manufacturing + 45% office AC means 30% IPR rules apply!"}, {"num": 30, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Once a 50+ lb appliance crosses its annual leak threshold, repairs and the initial pre-charge verification test must finish within "}, {"t": "blank", "v": "30 days", "w": "short", "choices": ["12 months", "30 days", "18 months", "90 days", "14 days", "10 days"]}, {"t": "text", "v": "."}], "blanks": ["30 days"], "why_it_matters": "Facilities cannot continually dump refrigerant into leaking supermarkets or chillers—if repairs cannot finish in 30 days, the owner must obtain an extension, mothball, or implement a 12-month (or 18-month exempt-conversion) retirement plan.", "watch_out": "Initial verification happens BEFORE full recharging; follow-up verification happens AFTER returning to normal operation (within 10 days)."}, {"num": 31, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "If a regulated 50+ lb system experiences a leak rate of 35% or higher, federal rules mandate a "}, {"t": "blank", "v": "minimum of two successful verification tests", "w": "long", "choices": ["automatic 12-month repair waiver", "mandatory EPA shutdown within 24 hours", "annual visual soap-bubble log", "minimum of two successful verification tests", "single 24-hour standing test only", "immediate compressor replacement"]}, {"t": "text", "v": " (initial before charging plus follow-up under normal operation)."}], "blanks": ["minimum of two successful verification tests"], "why_it_matters": "High leak rates signal multiple loose joints or cracked heat-exchanger headers, so passing a static initial check before charging AND a second dynamic test under full operating vibration within 10 days prevents immediate repeat losses.", "watch_out": "Record BOTH initial and follow-up test dates and keep logs for 3 years!"}, {"num": 32, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "If a 50+ lb regulated appliance leaks "}, {"t": "blank", "v": "more than 125%", "w": "med", "choices": ["more than 200%", "more than 20%", "more than 50%", "more than 100%", "more than 125%", "more than 35%"]}, {"t": "text", "v": " of its nameplate charge within a calendar year, the owner/operator must file a leak report with the EPA."}], "blanks": ["more than 125%"], "why_it_matters": "Losing more than 1.25x the entire system charge across twelve months triggers direct EPA scrutiny detailing all repair dates, refrigerant additions, and corrective actions.", "watch_out": "Even if individual repairs finished inside 30 days, exceeding >125% total annual loss still requires reporting to the EPA!"}, {"num": 33, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Following repairs, Commercial and IPR systems exceeding 500 lbs must be leak-inspected "}, {"t": "blank", "v": "once every three months", "w": "med", "choices": ["only after a pressure drop", "every two years", "once every six months", "once every thirty days", "once every twelve months", "once every three months"]}, {"t": "text", "v": " until four consecutive quarters prove compliant."}], "blanks": ["once every three months"], "why_it_matters": "Large supermarket racks over 500 lbs require quarterly inspections until four consecutive quarterly calculations demonstrate compliance below the 20%/30% limit (smaller 50–500 lb systems inspect annually).", "watch_out": "Keep >=500 lb (quarterly) distinct from 50–500 lb Com/IPR and >=50 lb Comfort Cooling (annually)."}, {"num": 34, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Using post-11/15/1993 recovery equipment before major service, High-Pressure systems holding 200 lbs or more must pull down to "}, {"t": "blank", "v": "10\" Hg", "w": "short", "choices": ["10\" Hg", "0\" Hg", "25 mm Hg abs", "15\" Hg", "500 microns", "4\" Hg"]}, {"t": "text", "v": " (while <200 lbs pulls to 0\" Hg, and Medium >=200 lbs pulls to 15\" Hg)."}], "blanks": ["10\" Hg"], "why_it_matters": "Pulling heavy commercial systems into specified vacuums captures dense residual vapor dissolved in compressor crankcases before torches or open atmosphere enter the piping.", "watch_out": "R-410A holding 240 lbs IS >= 200 lbs High-Pressure—so it requires 10\" Hg vacuum, NOT 0\" Hg!"}, {"num": 35, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Always pause a few minutes after reaching recovery vacuum to watch for trapped oil outgassing; if severe leaks prevent vacuum, stop recovery at "}, {"t": "blank", "v": "0 psig (atmospheric pressure)", "w": "long", "choices": ["0 psig (atmospheric pressure)", "30 psig nitrogen hold", "15\" Hg vacuum", "500 microns", "25 mm Hg absolute", "10\" Hg vacuum"]}, {"t": "text", "v": "."}], "blanks": ["0 psig (atmospheric pressure)"], "why_it_matters": "Warm compressor oil releases trapped refrigerant slowly; waiting confirms recovery is truly complete. Conversely, pulling vacuum against a snapped copper header draws air and moisture inside and risks cylinder explosion.", "watch_out": "Recovering to 0 psig under a major leak applies ONLY when vacuum is physically unattainable due to the leak—document the leak on the work order."}, {"num": 36, "unit": 3, "sec": "Type II", "aim_a2l": true, "segments": [{"t": "text", "v": "Even though R-410A is half R-32, switching a recovery machine from R-410A to R-32 requires that the machine "}, {"t": "blank", "v": "must first be cleaned out", "w": "long", "choices": ["must first be cleaned out", "can recover both immediately", "requires raising cutoff to 500 psig", "must stay front-seated", "needs R-134a oil added", "only needs a new sight glass"]}, {"t": "text", "v": " to eliminate cross-contamination."}], "blanks": ["must first be cleaned out"], "why_it_matters": "Although R-410A contains 50% R-32, its other half is R-125. Mixing even residual R-125 into pure R-32 ruins purity, shifts pressures, and turns recovered R-32 into un-reclaimable hazardous waste.", "watch_out": "Never assume shared chemical components make A2L R-32 and A1 R-410A interchangeable inside the same uncleaned recovery rig!"}, {"num": 37, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "When inspecting a quiet system or idle open-drive compressor shaft seal for slow winter leaks, first scan for "}, {"t": "blank", "v": "traces of oil", "w": "med", "choices": ["traces of oil", "ice crystals on the TXV inlet", "bubbles in the purge receiver", "peeling condenser paint", "high micron vacuum readings", "green corrosion on electrical lugs"]}, {"t": "text", "v": " before applying soap bubbles."}], "blanks": ["traces of oil"], "why_it_matters": "Circulating POE or mineral oil accumulates grime right at slow pinholes or hardened lip seals during winter shutdowns—narrowing leak checks before energizing nitrogen.", "watch_out": "Confirm suspect oily seals with soap solution or an electronic detector before condemning expensive compressor seals."}, {"num": 38, "unit": 3, "sec": "Type II", "aim_a2l": false, "segments": [{"t": "text", "v": "Never energize a hermetic compressor while under deep vacuum because thin evacuated vapor cannot insulate high voltage, causing arcing that destroys "}, {"t": "blank", "v": "compressor motor windings", "w": "long", "choices": ["compressor motor windings", "evaporator rupture discs", "low-loss hose depressors", "liquid line filter-driers", "condenser water tubes", "thermistor sensing bulbs"]}, {"t": "text", "v": "."}], "blanks": ["compressor motor windings"], "why_it_matters": "Under deep vacuum there are too few gas molecules to carry dielectric strength or cool motor windings—causing terminal-to-terminal flashover inside the sealed shell.", "watch_out": "Always ensure refrigerant vapor breaks vacuum past atmospheric pressure (or use an external recovery machine) before powering any hermetic compressor."}, {"num": 39, "unit": 3, "sec": "Type II", "aim_a2l": true, "segments": [{"t": "text", "v": "To prevent fractionation while topping up an operating unit with a 400-series blend, meter liquid refrigerant carefully "}, {"t": "blank", "v": "throttled into the low side", "w": "long", "choices": ["dumped liquid into the crankcase", "mixed with nitrogen pre-charge", "charged as vapor from the top valve", "throttled into the low side", "poured rapidly into the discharge", "pushed above 104°F saturation"]}, {"t": "text", "v": " through a charging adapter."}], "blanks": ["throttled into the low side"], "why_it_matters": "Zeotropic blends must leave the cylinder as liquid so lower-boiling fractions don't escape first. Using a throttling valve/manifold adapter converts that metered liquid into cold mist before entering the compressor.", "watch_out": "Never charge wide-open raw liquid straight into the suction valve of an active compressor!"}, {"num": 40, "unit": 3, "sec": "Type II", "aim_a2l": true, "segments": [{"t": "text", "v": "To prevent freezing water tubes when charging an evacuated R-454B water-cooled heat exchanger, introduce vapor first to roughly "}, {"t": "blank", "v": "110 psig (about 40°F)", "w": "long", "choices": ["25 psig (sub-zero)", "40 psig (about 40°F)", "110 psig (about 40°F)", "0 psig (atmospheric)", "240 psig (about 80°F)", "15 psig (below freezing)"]}, {"t": "text", "v": " before opening liquid feed."}], "blanks": ["110 psig (about 40°F)"], "why_it_matters": "Dropping liquid R-454B into an evacuated heat exchanger drops refrigerant boiling temperature far below 32°F, bursting water-side tubes immediately. Same rule applies to R-32 (~120 psig) and R-1234yf (~40 psig).", "watch_out": "Know ESCO v10's exact ~40°F vapor targets: 110 psig (R-454B), 120 psig (R-32), 40 psig (R-1234yf)."}, {"num": 41, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "EPA groups chillers using R-123 or R-1233zd into Type III low-pressure appliances because they run under a vacuum and condense below "}, {"t": "blank", "v": "30 psig at 104°F", "w": "med", "choices": ["87 psig at 80°F", "155 psig at 104°F", "110 psig at 40°F", "100 psig at 70°F", "30 psig at 104°F", "340 psig at 104°F"]}, {"t": "text", "v": "."}], "blanks": ["30 psig at 104°F"], "why_it_matters": "Large commercial centrifugal chillers rely on huge vapor volume flow at sub-atmospheric evaporator pressures, requiring specialized purge systems, low-pressure rupture discs, and millimeter-Hg vacuum targets.", "watch_out": "Because evaporator and idle shells sit under vacuum, leaks suck outside air and cooling-tower water IN!"}, {"num": 42, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "Continuous moisture collecting inside a low-pressure chiller's high-efficiency purge unit strongly signals a "}, {"t": "blank", "v": "condenser or chiller barrel tube leak", "w": "long", "choices": ["slightly undercharged liquid receiver", "condenser or chiller barrel tube leak", "calibrated micron sensor drift", "failed crankcase heater relay", "back-seated service valve stem", "clogged mechanical air vent screen"]}, {"t": "text", "v": "."}], "blanks": ["condenser or chiller barrel tube leak"], "why_it_matters": "Reading purge runtime and sight-glass water volume prevents catastrophic chiller acid/corrosion damage: high purge minutes = air leak; high purge + high head pressure = purge failure; liquid water = tube breach!", "watch_out": "Always drain water boxes BEFORE recovering refrigerant when a water-tube leak is suspected!"}, {"num": 43, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "When pressuring a low-pressure centrifugal chiller with dry nitrogen to hunt leaks, never exceed "}, {"t": "blank", "v": "10 psig", "w": "short", "choices": ["10 psig", "110 psig", "25 psig", "150 psig", "15 psig", "50 psig"]}, {"t": "text", "v": " or you will burst the 15 psig evaporator rupture disc."}], "blanks": ["10 psig"], "why_it_matters": "Thin-walled low-pressure centrifugal shells and 15 psig safety rupture discs protect vessels designed for vacuum service. Over-pressuring destroys the disc and forces costly outage repairs.", "watch_out": "Keep pressure regulated strictly <= 10 psig while checking low-pressure chillers—and remember all 15 psig discs pipe outdoors!"}, {"num": 44, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "Under ASHRAE Guideline 3 standing vacuum leak testing starting at 1 mm Hg, a chiller must be leak-repaired if pressure rebounds past "}, {"t": "blank", "v": "2.5 mm Hg", "w": "short", "choices": ["2.5 mm Hg", "500 microns", "10\" Hg", "1.0 mm Hg", "25 mm Hg", "15 psig"]}, {"t": "text", "v": "."}], "blanks": ["2.5 mm Hg"], "why_it_matters": "During vacuum dehydration, if pressure rebounds past 2.5 mm Hg, outside air is actively infiltrating through O-rings, shaft seals, or flanges and must be fixed before charging.", "watch_out": "Also check that hot water or heating blankets safely raise charged chiller pressure > 0 psig for non-major leak repairs."}, {"num": 45, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "Unless tube leaks are present, recover a Type III chiller with the "}, {"t": "blank", "v": "water pumps and recovery compressor running", "w": "long", "choices": ["evaporator rupture disc removed", "condenser fans locked at 100%", "water pumps and recovery compressor running", "chiller barrel completely flooded dry", "suction service valves front-seated", "purge unit and oil heater off only"]}, {"t": "text", "v": " so evaporating liquid never freezes stagnant barrel water."}], "blanks": ["water pumps and recovery compressor running"], "why_it_matters": "Boiling residual R-123 or R-1233zd under decreasing pressure drives shell temperatures below 32°F rapidly. Flowing water rejects heat into the boiling refrigerant and protects fragile copper/titanium tubes.", "watch_out": "Only stop water pumps if you suspect a burst tube—in that case, drain the water sides first!"}, {"num": 46, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "Before draining compressor oil from a low-pressure chiller during teardown, warm the sump oil to "}, {"t": "blank", "v": "130°F", "w": "short", "choices": ["212°F", "95°F", "130°F", "40°F", "32°F", "70°F"]}, {"t": "text", "v": " so trapped dissolved refrigerant boils out of the oil."}], "blanks": ["130°F"], "why_it_matters": "Cold chiller oil absorbs massive amounts of low-pressure liquid refrigerant. Warming the oil to 130°F drives out dissolved refrigerant for capture before disposing of used oil.", "watch_out": "Draining cold saturated oil releases hazardous refrigerant vapors inside the mechanical room and overpressurizes oil jugs."}, {"num": 47, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "Federal EPA regulations require pulling low-pressure Type III chillers down to an evacuation level of "}, {"t": "blank", "v": "25 mm of Hg absolute", "w": "med", "choices": ["500 microns", "0 psig atmospheric", "15\" Hg vacuum", "10\" Hg vacuum", "25 mm of Hg absolute", "25\" Hg vacuum"]}, {"t": "text", "v": " prior to major repair or disposal."}], "blanks": ["25 mm of Hg absolute"], "why_it_matters": "Because roughly 100 lbs of heavy vapor remains after draining liquid down to 0 psig in a 350-ton R-123 chiller, deep recovery down to 25 mm Hg absolute (~29\" Hg vacuum) is essential.", "watch_out": "Wait several minutes after hitting 25 mm Hg abs for rebound—if major leaks block reaching it, do NOT proceed with recovery!"}, {"num": 48, "unit": 4, "sec": "Type III", "aim_a2l": true, "segments": [{"t": "text", "v": "In an evacuated R-1233zd chiller, adding liquid deeper than "}, {"t": "blank", "v": "14 inches Hg vacuum", "w": "med", "choices": ["25 mm Hg absolute", "14 inches Hg vacuum", "110 psig vapor", "10\" Hg vacuum", "2.5 mm Hg absolute", "0 psig atmospheric"]}, {"t": "text", "v": " freezes barrel water—vapor-charge past ~13\" Hg (~40°F) first, then charge liquid into the lowest evaporator valve."}], "blanks": ["14 inches Hg vacuum"], "why_it_matters": "Just like water-cooled A2L units, dumping raw liquid R-1233zd into a deep vacuum freezes water inside evaporator tubes instantly. Bring vapor past 14\" Hg vacuum first, then feed liquid via the lowest evaporator charging valve.", "watch_out": "Use ESCO v10's R-1233zd value (14 inches Hg vacuum)—NOT older R-123 (~20\" Hg) study guides!"}, {"num": 49, "unit": 4, "sec": "Type III", "aim_a2l": true, "segments": [{"t": "text", "v": "Replacing legacy higher-toxicity R-123 (Class B1), next-generation low-pressure HFO refrigerant R-1233zd achieves ASHRAE Standard 34 Group "}, {"t": "blank", "v": "A1", "w": "short", "choices": ["A1", "A3", "A2L", "A2", "B1", "B2L"]}, {"t": "text", "v": "."}], "blanks": ["A1"], "why_it_matters": "R-1233zd(E) gives building owners non-flammable Class A1 safety with near-zero ODP and GWP of 1–4.5—becoming the standard drop-in successor for modern centrifugal chillers.", "watch_out": "Keep R-123 (B1, higher toxicity) vs. R-1233zd (A1, lower toxicity) straight on ASHRAE 34 comparisons."}, {"num": 50, "unit": 4, "sec": "Type III", "aim_a2l": false, "segments": [{"t": "text", "v": "When concentration passes the TLV-TWA, ASHRAE Standard 15 mandates chiller-room detectors and alarms for ALL safety groups because refrigerants are "}, {"t": "blank", "v": "heavier than air and displace oxygen", "w": "long", "choices": ["detectable by smell at 1 ppm", "heavier than air and displace oxygen", "corrosive to copper at 70°F", "all Class A3 explosive compounds", "required to be odorized by law", "lighter than air and rise to vents"]}, {"t": "text", "v": "."}], "blanks": ["heavier than air and displace oxygen"], "why_it_matters": "Even non-flammable, non-toxic A1 gases like R-134a or R-1233zd silently pool along chiller-room floors and suffocate technicians when leaks pass the TLV-TWA without warning sensors and exhaust fans.", "watch_out": "Continuous mechanical ventilation only waives the detector rule for R-717 ammonia—all other chiller rooms still require detectors!"}]};
+    const MIN_LOCK_MS = 6000;
+    const STORAGE_KEY = "mrac_yr2_epa608_match_study_v1";
+
+    let savedState = { masteredIds: [], sgInputs: {}, soundOn: true };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          savedState.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          savedState.sgInputs = parsed.sgInputs && typeof parsed.sgInputs === "object" ? parsed.sgInputs : {};
+          savedState.soundOn = parsed.soundOn !== false;
+        }
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!savedState.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "click") {
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === "match") {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.34);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.setValueAtTime(150, now + 0.1);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "unlock") {
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now); osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function updateMasteryUI() {
+      const total = DATA.match_items.length;
+      const done = savedState.masteredIds.length;
+      document.getElementById("masteryText").textContent = done + " / " + total;
+      document.getElementById("masteryBar").style.width = Math.round((done / total) * 100) + "%";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        playTone("click");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === target); });
+      });
+    });
+
+    const btnSound = document.getElementById("btnSound");
+    function syncSoundLabel() {
+      btnSound.textContent = savedState.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+    }
+    syncSoundLabel();
+    btnSound.addEventListener("click", function () {
+      savedState.soundOn = !savedState.soundOn;
+      persistState();
+      syncSoundLabel();
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", function () {
+      if (confirm("Reset your Year 2 EPA 608 mastered-topic count?")) {
+        savedState.masteredIds = [];
+        persistState();
+        updateMasteryUI();
+        renderRoundPills();
+        setupRound(roundState.mode);
+      }
+    });
+
+    // === TAB 1: MATCHING GAME ===
+    const ROUNDS = [
+      { id: "U1", label: "Core (16)", filter: function (m) { return m.unit === 1; }, limit: 8 },
+      { id: "U2", label: "Type I (10)", filter: function (m) { return m.unit === 2; } },
+      { id: "U3", label: "Type II (14)", filter: function (m) { return m.unit === 3; }, limit: 8 },
+      { id: "U4", label: "Type III (10)", filter: function (m) { return m.unit === 4; } },
+      { id: "A2L", label: "🌿 AIM / A2L / A3", filter: function (m) { return m.aim_a2l; }, limit: 10 },
+      { id: "MIX", label: "🔀 Random 8 Mix", filter: function () { return true; }, limit: 8 },
+    ];
+
+    let roundState = {
+      mode: "U1",
+      pairs: [],
+      shuffledClues: [],
+      matchedIds: [],
+      selectedTermId: null,
+      selectedClueId: null,
+      streak: 0,
+      elapsedSec: 0,
+      paused: false,
+      cleared: false,
+      timerHandle: null,
+    };
+
+    let popupOpen = false;
+    let popupSource = "match";
+    let popupLockedUntil = 0;
+    let popupTickHandle = null;
+    let popupUnlockChimed = false;
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function startTimerIfNeeded() {
+      if (roundState.timerHandle) return;
+      roundState.timerHandle = window.setInterval(function () {
+        if (!roundState.paused && !roundState.cleared && !popupOpen) {
+          roundState.elapsedSec++;
+          const el = document.getElementById("matchTimer");
+          if (el) el.textContent = "⏱️ " + formatTime(roundState.elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function renderRoundPills() {
+      const host = document.getElementById("roundPills");
+      host.innerHTML = ROUNDS.map(function (r) {
+        const cls = "r-pill" + (roundState.mode === r.id ? " active" : "");
+        return '<button type="button" class="' + cls + '" data-round="' + r.id + '">' + esc(r.label) + '</button>';
+      }).join("");
+      host.querySelectorAll("[data-round]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (popupOpen) return;
+          playTone("click");
+          setupRound(b.getAttribute("data-round"));
+        });
+      });
+    }
+
+    function setupRound(modeId) {
+      roundState.mode = modeId;
+      const spec = ROUNDS.find(function (r) { return r.id === modeId; }) || ROUNDS[0];
+      let pool = DATA.match_items.filter(spec.filter);
+      if (spec.limit) {
+        pool = shuffleArr(pool).slice(0, spec.limit);
+      }
+      roundState.pairs = shuffleArr(pool);
+      roundState.shuffledClues = shuffleArr(pool);
+      roundState.matchedIds = [];
+      roundState.selectedTermId = null;
+      roundState.selectedClueId = null;
+      roundState.streak = 0;
+      roundState.elapsedSec = 0;
+      roundState.paused = false;
+      roundState.cleared = false;
+      renderRoundPills();
+      renderMatchGrid();
+    }
+
+    function renderMatchGrid() {
+      document.getElementById("matchTimer").textContent = "⏱️ " + formatTime(roundState.elapsedSec);
+      document.getElementById("matchCount").textContent = "Matched: " + roundState.matchedIds.length + " / " + roundState.pairs.length;
+      document.getElementById("matchStreak").textContent = "🔥 Streak: " + roundState.streak;
+
+      const grid = document.getElementById("match-grid");
+      const leftHtml =
+        '<div class="match-col"><div class="match-col-head">1. Select EPA 608 Concept / Rule</div>' +
+        roundState.pairs.map(function (p) {
+          const matched = roundState.matchedIds.indexOf(p.id) !== -1;
+          const sel = roundState.selectedTermId === p.id;
+          const epa = p.aim_a2l ? '<span class="badge epa">AIM / A2L</span>' : "";
+          return '<button type="button" class="match-card' + (matched ? " matched" : (sel ? " selected" : "")) + '" data-term-id="' + p.id + '"' + (matched ? " disabled" : "") + '>' +
+            '<span>' + (matched ? "✅ " : "") + esc(p.term) + '</span>' + epa + '</button>';
+        }).join("") + '</div>';
+
+      const rightHtml =
+        '<div class="match-col"><div class="match-col-head">2. Match Requirement / Definition</div>' +
+        roundState.shuffledClues.map(function (p) {
+          const matched = roundState.matchedIds.indexOf(p.id) !== -1;
+          const sel = roundState.selectedClueId === p.id;
+          return '<button type="button" class="match-card' + (matched ? " matched" : (sel ? " selected" : "")) + '" data-clue-id="' + p.id + '"' + (matched ? " disabled" : "") + '>' +
+            '<span>' + esc(p.clue) + '</span></button>';
+        }).join("") + '</div>';
+
+      grid.innerHTML = leftHtml + rightHtml;
+
+      const clearHost = document.getElementById("clearBannerHost");
+      if (roundState.cleared && !popupOpen) {
+        const curIdx = ROUNDS.findIndex(function (r) { return r.id === roundState.mode; });
+        const nextRound = ROUNDS[(curIdx + 1) % ROUNDS.length];
+        clearHost.innerHTML =
+          '<div class="clear-banner">' +
+            '<div><strong style="font-size:16px;">🎉 Round Cleared in ' + formatTime(roundState.elapsedSec) + '!</strong>' +
+            '<div style="font-size:13px;color:#d1fae5;">All ' + roundState.pairs.length + ' terms matched and reviewed.</div></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn" id="btnReplayRound">↺ Replay</button>' +
+              '<button type="button" class="btn emerald" id="btnNextRound">Next: ' + esc(nextRound.label) + ' &rarr;</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("btnReplayRound").addEventListener("click", function () { setupRound(roundState.mode); });
+        document.getElementById("btnNextRound").addEventListener("click", function () { setupRound(nextRound.id); });
+      } else {
+        clearHost.innerHTML = "";
+      }
+
+      grid.querySelectorAll("[data-term-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (popupOpen) return;
+          startTimerIfNeeded();
+          playTone("click");
+          const id = btn.getAttribute("data-term-id");
+          roundState.selectedTermId = roundState.selectedTermId === id ? null : id;
+          if (roundState.selectedTermId && roundState.selectedClueId) checkMatchAttempt();
+          else renderMatchGrid();
+        });
+      });
+
+      grid.querySelectorAll("[data-clue-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (popupOpen) return;
+          startTimerIfNeeded();
+          playTone("click");
+          const id = btn.getAttribute("data-clue-id");
+          roundState.selectedClueId = roundState.selectedClueId === id ? null : id;
+          if (roundState.selectedTermId && roundState.selectedClueId) checkMatchAttempt();
+          else renderMatchGrid();
+        });
+      });
+    }
+
+    function checkMatchAttempt() {
+      const tId = roundState.selectedTermId;
+      const cId = roundState.selectedClueId;
+      if (!tId || !cId) return;
+
+      if (tId === cId) {
+        const pair = roundState.pairs.find(function (p) { return p.id === tId; });
+        if (roundState.matchedIds.indexOf(tId) === -1) roundState.matchedIds.push(tId);
+        if (savedState.masteredIds.indexOf(tId) === -1) {
+          savedState.masteredIds.push(tId);
+          persistState();
+          updateMasteryUI();
+        }
+        roundState.streak++;
+        roundState.selectedTermId = null;
+        roundState.selectedClueId = null;
+        if (roundState.matchedIds.length === roundState.pairs.length) {
+          roundState.cleared = true;
+        }
+        playTone("match");
+        renderMatchGrid();
+        if (pair) openKnowledgePopup(pair, "match");
+      } else {
+        playTone("wrong");
+        roundState.streak = 0;
+        const tBtn = document.querySelector('[data-term-id="' + tId + '"]');
+        const cBtn = document.querySelector('[data-clue-id="' + cId + '"]');
+        if (tBtn) tBtn.classList.add("flash-wrong");
+        if (cBtn) cBtn.classList.add("flash-wrong");
+        roundState.selectedTermId = null;
+        roundState.selectedClueId = null;
+        window.setTimeout(renderMatchGrid, 420);
+      }
+    }
+
+    function openKnowledgePopup(pair, source) {
+      popupOpen = true;
+      popupSource = source || "match";
+      roundState.paused = true;
+      popupUnlockChimed = false;
+      const startedAt = performance.now();
+      popupLockedUntil = startedAt + MIN_LOCK_MS;
+
+      if (popupSource === "study" && savedState.masteredIds.indexOf(pair.id) === -1) {
+        savedState.masteredIds.push(pair.id);
+        persistState();
+        updateMasteryUI();
+      }
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+
+      document.getElementById("popupStatusBadge").textContent =
+        popupSource === "study" ? "✅ Line #" + pair.num + " Correct!" : "✅ Match Verified!";
+      document.getElementById("popupUnitBadge").textContent = pair.sec + " • Topic #" + pair.num;
+      document.getElementById("popupEpaBadge").style.display = pair.aim_a2l ? "inline-flex" : "none";
+      document.getElementById("popupCounterBadge").textContent = "Mastered: " + savedState.masteredIds.length + " / 50";
+      document.getElementById("popupTermTitle").textContent = pair.term;
+      document.getElementById("popupTakeaway").innerHTML = pair.takeaway_html;
+      document.getElementById("popupWhy").textContent = pair.why_it_matters;
+      document.getElementById("popupWatch").textContent = pair.watch_out;
+
+      const bar = document.getElementById("popupProgressBar");
+      const btn = document.getElementById("popupContinueBtn");
+      bar.style.width = "0%";
+      btn.disabled = true;
+
+      function updatePopupLock() {
+        const now = performance.now();
+        const elapsed = now - startedAt;
+        const remainingMs = Math.max(0, popupLockedUntil - now);
+        const pct = Math.min(100, (elapsed / MIN_LOCK_MS) * 100);
+        bar.style.width = pct.toFixed(1) + "%";
+
+        if (remainingMs > 0) {
+          const secsLeft = Math.ceil(remainingMs / 1000);
+          btn.disabled = true;
+          btn.textContent = "⏳ Read & Review — Continue in " + secsLeft + "s...";
+        } else {
+          btn.disabled = false;
+          btn.textContent = popupSource === "study" ? "✅ Got It — Continue Study Guide" : "✅ Got It — Continue Matching";
+          if (!popupUnlockChimed) {
+            popupUnlockChimed = true;
+            playTone("unlock");
+          }
+          if (popupTickHandle) {
+            window.clearInterval(popupTickHandle);
+            popupTickHandle = null;
+          }
+        }
+      }
+
+      if (popupTickHandle) window.clearInterval(popupTickHandle);
+      updatePopupLock();
+      popupTickHandle = window.setInterval(updatePopupLock, 80);
+
+      document.getElementById("matchPopup").classList.add("open");
+    }
+
+    function closeKnowledgePopup() {
+      if (!popupOpen || performance.now() < popupLockedUntil) return;
+      if (popupTickHandle) {
+        window.clearInterval(popupTickHandle);
+        popupTickHandle = null;
+      }
+      popupOpen = false;
+      roundState.paused = false;
+      document.getElementById("matchPopup").classList.remove("open");
+      if (popupSource === "match") renderMatchGrid();
+    }
+
+    document.getElementById("popupContinueBtn").addEventListener("click", closeKnowledgePopup);
+    document.getElementById("matchPopup").addEventListener("click", function (e) {
+      if (e.target === document.getElementById("matchPopup")) {
+        if (performance.now() >= popupLockedUntil) closeKnowledgePopup();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (popupOpen) {
+        if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (performance.now() >= popupLockedUntil && (e.key === "Enter" || e.key === " ")) {
+            closeKnowledgePopup();
+          }
+        }
+        return;
+      }
+      const fcPanel = document.getElementById("panel-cards");
+      if (fcPanel.classList.contains("active")) {
+        if (e.key === "ArrowRight") { fcIdx = (fcIdx + 1) % fcFiltered.length; fcFlipped = false; renderFlashcard(); }
+        else if (e.key === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderFlashcard(); }
+        else if (e.key === " ") { e.preventDefault(); fcFlipped = !fcFlipped; renderFlashcard(); }
+      }
+    });
+
+    document.getElementById("btnShuffleRound").addEventListener("click", function () {
+      if (popupOpen) return;
+      playTone("click");
+      setupRound(roundState.mode);
+    });
+
+    // === TAB 2: 50-ITEM MULTIPLE-CHOICE STUDY GUIDE ===
+    function renderStudyGuide() {
+      const host = document.getElementById("sgHost");
+      host.innerHTML = DATA.units.map(function (u) {
+        const items = DATA.study_items.filter(function (s) { return s.unit === u.unit; });
+        const itemsHtml = items.map(function (s) {
+          let bIdx = 0;
+          let blankTotal = 0;
+          let blankCorrect = 0;
+          const lineHtml = s.segments.map(function (seg) {
+            if (seg.t === "text") return esc(seg.v);
+            bIdx++;
+            blankTotal++;
+            const fid = "s" + s.num + "_b" + bIdx;
+            const val = savedState.sgInputs[fid] || "";
+            const isFilled = val.trim() !== "";
+            const isOk = isFilled && val.trim().toLowerCase() === seg.v.trim().toLowerCase();
+            if (isOk) blankCorrect++;
+            const isWrong = isFilled && !isOk;
+            const cls = "sg-select" + (isOk ? " ok" : (isWrong ? " wrong" : ""));
+            const optsHtml = ['<option value="">— Select —</option>']
+              .concat((seg.choices || []).map(function (c) {
+                const selAttr = (val.trim().toLowerCase() === c.trim().toLowerCase()) ? " selected" : "";
+                return '<option value="' + esc(c) + '"' + selAttr + '>' + esc(c) + '</option>';
+              }))
+              .join("");
+            return '<select class="' + cls + '" data-sg="' + fid + '" data-ans="' + esc(seg.v) + '" aria-label="Study Guide #' + s.num + ' blank ' + bIdx + '">' + optsHtml + '</select>';
+          }).join("");
+
+          const lineComplete = blankTotal > 0 && blankCorrect === blankTotal;
+          return '<div class="sg-item" data-item-num="' + s.num + '">' +
+            '<div><strong>' + s.num + '.</strong> ' + lineHtml + '</div>' +
+            '<div class="sg-learn-box' + (lineComplete ? " open" : "") + '" id="learn_' + s.num + '">' +
+              '<div class="sg-learn-head">✅ #' + s.num + ' Correct — Field Study Note</div>' +
+              '<div><strong>🔧 Field Insight:</strong> ' + esc(s.why_it_matters) + '</div>' +
+              '<div style="margin-top:5px;color:#fde68a;"><strong>⚠️ Watch Out:</strong> ' + esc(s.watch_out) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+        return '<div class="sg-unit-card"><h2>' + esc(u.title) + '</h2>' + itemsHtml + '</div>';
+      }).join("");
+
+      function updateSGCount() {
+        const allSelects = host.querySelectorAll("[data-sg]");
+        let okCount = 0;
+        allSelects.forEach(function (el) {
+          if (el.value.trim().toLowerCase() === el.getAttribute("data-ans").trim().toLowerCase()) okCount++;
+        });
+        document.getElementById("sgProgress").textContent = "Correct Choices: " + okCount + " / " + allSelects.length;
+      }
+      updateSGCount();
+
+      function syncLineNote(itemNum, allowPopup) {
+        const row = host.querySelector('.sg-item[data-item-num="' + itemNum + '"]');
+        const noteBox = document.getElementById("learn_" + itemNum);
+        if (!row || !noteBox) return false;
+        const selects = row.querySelectorAll("[data-sg]");
+        let allCorrect = selects.length > 0;
+        selects.forEach(function (el) {
+          if (el.value.trim().toLowerCase() !== el.getAttribute("data-ans").trim().toLowerCase()) {
+            allCorrect = false;
+          }
+        });
+        const wasOpen = noteBox.classList.contains("open");
+        noteBox.classList.toggle("open", allCorrect);
+        if (allCorrect && !wasOpen && allowPopup) {
+          playTone("match");
+          const pair = DATA.match_items.find(function (m) { return String(m.num) === String(itemNum); });
+          if (pair) openKnowledgePopup(pair, "study");
+          return true;
+        }
+        return false;
+      }
+
+      host.querySelectorAll("[data-sg]").forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          if (popupOpen) return;
+          const fid = sel.getAttribute("data-sg");
+          savedState.sgInputs[fid] = sel.value;
+          persistState();
+          const hasVal = sel.value.trim() !== "";
+          const ok = hasVal && sel.value.trim().toLowerCase() === sel.getAttribute("data-ans").trim().toLowerCase();
+          sel.classList.toggle("ok", ok);
+          sel.classList.toggle("wrong", hasVal && !ok);
+          const row = sel.closest(".sg-item");
+          const itemNum = row ? row.getAttribute("data-item-num") : "";
+          const justSolvedLine = itemNum ? syncLineNote(itemNum, true) : false;
+          if (!justSolvedLine && hasVal) playTone(ok ? "unlock" : "wrong");
+          updateSGCount();
+        });
+      });
+    }
+
+    document.getElementById("btnClearSG").addEventListener("click", function () {
+      if (confirm("Reset all multiple-choice study guide selections?")) {
+        savedState.sgInputs = {};
+        persistState();
+        renderStudyGuide();
+      }
+    });
+
+    // === TAB 3: FLASHCARDS ===
+    let fcFiltered = DATA.match_items.slice();
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    const fcFilterEl = document.getElementById("fcFilter");
+    DATA.units.forEach(function (u) {
+      const opt = document.createElement("option");
+      opt.value = String(u.unit);
+      opt.textContent = u.title;
+      fcFilterEl.appendChild(opt);
+    });
+
+    function renderFlashcard() {
+      if (!fcFiltered.length) return;
+      const item = fcFiltered[fcIdx];
+      document.getElementById("fcCounter").textContent = "Card " + (fcIdx + 1) + " / " + fcFiltered.length;
+      const card = document.getElementById("fcCard");
+      if (!fcFlipped) {
+        card.innerHTML =
+          '<div class="fc-face-lbl">Front &bull; ' + esc(item.sec) + ' (Topic #' + item.num + ') &bull; Click or Press Space to Flip</div>' +
+          '<div class="fc-main">' + esc(item.term) + '</div>' +
+          '<div class="fc-body">' + esc(item.clue) + '</div>';
+      } else {
+        card.innerHTML =
+          '<div class="fc-face-lbl" style="color:#6ee7b7;">Back &bull; Field Knowledge &amp; Exam Takeaway</div>' +
+          '<div class="takeaway-box">' + item.takeaway_html + '</div>' +
+          '<div class="fc-body" style="font-size:14.5px;margin-bottom:8px;"><strong>Why It Matters:</strong> ' + esc(item.why_it_matters) + '</div>' +
+          '<div class="fc-body" style="font-size:14px;color:#fcd34d;"><strong>Watch Out:</strong> ' + esc(item.watch_out) + '</div>';
+      }
+    }
+
+    fcFilterEl.addEventListener("change", function () {
+      const val = fcFilterEl.value;
+      fcFiltered = val === "ALL" ? DATA.match_items.slice() : DATA.match_items.filter(function (m) { return String(m.unit) === val; });
+      fcIdx = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fcCard").addEventListener("click", function () { fcFlipped = !fcFlipped; renderFlashcard(); });
+    document.getElementById("fcFlip").addEventListener("click", function () { fcFlipped = !fcFlipped; renderFlashcard(); });
+    document.getElementById("fcPrev").addEventListener("click", function () { fcIdx = (fcIdx - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fcNext").addEventListener("click", function () { fcIdx = (fcIdx + 1) % fcFiltered.length; fcFlipped = false; renderFlashcard(); });
+
+    // Boot
+    updateMasteryUI();
+    setupRound("U1");
+    renderStudyGuide();
+    renderFlashcard();
+  </script>
+</body>
+</html>

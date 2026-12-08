@@ -75,6 +75,8 @@ HTTP_CHECK_ROUTES = [
     "/modules/refrigerant-cycle/index.html",
     "/modules/exams/year1_semester1_exam.html",
     "/modules/exams/year1_semester1_handout.html",
+    "/modules/exams/year2_epa608_exam.html",
+    "/modules/exams/year2_epa608_handout.html",
     "/modules/chapters/ch01.html",
     "/modules/chapters/ch52.html",
     "/modules/handouts/ch11_handout.html",

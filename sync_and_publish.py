@@ -33,6 +33,7 @@ ELEC_DIR = PROJECTS_DIR / "Electrical Display Board"
 ELEC_SIM_DIR = PROJECTS_DIR / "Electrical Simulator"
 CYCLE_DIR = PROJECTS_DIR / "animated refrigerant cycle"
 SEMESTER1_EXAM_DIR = PROJECTS_DIR / "Semester 1 Exam" / "output"
+YEAR2_EPA608_EXAM_DIR = PROJECTS_DIR / "Year 2 EPA 608 Exam" / "output"
 TRACKER_VENV_PYTHON = TRACKER_DIR / ".venv" / "Scripts" / "python.exe"
 
 MY_DRIVE_ROOT = Path.home() / "My Drive (dkalasz@gmail.com)"
@@ -151,6 +152,46 @@ EXAM_GUIDE_SPECS: List[Dict[str, Any]] = [
             "a2l",
             "aim act",
             "ohms law",
+            "matching game",
+            "6 second popup",
+        ],
+    },
+    {
+        "id": "year2-semester1-epa608-exam",
+        "term_badge": "Year 2 • Semester 1",
+        "chapters_covered": "EPA 608 Core + Type I–III",
+        "title": "Year 2 EPA Section 608 Final Exam Study Guide & Matching Game",
+        "subtitle": (
+            "50 highest-impact ESCO v10 EPA 608 topics (Core, Type I, Type II, Type III) paired with the 30-question Final Exam "
+            "• Mandatory 6-second Field Tech Knowledge Popups"
+        ),
+        "src_path": YEAR2_EPA608_EXAM_DIR / "Year2_EPA608_Interactive_Study_Guide_and_Matching_Game.html",
+        "dest_rel": "modules/exams/year2_epa608_exam.html",
+        "handout_src_path": YEAR2_EPA608_EXAM_DIR / "Year2_EPA608_Study_Guide_Student_Handout_No_Key.html",
+        "handout_dest_rel": "modules/exams/year2_epa608_handout.html",
+        "handout_title": "Year 2 EPA 608 Printable Study Guide Handout (Blank Lines)",
+        "storage_key": "mrac_yr2_epa608_match_study_v1",
+        "study_item_count": 50,
+        "exam_question_count": 30,
+        "unit_count": 4,
+        "popup_lock_sec": 6,
+        "epa_608_count": 50,
+        "keywords": [
+            "year 2",
+            "epa 608",
+            "universal",
+            "core",
+            "type i",
+            "type ii",
+            "type iii",
+            "a2l",
+            "aim act",
+            "r-454b",
+            "r-32",
+            "r-1233zd",
+            "recovery",
+            "evacuation",
+            "leak repair",
             "matching game",
             "6 second popup",
         ],
