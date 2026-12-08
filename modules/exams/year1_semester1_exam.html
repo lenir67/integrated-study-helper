@@ -526,7 +526,7 @@
         <div>
           <div class="kicker">Taylor CTE HVAC/R &bull; MRAC 22e Chapters 01–13</div>
           <h1>Year 1 Semester 1 Interactive Study Guide &amp; Matching Game</h1>
-          <p class="sub">Match all 50 Semester 1 concepts by Unit. Every match opens a <strong>6-second Field Tech Knowledge Popup</strong> explaining why it matters on the job.</p>
+          <p class="sub">Match all 50 concepts or complete the 50-item 6-choice Study Guide. Every match or completed Study Guide line opens a <strong>6-second Field Tech Knowledge Popup</strong> explaining why it matters on the job.</p>
         </div>
         <div class="mastery-box">
           <div class="mastery-row">
@@ -571,7 +571,7 @@
       <div class="match-toolbar">
         <div class="stats-row">
           <span class="badge emerald" id="sgProgress">Correct Choices: 0 / 80</span>
-          <span class="badge cyan">Answer a line correctly to unlock its Field Study Note</span>
+          <span class="badge cyan">Answer a line correctly to open its 6s Field Tech Knowledge Popup</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn" id="btnClearSG">Reset Choices</button>
@@ -604,7 +604,7 @@
     <div class="popup-modal">
       <div class="popup-head">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <span class="badge emerald">✅ Match Verified!</span>
+          <span class="badge emerald" id="popupStatusBadge">✅ Match Verified!</span>
           <span class="badge cyan" id="popupUnitBadge">Unit 1 &bull; Ch. 01</span>
           <span class="badge epa" id="popupEpaBadge" style="display:none;">EPA 608 / AIM Act</span>
         </div>
@@ -763,6 +763,7 @@
 
     // Hard 6-second popup lock state
     let popupOpen = false;
+    let popupSource = "match";
     let popupLockedUntil = 0;
     let popupTickHandle = null;
     let popupUnlockChimed = false;
@@ -936,13 +937,25 @@
       }
     }
 
-    function openKnowledgePopup(pair) {
+    function openKnowledgePopup(pair, source) {
       popupOpen = true;
+      popupSource = source || "match";
       roundState.paused = true;
       popupUnlockChimed = false;
       const startedAt = performance.now();
       popupLockedUntil = startedAt + MIN_LOCK_MS;
 
+      if (popupSource === "study" && savedState.masteredIds.indexOf(pair.id) === -1) {
+        savedState.masteredIds.push(pair.id);
+        persistState();
+        updateMasteryUI();
+      }
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+
+      document.getElementById("popupStatusBadge").textContent =
+        popupSource === "study" ? "✅ Line #" + pair.num + " Correct!" : "✅ Match Verified!";
       document.getElementById("popupUnitBadge").textContent = "Unit " + pair.unit + " • Ch. " + String(pair.ch).padStart(2, "0");
       document.getElementById("popupEpaBadge").style.display = pair.epa_608 ? "inline-flex" : "none";
       document.getElementById("popupCounterBadge").textContent = "Mastered: " + savedState.masteredIds.length + " / 50";
@@ -969,7 +982,7 @@
           btn.textContent = "⏳ Read & Review — Continue in " + secsLeft + "s...";
         } else {
           btn.disabled = false;
-          btn.textContent = "✅ Got It — Continue Matching";
+          btn.textContent = popupSource === "study" ? "✅ Got It — Continue Study Guide" : "✅ Got It — Continue Matching";
           if (!popupUnlockChimed) {
             popupUnlockChimed = true;
             playTone("unlock");
@@ -998,7 +1011,7 @@
       popupOpen = false;
       roundState.paused = false;
       document.getElementById("matchPopup").classList.remove("open");
-      renderMatchGrid();
+      if (popupSource === "match") renderMatchGrid();
     }
 
     document.getElementById("popupContinueBtn").addEventListener("click", closeKnowledgePopup);
@@ -1084,7 +1097,7 @@
       }
       updateSGCount();
 
-      function syncLineNote(itemNum, allowChime) {
+      function syncLineNote(itemNum, allowPopup) {
         const row = host.querySelector('.sg-item[data-item-num="' + itemNum + '"]');
         const noteBox = document.getElementById("learn_" + itemNum);
         if (!row || !noteBox) return false;
@@ -1097,8 +1110,10 @@
         });
         const wasOpen = noteBox.classList.contains("open");
         noteBox.classList.toggle("open", allCorrect);
-        if (allCorrect && !wasOpen && allowChime) {
+        if (allCorrect && !wasOpen && allowPopup) {
           playTone("match");
+          const pair = DATA.match_items.find(function (m) { return String(m.num) === String(itemNum); });
+          if (pair) openKnowledgePopup(pair, "study");
           return true;
         }
         return false;
@@ -1106,6 +1121,7 @@
 
       host.querySelectorAll("[data-sg]").forEach(function (sel) {
         sel.addEventListener("change", function () {
+          if (popupOpen) return;
           const fid = sel.getAttribute("data-sg");
           savedState.sgInputs[fid] = sel.value;
           persistState();
