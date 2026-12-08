@@ -1,6 +1,6 @@
 window.INTEGRATED_STUDY_MANIFEST = {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T02:16:23Z",
+  "generated_at_utc": "2026-12-08T02:21:51Z",
   "hub_title": "Integrated HVAC/R Study Helper",
   "hub_subtitle": "MRAC 2025 Chapters 01–52 • EPA Section 608 (v10 / v9) • Electrical Theory Board • Electrical Wiring Trainer • Refrigerant Cycle Lab",
   "totals": {
@@ -385,9 +385,9 @@ window.INTEGRATED_STUDY_MANIFEST = {
       "title": "Year 1 Semester 1 Final Exam Study Guide & Matching Game",
       "subtitle": "50 core HVAC/R industry concepts paired with the 30-question Semester 1 Exam • Mandatory 6-second Field Tech Knowledge Popups",
       "path": "./modules/exams/year1_semester1_exam.html",
-      "version": "ee2226d984",
-      "updated_at_utc": "2026-12-08T02:15:51Z",
-      "size_bytes": 134870,
+      "version": "d9cfff4eda",
+      "updated_at_utc": "2026-12-08T02:21:21Z",
+      "size_bytes": 135940,
       "storage_key": "mrac_sem1_match_study_v1",
       "study_item_count": 50,
       "exam_question_count": 30,

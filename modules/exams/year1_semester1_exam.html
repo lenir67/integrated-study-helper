@@ -462,16 +462,32 @@
     }
     .sg-learn-box {
       display: none;
-      margin-top: 8px;
-      background: #1e293b;
-      border-left: 3px solid var(--cyan);
-      border-radius: 6px;
-      padding: 8px 12px;
+      margin-top: 9px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 10px 13px;
       font-size: 13.5px;
-      line-height: 1.48;
+      line-height: 1.5;
       color: #e2e8f0;
     }
-    .sg-learn-box.open { display: block; }
+    .sg-learn-box.open {
+      display: block;
+      animation: sgNotePop 0.28s ease-out;
+    }
+    .sg-learn-head {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      margin-bottom: 5px;
+    }
+    @keyframes sgNotePop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Flashcards Tab */
     .fc-wrap {
@@ -555,10 +571,9 @@
       <div class="match-toolbar">
         <div class="stats-row">
           <span class="badge emerald" id="sgProgress">Correct Choices: 0 / 80</span>
-          <span class="badge cyan">6 plausible choices per blank</span>
+          <span class="badge cyan">Answer a line correctly to unlock its Field Study Note</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="btnCheckAllSG">Reveal / Check Study Notes</button>
           <button type="button" class="btn" id="btnClearSG">Reset Choices</button>
         </div>
       </div>
@@ -1018,20 +1033,23 @@
     });
 
     // === TAB 2: 50-ITEM MULTIPLE-CHOICE STUDY GUIDE ===
-    let showAllNotes = false;
     function renderStudyGuide() {
       const host = document.getElementById("sgHost");
       host.innerHTML = DATA.units.map(function (u) {
         const items = DATA.study_items.filter(function (s) { return s.unit === u.unit; });
         const itemsHtml = items.map(function (s) {
           let bIdx = 0;
+          let blankTotal = 0;
+          let blankCorrect = 0;
           const lineHtml = s.segments.map(function (seg) {
             if (seg.t === "text") return esc(seg.v);
             bIdx++;
+            blankTotal++;
             const fid = "s" + s.num + "_b" + bIdx;
             const val = savedState.sgInputs[fid] || "";
             const isFilled = val.trim() !== "";
             const isOk = isFilled && val.trim().toLowerCase() === seg.v.trim().toLowerCase();
+            if (isOk) blankCorrect++;
             const isWrong = isFilled && !isOk;
             const cls = "sg-select" + (isOk ? " ok" : (isWrong ? " wrong" : ""));
             const optsHtml = ['<option value="">— Select —</option>']
@@ -1043,12 +1061,13 @@
             return '<select class="' + cls + '" data-sg="' + fid + '" data-ans="' + esc(seg.v) + '" aria-label="Study Guide #' + s.num + ' blank ' + bIdx + '">' + optsHtml + '</select>';
           }).join("");
 
-          return '<div class="sg-item">' +
-            '<div><strong>' + s.num + '.</strong> ' + lineHtml +
-            ' <button type="button" class="btn" style="padding:2px 8px;font-size:11.5px;margin-left:6px;" data-learn="' + s.num + '">Field Tip</button></div>' +
-            '<div class="sg-learn-box' + (showAllNotes ? " open" : "") + '" id="learn_' + s.num + '">' +
-              '<strong>Answer(s):</strong> <span style="color:#fde68a;">' + esc(s.blanks.join(" / ")) + '</span><br>' +
-              '<strong>Field Insight:</strong> ' + esc(s.why_it_matters) +
+          const lineComplete = blankTotal > 0 && blankCorrect === blankTotal;
+          return '<div class="sg-item" data-item-num="' + s.num + '">' +
+            '<div><strong>' + s.num + '.</strong> ' + lineHtml + '</div>' +
+            '<div class="sg-learn-box' + (lineComplete ? " open" : "") + '" id="learn_' + s.num + '">' +
+              '<div class="sg-learn-head">✅ #' + s.num + ' Correct — Field Study Note</div>' +
+              '<div><strong>🔧 Field Insight:</strong> ' + esc(s.why_it_matters) + '</div>' +
+              '<div style="margin-top:5px;color:#fde68a;"><strong>⚠️ Watch Out:</strong> ' + esc(s.watch_out) + '</div>' +
             '</div>' +
           '</div>';
         }).join("");
@@ -1065,6 +1084,26 @@
       }
       updateSGCount();
 
+      function syncLineNote(itemNum, allowChime) {
+        const row = host.querySelector('.sg-item[data-item-num="' + itemNum + '"]');
+        const noteBox = document.getElementById("learn_" + itemNum);
+        if (!row || !noteBox) return false;
+        const selects = row.querySelectorAll("[data-sg]");
+        let allCorrect = selects.length > 0;
+        selects.forEach(function (el) {
+          if (el.value.trim().toLowerCase() !== el.getAttribute("data-ans").trim().toLowerCase()) {
+            allCorrect = false;
+          }
+        });
+        const wasOpen = noteBox.classList.contains("open");
+        noteBox.classList.toggle("open", allCorrect);
+        if (allCorrect && !wasOpen && allowChime) {
+          playTone("match");
+          return true;
+        }
+        return false;
+      }
+
       host.querySelectorAll("[data-sg]").forEach(function (sel) {
         sel.addEventListener("change", function () {
           const fid = sel.getAttribute("data-sg");
@@ -1074,22 +1113,15 @@
           const ok = hasVal && sel.value.trim().toLowerCase() === sel.getAttribute("data-ans").trim().toLowerCase();
           sel.classList.toggle("ok", ok);
           sel.classList.toggle("wrong", hasVal && !ok);
-          if (hasVal) playTone(ok ? "unlock" : "wrong");
+          const row = sel.closest(".sg-item");
+          const itemNum = row ? row.getAttribute("data-item-num") : "";
+          const justSolvedLine = itemNum ? syncLineNote(itemNum, true) : false;
+          if (!justSolvedLine && hasVal) playTone(ok ? "unlock" : "wrong");
           updateSGCount();
-        });
-      });
-      host.querySelectorAll("[data-learn]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const box = document.getElementById("learn_" + btn.getAttribute("data-learn"));
-          if (box) box.classList.toggle("open");
         });
       });
     }
 
-    document.getElementById("btnCheckAllSG").addEventListener("click", function () {
-      showAllNotes = !showAllNotes;
-      document.querySelectorAll(".sg-learn-box").forEach(function (b) { b.classList.toggle("open", showAllNotes); });
-    });
     document.getElementById("btnClearSG").addEventListener("click", function () {
       if (confirm("Reset all multiple-choice study guide selections?")) {
         savedState.sgInputs = {};
