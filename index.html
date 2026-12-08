@@ -161,6 +161,13 @@
               aria-pressed="true"
             >📚 Chapter Guides (52)</button>
             <button
+              id="btn-view-exams"
+              class="view-switch-btn"
+              type="button"
+              data-curriculum-view="exams"
+              aria-pressed="false"
+            >🎓 Quarter / Semester Exams</button>
+            <button
               id="btn-view-vocab"
               class="view-switch-btn"
               type="button"
@@ -184,6 +191,21 @@
             <h3>No matching chapters found</h3>
             <p>Try clearing your search query or toggling off active unit/tag filters.</p>
             <button id="btn-reset-filters" class="btn-primary" type="button">Reset All Filters</button>
+          </div>
+
+          <div id="exams-explorer-panel" class="exams-explorer-panel hidden">
+            <div class="exams-intro-banner">
+              <div>
+                <strong>Quarter &amp; Semester Exam Study Guides</strong>
+                <p>Comprehensive multi-chapter reviews with interactive Term Match-Up rounds and mandatory 6-second Field Tech Knowledge Popups.</p>
+              </div>
+            </div>
+            <div id="exams-grid" class="chapters-grid"></div>
+            <div id="exams-empty" class="empty-state hidden">
+              <h3>No matching exam study guides found</h3>
+              <p>Try clearing your search query to view all Quarter &amp; Semester Exam guides.</p>
+              <button id="btn-reset-exam-filters" class="btn-primary" type="button">Reset Search</button>
+            </div>
           </div>
 
           <div id="vocab-explorer-panel" class="vocab-explorer-panel hidden">

@@ -1,11 +1,12 @@
 window.INTEGRATED_STUDY_MANIFEST = {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T20:38:22Z",
+  "generated_at_utc": "2026-12-08T01:57:02Z",
   "hub_title": "Integrated HVAC/R Study Helper",
   "hub_subtitle": "MRAC 2025 Chapters 01–52 • EPA Section 608 (v10 / v9) • Electrical Theory Board • Electrical Wiring Trainer • Refrigerant Cycle Lab",
   "totals": {
-    "total_modules": 56,
+    "total_modules": 57,
     "chapter_count": 52,
+    "exam_guide_count": 1,
     "handout_count": 1,
     "total_exam_questions": 2127,
     "total_study_items": 2566,
@@ -374,6 +375,48 @@ window.INTEGRATED_STUDY_MANIFEST = {
         }
       ],
       "standalone_live_url": "https://lenir67.github.io/hvac-cycle-lab/"
+    }
+  ],
+  "exams": [
+    {
+      "id": "year1-semester1-exam",
+      "term_badge": "Year 1 • Semester 1",
+      "chapters_covered": "Ch 01–13",
+      "title": "Year 1 Semester 1 Final Exam Study Guide & Matching Game",
+      "subtitle": "50 core HVAC/R industry concepts paired with the 30-question Semester 1 Exam • Mandatory 6-second Field Tech Knowledge Popups",
+      "path": "./modules/exams/year1_semester1_exam.html",
+      "version": "c7ffa2a99a",
+      "updated_at_utc": "2026-12-08T01:49:12Z",
+      "size_bytes": 127623,
+      "storage_key": "mrac_sem1_match_study_v1",
+      "study_item_count": 50,
+      "exam_question_count": 30,
+      "unit_count": 7,
+      "popup_lock_sec": 6,
+      "epa_608_count": 18,
+      "keywords": [
+        "semester 1",
+        "final exam",
+        "quarter",
+        "ch 1-13",
+        "safety",
+        "loto",
+        "brazing",
+        "refrigeration cycle",
+        "superheat",
+        "subcooling",
+        "epa 608",
+        "a2l",
+        "aim act",
+        "ohms law",
+        "matching game",
+        "6 second popup"
+      ],
+      "handout": {
+        "title": "Year 1 Semester 1 Student Interactive Worksheet (Answer-Free)",
+        "path": "./modules/exams/year1_semester1_handout.html",
+        "version": "f333d02946"
+      }
     }
   ],
   "chapters": [

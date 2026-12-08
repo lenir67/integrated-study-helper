@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 1 Semester 1 HVAC/R Exam Study Guide — Student Copy</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --border: #d1d5db;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.52;
+      font-size: 10pt;
+    }
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 14px auto;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .toolbar-title { font-weight: 600; font-size: 14px; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn.secondary { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+    .page {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background: #fff;
+      padding: 0.45in 0.55in;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border-radius: 4px;
+    }
+    .header-box {
+      border-bottom: 2.5px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .course-tag {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 { font-size: 14.5pt; margin: 0 0 8px 0; color: #0f172a; }
+    .student-meta {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 14px;
+      font-size: 9.8pt;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .meta-line {
+      border-bottom: 1px solid #374151;
+      display: inline-block;
+      width: 72%;
+      height: 15px;
+    }
+    .meta-input {
+      border: none;
+      border-bottom: 1.5px solid #374151;
+      font-family: inherit;
+      font-size: 9.8pt;
+      padding: 2px 4px;
+      width: 70%;
+      background: #f8fafc;
+    }
+    .directions {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 7px 11px;
+      font-size: 9.2pt;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+    h2 {
+      font-size: 10.5pt;
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 4px 9px;
+      margin: 12px 0 7px 0;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      break-after: avoid;
+    }
+    ol.questions { margin: 0; padding-left: 24px; }
+    ol.questions li { margin-bottom: 7px; padding-left: 4px; break-inside: avoid; }
+    .blank {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 1.5px solid #111827;
+      padding: 0 4px;
+      line-height: 1.15;
+    }
+    .blank.short { min-width: 76px; }
+    .blank.long { min-width: 185px; }
+    .fill-input {
+      border: none;
+      border-bottom: 1.5px solid #0f4c81;
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 9.6pt;
+      padding: 1px 5px;
+      text-align: center;
+      border-radius: 3px 3px 0 0;
+    }
+    .fill-input:focus { outline: 2px solid #38bdf8; background: #fff; }
+    .match-input {
+      width: 40px;
+      text-align: center;
+      text-transform: uppercase;
+      border: 1.5px solid #0f4c81;
+      background: #f0f9ff;
+      font-weight: 700;
+      font-size: 10pt;
+      border-radius: 4px;
+      padding: 2px;
+    }
+    table.match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 9.2pt;
+    }
+    table.match-table th, table.match-table td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      vertical-align: top;
+    }
+    table.match-table th { background: #f1f5f9; text-align: left; font-weight: 700; }
+    table.match-table tr { break-inside: avoid; }
+    .match-blank {
+      display: inline-block;
+      width: 34px;
+      border-bottom: 1.5px solid #111827;
+    }
+    .word-bank {
+      margin-top: 14px;
+      border: 1.5px dashed #64748b;
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #fafafa;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    .word-bank-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+    }
+    .word-bank-items { line-height: 1.55; color: #334155; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .page { box-shadow: none; padding: 0.3in 0.42in; max-width: 100%; }
+      .fill-input, .meta-input { background: transparent; border-bottom: 1.5px solid #111827; }
+      .match-input { background: transparent; border: 1px solid #111827; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">Student Interactive Study Guide — Year 1 Semester 1 (Autosaves Locally)</div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn secondary" onclick="var wb=document.getElementById('wordBankBox');wb.style.display=wb.style.display==='none'?'block':'none'">Toggle Word Bank</button>
+      <button type="button" class="btn secondary" onclick="if(confirm('Clear all typed answers?')){localStorage.removeItem('mrac_sem1_study_guide_v1');document.querySelectorAll('input[data-field]').forEach(function(el){el.value='';});}">Clear Work</button>
+      <button type="button" class="btn" onclick="window.print()">Print / Save My Completed Work as PDF</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="header-box">
+      <div class="course-tag">Modern Refrigeration &amp; Air Conditioning (22e) • Year 1 Semester 1 Final Review (Ch. 01–13)</div>
+      <h1>Year 1 Semester 1 HVAC/R Exam Study Guide (50 Core Industry Questions)</h1>
+      <div class="student-meta">
+        <div>Name: <input type="text" class="meta-input" data-field="student_name" placeholder="First and Last Name" /></div>
+        <div>Date: <input type="text" class="meta-input" data-field="student_date" placeholder="MM/DD/YYYY" /></div>
+        <div>Block: <input type="text" class="meta-input" data-field="student_block" placeholder="Block 1 / 2" /></div>
+      </div>
+    </div>
+    <div class="directions">
+      <strong>Directions:</strong> Complete all <strong>50 fill-in-the-blank items</strong> across Units 1–7 and the <strong>Part 8 Terminology Match-Up (A–J)</strong> to prepare for the 30-question Semester 1 Final Exam.
+    </div>
+    <h2>Unit 1: Industry Professionalism, OSHA Safety &amp; Service Calls (Ch. 1–3)</h2>
+    <ol class="questions" start="1">
+      <li>Even after earning an entry-level HVACR <input type="text" class="fill-input" data-field="q1_b1" style="width:17ch" aria-label="Question 1 blank 1" />, technicians must <input type="text" class="fill-input" data-field="q1_b2" style="width:21ch" aria-label="Question 1 blank 2" /> throughout their careers as A2L refrigerants, electronics, and building codes evolve.</li>
+      <li>To keep the pressure-relief device in the vapor space during storage or van transit, refrigerant tanks must remain in a <input type="text" class="fill-input" data-field="q2_b1" style="width:12ch" aria-label="Question 2 blank 1" /> position with the <input type="text" class="fill-input" data-field="q2_b2" style="width:12ch" aria-label="Question 2 blank 2" />.</li>
+      <li>Whenever brazing or soldering near wood framing, wiring, or insulation, a technician must position a <input type="text" class="fill-input" data-field="q3_b1" style="width:15ch" aria-label="Question 3 blank 1" /> between the <input type="text" class="fill-input" data-field="q3_b2" style="width:15ch" aria-label="Question 3 blank 2" /> and combustible surfaces.</li>
+      <li>Under OSHA&#x27;s Hazard Communication Standard (HCS), chemical suppliers must furnish standardized <input type="text" class="fill-input" data-field="q4_b1" style="width:28ch" aria-label="Question 4 blank 1" /> detailing hazards, PPE, and first aid.</li>
+      <li>Physically securing an electrical disconnect switch in the open position with a padlock is called <input type="text" class="fill-input" data-field="q5_b1" style="width:11ch" aria-label="Question 5 blank 1" />, whereas attaching a written warning label is called <input type="text" class="fill-input" data-field="q5_b2" style="width:10ch" aria-label="Question 5 blank 2" />.</li>
+      <li>For strict LOTO safety, each technician must keep their personal <input type="text" class="fill-input" data-field="q6_b1" style="width:15ch" aria-label="Question 6 blank 1" /> on their own person—<input type="text" class="fill-input" data-field="q6_b2" style="width:10ch" aria-label="Question 6 blank 2" /> left near the disconnect where someone else could unlock it.</li>
+      <li>Finding a low refrigerant charge means the sealed circuit has a <input type="text" class="fill-input" data-field="q7_b1" style="width:10ch" aria-label="Question 7 blank 1" />, so a technician must locate and <input type="text" class="fill-input" data-field="q7_b2" style="width:10ch" aria-label="Question 7 blank 2" /> it rather than merely adding refrigerant.</li>
+    </ol>
+    <h2>Unit 2: Hand Tools, Calibration &amp; Piping/Brazing (Ch. 4–5)</h2>
+    <ol class="questions" start="8">
+      <li>To tighten compressor head bolts or mini-split flare nuts to exact manufacturer clamping force without stripping threads, use a <input type="text" class="fill-input" data-field="q8_b1" style="width:17ch" aria-label="Question 8 blank 1" />.</li>
+      <li>When verifying thermometer accuracy in a stirred crushed-ice and water bath, an accurate probe should read within 1 °F of <input type="text" class="fill-input" data-field="q9_b1" style="width:10ch" aria-label="Question 9 blank 1" />.</li>
+      <li>A <input type="text" class="fill-input" data-field="q10_b1" style="width:13ch" aria-label="Question 10 blank 1" /> measures very low gas-valve or duct static pressures in inches of water column—<input type="text" class="fill-input" data-field="q10_b2" style="width:10ch" aria-label="Question 10 blank 2" /> hundreds of psi.</li>
+      <li>Threaded Schedule 40 <input type="text" class="fill-input" data-field="q11_b1" style="width:15ch" aria-label="Question 11 blank 1" /> pipe is the standard piping material installed for furnace and boiler <input type="text" class="fill-input" data-field="q11_b2" style="width:10ch" aria-label="Question 11 blank 2" /> supply lines.</li>
+      <li>Most filler rods used to braze copper HVAC/R lines contain <input type="text" class="fill-input" data-field="q12_b1" style="width:10ch" aria-label="Question 12 blank 1" /> and must be completely <input type="text" class="fill-input" data-field="q12_b2" style="width:16ch" aria-label="Question 12 blank 2" /> to avoid toxic fumes.</li>
+      <li>True <input type="text" class="fill-input" data-field="q13_b1" style="width:11ch" aria-label="Question 13 blank 1" /> uses a filler alloy that melts <input type="text" class="fill-input" data-field="q13_b2" style="width:16ch" aria-label="Question 13 blank 2" />, whereas filler melting below 840 °F is classified as <input type="text" class="fill-input" data-field="q13_b3" style="width:13ch" aria-label="Question 13 blank 3" />.</li>
+    </ol>
+    <h2>Unit 3: Heat Transfer, Thermodynamics &amp; Gas Laws (Ch. 6–7)</h2>
+    <ol class="questions" start="14">
+      <li>Solar energy warms the Earth across the vacuum of space through heat <input type="text" class="fill-input" data-field="q14_b1" style="width:13ch" aria-label="Question 14 blank 1" />—not <input type="text" class="fill-input" data-field="q14_b2" style="width:14ch" aria-label="Question 14 blank 2" />.</li>
+      <li>While a pure substance absorbs or releases <input type="text" class="fill-input" data-field="q15_b1" style="width:15ch" aria-label="Question 15 blank 1" /> during a phase change, its measured temperature stays <input type="text" class="fill-input" data-field="q15_b2" style="width:12ch" aria-label="Question 15 blank 2" />.</li>
+      <li>Increasing the pressure exerted on water or liquid refrigerant causes its <input type="text" class="fill-input" data-field="q16_b1" style="width:17ch" aria-label="Question 16 blank 1" /> to <input type="text" class="fill-input" data-field="q16_b2" style="width:10ch" aria-label="Question 16 blank 2" /> accordingly.</li>
+      <li>At sea level, absolute pressure (psia) exceeds gauge pressure (psig) by <input type="text" class="fill-input" data-field="q17_b1" style="width:12ch" aria-label="Question 17 blank 1" /> because gauge readings zero out atmospheric pressure.</li>
+      <li>When gas temperature is held steady and shrinking the cylinder volume makes pressure climb, that inverse relationship follows <input type="text" class="fill-input" data-field="q18_b1" style="width:15ch" aria-label="Question 18 blank 1" />.</li>
+      <li>Air or nitrogen trapped inside a condenser adds its own partial pressure to the refrigerant pressure, raising head pressure as explained by <input type="text" class="fill-input" data-field="q19_b1" style="width:16ch" aria-label="Question 19 blank 1" />.</li>
+    </ol>
+    <h2>Unit 4: Compression Refrigeration Cycle &amp; System Components (Ch. 8–9)</h2>
+    <ol class="questions" start="20">
+      <li>Cold copper <input type="text" class="fill-input" data-field="q20_b1" style="width:17ch" aria-label="Question 20 blank 1" /> must be <input type="text" class="fill-input" data-field="q20_b2" style="width:13ch" aria-label="Question 20 blank 2" /> to stop humid air from sweating water droplets onto the pipe.</li>
+      <li>During normal refrigeration operation, the compressor pulls <input type="text" class="fill-input" data-field="q21_b1" style="width:22ch" aria-label="Question 21 blank 1" /> out of the evaporator coil.</li>
+      <li>After compression adds heat and pressure, the compressor discharges <input type="text" class="fill-input" data-field="q22_b1" style="width:23ch" aria-label="Question 22 blank 1" /> into the condenser.</li>
+      <li>Leaving the condenser through the liquid line, refrigerant arrives at the metering device inlet as a <input type="text" class="fill-input" data-field="q23_b1" style="width:24ch" aria-label="Question 23 blank 1" />.</li>
+      <li>Heat is absorbed from the conditioned space on the <input type="text" class="fill-input" data-field="q24_b1" style="width:12ch" aria-label="Question 24 blank 1" /> (evaporator) and rejected outdoors on the <input type="text" class="fill-input" data-field="q24_b2" style="width:13ch" aria-label="Question 24 blank 2" /> (condenser).</li>
+      <li>Because liquids cannot be compressed, raw liquid refrigerant flooding into a compressor&#x27;s suction port causes destructive <input type="text" class="fill-input" data-field="q25_b1" style="width:19ch" aria-label="Question 25 blank 1" />.</li>
+      <li>Situated between the liquid line and evaporator, every metering device&#x27;s core function is creating <input type="text" class="fill-input" data-field="q26_b1" style="width:19ch" aria-label="Question 26 blank 1" /> so the refrigerant boils at low temperature.</li>
+      <li>To monitor leaving suction superheat accurately, a TXV <input type="text" class="fill-input" data-field="q27_b1" style="width:16ch" aria-label="Question 27 blank 1" /> must be clamped tightly to the <input type="text" class="fill-input" data-field="q27_b2" style="width:10ch" aria-label="Question 27 blank 2" /> of the evaporator.</li>
+      <li>When cooling load climbs and the evaporator coil warms up, rising TXV bulb pressure forces the valve to deliver a <input type="text" class="fill-input" data-field="q28_b1" style="width:20ch" aria-label="Question 28 blank 1" />—not a lower flow rate.</li>
+    </ol>
+    <h2>Unit 5: Refrigerants, Lubricants &amp; Environmental Law (Ch. 10)</h2>
+    <ol class="questions" start="29">
+      <li>On the ASHRAE Standard 34 safety grid, Group <input type="text" class="fill-input" data-field="q29_b1" style="width:10ch" aria-label="Question 29 blank 1" /> designates refrigerants with the lowest toxicity and no flame propagation, whereas R-454B and R-32 are mildly flammable Group <input type="text" class="fill-input" data-field="q29_b2" style="width:10ch" aria-label="Question 29 blank 2" />.</li>
+      <li>When components of a zeotropic refrigerant blend separate at different boiling rates during a vapor leak or phase change, the shift is called <input type="text" class="fill-input" data-field="q30_b1" style="width:17ch" aria-label="Question 30 blank 1" />.</li>
+      <li>Because <input type="text" class="fill-input" data-field="q31_b1" style="width:10ch" aria-label="Question 31 blank 1" /> refrigerants are immiscible with mineral oil, compressors running them require <input type="text" class="fill-input" data-field="q31_b2" style="width:13ch" aria-label="Question 31 blank 2" /> (POE) lubricants for oil return.</li>
+      <li>Signed into federal law, the <input type="text" class="fill-input" data-field="q32_b1" style="width:34ch" aria-label="Question 32 blank 1" /> directs the US EPA to phase down high-GWP HFCs in favor of lower-GWP alternatives.</li>
+      <li>Under updated AHRI color standards, new virgin refrigerant tanks are painted <input type="text" class="fill-input" data-field="q33_b1" style="width:13ch" aria-label="Question 33 blank 1" /> with the refrigerant number printed on the cylinder (plus a red band for A2L/A3 flammable gases).</li>
+    </ol>
+    <h2>Unit 6: Refrigerant Handling, Recovery, Evacuation, Leak Testing &amp; Charging (Ch. 11–12)</h2>
+    <ol class="questions" start="34">
+      <li>Refillable DOT <input type="text" class="fill-input" data-field="q34_b1" style="width:12ch" aria-label="Question 34 blank 1" /> cylinders are instantly recognized by a <input type="text" class="fill-input" data-field="q34_b2" style="width:10ch" aria-label="Question 34 blank 2" /> lower body and a <input type="text" class="fill-input" data-field="q34_b3" style="width:10ch" aria-label="Question 34 blank 3" /> shoulder/top.</li>
+      <li>Turning a three-way compressor service valve stem fully counterclockwise places it in the <input type="text" class="fill-input" data-field="q35_b1" style="width:15ch" aria-label="Question 35 blank 1" /> position, closing the gauge port for normal operation.</li>
+      <li>If vacuum pump oil emulsifies with moisture pulled from a wet refrigeration circuit, the oil in the sight glass turns <input type="text" class="fill-input" data-field="q36_b1" style="width:19ch" aria-label="Question 36 blank 1" /> and must be changed.</li>
+      <li>Pulling a deep evacuation (500 microns or lower) lowers water&#x27;s boiling point so trapped <input type="text" class="fill-input" data-field="q37_b1" style="width:12ch" aria-label="Question 37 blank 1" /> flashes into vapor and exits the system.</li>
+      <li>Single-use <input type="text" class="fill-input" data-field="q38_b1" style="width:14ch" aria-label="Question 38 blank 1" /> (DOT-39) cylinders ship virgin refrigerant only and must <input type="text" class="fill-input" data-field="q38_b2" style="width:10ch" aria-label="Question 38 blank 2" /> be refilled or used for refrigerant recovery.</li>
+      <li>To preserve vapor expansion space so warming liquid will not rupture the tank, a recovery cylinder must never exceed <input type="text" class="fill-input" data-field="q39_b1" style="width:32ch" aria-label="Question 39 blank 1" />.</li>
+      <li>When an entire refrigerant charge has leaked out, pressurize the piping with a regulated <input type="text" class="fill-input" data-field="q40_b1" style="width:13ch" aria-label="Question 40 blank 1" /> (dry nitrogen)—never oxygen or compressed air—to locate leaks.</li>
+      <li>Suction <input type="text" class="fill-input" data-field="q41_b1" style="width:13ch" aria-label="Question 41 blank 1" /> equals suction line temperature minus evaporator saturation temperature: for a 58 °F suction line and 34 °F evaporator saturation (at 60 psig), superheat is <input type="text" class="fill-input" data-field="q41_b2" style="width:10ch" aria-label="Question 41 blank 2" />.</li>
+      <li>To calculate <input type="text" class="fill-input" data-field="q42_b1" style="width:14ch" aria-label="Question 42 blank 1" />, subtract the measured liquid line temperature from the saturated <input type="text" class="fill-input" data-field="q42_b2" style="width:13ch" aria-label="Question 42 blank 2" /> temperature converted from high-side pressure.</li>
+      <li>Because vapor withdrawal shifts blend composition, <input type="text" class="fill-input" data-field="q43_b1" style="width:13ch" aria-label="Question 43 blank 1" /> refrigerant blends (400-series) must always leave the cylinder as a <input type="text" class="fill-input" data-field="q43_b2" style="width:10ch" aria-label="Question 43 blank 2" /> during charging.</li>
+      <li>Before brazing any leak repair on copper refrigeration piping, purge the lines continuously with low-pressure flowing <input type="text" class="fill-input" data-field="q44_b1" style="width:12ch" aria-label="Question 44 blank 1" /> to prevent black copper-oxide scale.</li>
+      <li>System charge on a <input type="text" class="fill-input" data-field="q45_b1" style="width:17ch" aria-label="Question 45 blank 1" /> unit is verified using target <input type="text" class="fill-input" data-field="q45_b2" style="width:13ch" aria-label="Question 45 blank 2" />—never subcooling, which is the charging method for a <input type="text" class="fill-input" data-field="q45_b3" style="width:10ch" aria-label="Question 45 blank 3" />.</li>
+    </ol>
+    <h2>Unit 7: Basic Electricity, Ohm&#x27;s Law &amp; HVAC Circuits (Ch. 13)</h2>
+    <ol class="questions" start="46">
+      <li>By Ohm&#x27;s law, when supply voltage stays steady and circuit resistance drops, total current flow <input type="text" class="fill-input" data-field="q46_b1" style="width:13ch" aria-label="Question 46 blank 1" />.</li>
+      <li>In a <input type="text" class="fill-input" data-field="q47_b1" style="width:12ch" aria-label="Question 47 blank 1" /> circuit wired to a 120 V power source, every individual load receives the full <input type="text" class="fill-input" data-field="q47_b2" style="width:10ch" aria-label="Question 47 blank 2" /> across its terminals regardless of how many branches exist.</li>
+      <li>Using Ohm&#x27;s law to solve for circuit amperage (current), divide voltage by resistance with the equation <input type="text" class="fill-input" data-field="q48_b1" style="width:13ch" aria-label="Question 48 blank 1" />.</li>
+      <li>In a <input type="text" class="fill-input" data-field="q49_b1" style="width:10ch" aria-label="Question 49 blank 1" /> circuit, <input type="text" class="fill-input" data-field="q49_b2" style="width:11ch" aria-label="Question 49 blank 2" /> stays equal through every load while voltage divides proportionally across resistances.</li>
+      <li>An HVAC control <input type="text" class="fill-input" data-field="q50_b1" style="width:25ch" aria-label="Question 50 blank 1" /> reduces 240 V to 24 V because it winds <input type="text" class="fill-input" data-field="q50_b2" style="width:10ch" aria-label="Question 50 blank 2" /> turns of wire on its primary coil than on its secondary coil.</li>
+    </ol>
+    <h2>Part 8: Core Field Terminology Match-Up Practice</h2>
+    <table class="match-table">
+      <thead>
+        <tr>
+          <th style="width: 65px; text-align: center;">Answer</th>
+          <th>Functional Description</th>
+          <th style="width: 260px;">Term Bank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_1" aria-label="Match 1" /></td>
+          <td><strong>1.</strong> Standardized OSHA hazard document supplied by chemical manufacturers explaining safe handling, PPE, and emergency procedures.</td>
+          <td><strong>A.</strong> Dalton&#x27;s Law</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_2" aria-label="Match 2" /></td>
+          <td><strong>2.</strong> Securing an electrical disconnect switch physically open with a personal padlock whose key stays solely with the technician.</td>
+          <td><strong>B.</strong> Fractionation</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_3" aria-label="Match 3" /></td>
+          <td><strong>3.</strong> Calibrated hand tool used to tighten flare nuts and compressor fasteners to exact manufacturer specification without cracking brass.</td>
+          <td><strong>C.</strong> Latent Heat</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_4" aria-label="Match 4" /></td>
+          <td><strong>4.</strong> Thermal energy absorbed or rejected during boiling or condensation while the refrigerant temperature stays completely constant.</td>
+          <td><strong>D.</strong> Liquid Slugging</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_5" aria-label="Match 5" /></td>
+          <td><strong>5.</strong> Gas principle explaining why trapped air inside a condenser adds partial pressure on top of refrigerant pressure and spikes head pressure.</td>
+          <td><strong>E.</strong> Lockout</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_6" aria-label="Match 6" /></td>
+          <td><strong>6.</strong> Severe mechanical compressor damage caused by incompressible liquid refrigerant entering the suction inlet.</td>
+          <td><strong>F.</strong> Safety Data Sheet (SDS)</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_7" aria-label="Match 7" /></td>
+          <td><strong>7.</strong> Modulating metering valve that senses evaporator outlet temperature via a clamped bulb to regulate refrigerant flow.</td>
+          <td><strong>G.</strong> Step-Down Transformer</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_8" aria-label="Match 8" /></td>
+          <td><strong>8.</strong> Composition shift occurring in a zeotropic refrigerant blend when lower-boiling components leak or vaporize faster than heavier ones.</td>
+          <td><strong>H.</strong> Subcooling</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_9" aria-label="Match 9" /></td>
+          <td><strong>9.</strong> Sensible cooling of liquid refrigerant below its condenser saturation temperature, found by subtracting liquid line temp from condenser sat temp.</td>
+          <td><strong>I.</strong> Thermostatic Expansion Valve (TXV)</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><input type="text" maxlength="2" class="match-input" data-field="match_10" aria-label="Match 10" /></td>
+          <td><strong>10.</strong> Control-circuit device with more turns in its primary coil than its secondary coil, reducing 120 V or 240 V power to 24 V.</td>
+          <td><strong>J.</strong> Torque Wrench</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="word-bank" id="wordBankBox">
+      <div class="word-bank-title">Scrambled Word Bank (For Units 1–7, #1–50)</div>
+      <div class="word-bank-items">120 V &bull; 14.7 psi &bull; 24 °F &bull; 32 °F &bull; 80% water capacity by weight &bull; a pressure drop &bull; A1 &bull; A2L &bull; above 840 °F &bull; American Innovation and Manufacturing (AIM) Act &bull; back-seated &bull; black steel &bull; boiling point &bull; Boyle&#x27;s law &bull; brazing &bull; cadmium-free &bull; certification &bull; condenser &bull; conduction &bull; constant &bull; continue learning &bull; current &bull; Dalton&#x27;s law &bull; disposable &bull; fixed-orifice &bull; fractionation &bull; gas &bull; gray &bull; heat shield &bull; HFC &bull; high side &bull; high-pressure liquid &bull; high-pressure vapor &bull; higher flow rate &bull; I = E ÷ R &bull; increases &bull; inert gas &bull; insulated &bull; latent heat &bull; leak &bull; liquid &bull; liquid slugging &bull; lockout &bull; lockout key &bull; low side &bull; low-pressure vapor &bull; manometer &bull; moisture &bull; more &bull; never &bull; nitrogen &bull; not &bull; outlet &bull; parallel &bull; radiation &bull; recovery &bull; repair &bull; rise &bull; safety data sheets (SDS) &bull; sensing bulb &bull; series &bull; silk grey &bull; silver &bull; soldering &bull; step-down transformer &bull; subcooling &bull; suction lines &bull; superheat &bull; synthetic &bull; tagout &bull; torch flame &bull; torque wrench &bull; TXV &bull; valve up &bull; vertical &bull; white and foamy &bull; yellow &bull; zeotropic</div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var KEY = 'mrac_sem1_study_guide_v1';
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+      document.querySelectorAll('input[data-field]').forEach(function(el){
+        var k = el.getAttribute('data-field');
+        if (saved[k] !== undefined) { el.value = saved[k]; }
+        el.addEventListener('input', function(){
+          saved[k] = el.value;
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

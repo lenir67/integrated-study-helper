@@ -32,6 +32,7 @@ CURRICULUM_DIR = TRACKER_DIR / "Curiculium data"
 ELEC_DIR = PROJECTS_DIR / "Electrical Display Board"
 ELEC_SIM_DIR = PROJECTS_DIR / "Electrical Simulator"
 CYCLE_DIR = PROJECTS_DIR / "animated refrigerant cycle"
+SEMESTER1_EXAM_DIR = PROJECTS_DIR / "Semester 1 Exam" / "output"
 TRACKER_VENV_PYTHON = TRACKER_DIR / ".venv" / "Scripts" / "python.exe"
 
 MY_DRIVE_ROOT = Path.home() / "My Drive (dkalasz@gmail.com)"
@@ -111,6 +112,48 @@ UNIT_DEFINITIONS: List[Dict[str, Any]] = [
         "label": "Unit 7: Commercial Refrigeration Systems & Service",
         "short_label": "Ch 41–52",
         "chapters": list(range(41, 53)),
+    },
+]
+
+EXAM_GUIDE_SPECS: List[Dict[str, Any]] = [
+    {
+        "id": "year1-semester1-exam",
+        "term_badge": "Year 1 • Semester 1",
+        "chapters_covered": "Ch 01–13",
+        "title": "Year 1 Semester 1 Final Exam Study Guide & Matching Game",
+        "subtitle": (
+            "50 core HVAC/R industry concepts paired with the 30-question Semester 1 Exam "
+            "• Mandatory 6-second Field Tech Knowledge Popups"
+        ),
+        "src_path": SEMESTER1_EXAM_DIR / "Semester1_Interactive_Study_Guide_and_Matching_Game.html",
+        "dest_rel": "modules/exams/year1_semester1_exam.html",
+        "handout_src_path": SEMESTER1_EXAM_DIR / "Semester1_Study_Guide_Student_Interactive_No_Key.html",
+        "handout_dest_rel": "modules/exams/year1_semester1_handout.html",
+        "handout_title": "Year 1 Semester 1 Student Interactive Worksheet (Answer-Free)",
+        "storage_key": "mrac_sem1_match_study_v1",
+        "study_item_count": 50,
+        "exam_question_count": 30,
+        "unit_count": 7,
+        "popup_lock_sec": 6,
+        "epa_608_count": 18,
+        "keywords": [
+            "semester 1",
+            "final exam",
+            "quarter",
+            "ch 1-13",
+            "safety",
+            "loto",
+            "brazing",
+            "refrigeration cycle",
+            "superheat",
+            "subcooling",
+            "epa 608",
+            "a2l",
+            "aim act",
+            "ohms law",
+            "matching game",
+            "6 second popup",
+        ],
     },
 ]
 
@@ -1980,6 +2023,65 @@ def sync_hub(
     for ch_entry in chapters:
         ch_entry["handout"] = synced_handouts.get(ch_entry["chapter_num"])
 
+    # 4. Sync Quarter / Semester Exam Study Guides & Answer-Free Worksheets
+    exams: List[Dict[str, Any]] = []
+    for spec in EXAM_GUIDE_SPECS:
+        src_path: Path = spec["src_path"]
+        dest_rel: str = spec["dest_rel"]
+        dest_path = HUB_DIR / dest_rel
+        if FORBIDDEN_HANDOUT_RE.search(dest_path.name):
+            raise RuntimeError(f"Safety abort: forbidden filename {dest_path.name}")
+        if src_path.is_file():
+            changed, _, _, _ = atomic_copy_if_changed(src_path, dest_path)
+            if changed:
+                changed_files += 1
+        elif not dest_path.is_file():
+            raise FileNotFoundError(f"Missing exam guide HTML: {src_path}")
+
+        ex_sha = _sha256_file(dest_path)
+        ex_stat = dest_path.stat()
+
+        handout_entry: Optional[Dict[str, str]] = None
+        h_src: Optional[Path] = spec.get("handout_src_path")
+        h_rel: Optional[str] = spec.get("handout_dest_rel")
+        if h_rel:
+            h_dest = HUB_DIR / h_rel
+            if FORBIDDEN_HANDOUT_RE.search(h_dest.name):
+                raise RuntimeError(f"Safety abort: forbidden filename {h_dest.name}")
+            if h_src and h_src.is_file():
+                h_changed, _, _, _ = atomic_copy_if_changed(h_src, h_dest)
+                if h_changed:
+                    changed_files += 1
+            if h_dest.is_file():
+                h_sha = _sha256_file(h_dest)
+                handout_entry = {
+                    "title": str(spec.get("handout_title") or "Student Interactive Worksheet"),
+                    "path": f"./{h_rel}",
+                    "version": h_sha[:10],
+                }
+
+        exams.append(
+            {
+                "id": spec["id"],
+                "term_badge": spec["term_badge"],
+                "chapters_covered": spec["chapters_covered"],
+                "title": spec["title"],
+                "subtitle": spec["subtitle"],
+                "path": f"./{dest_rel}",
+                "version": ex_sha[:10],
+                "updated_at_utc": _utc_iso_from_timestamp(ex_stat.st_mtime),
+                "size_bytes": ex_stat.st_size,
+                "storage_key": spec["storage_key"],
+                "study_item_count": int(spec["study_item_count"]),
+                "exam_question_count": int(spec["exam_question_count"]),
+                "unit_count": int(spec["unit_count"]),
+                "popup_lock_sec": int(spec["popup_lock_sec"]),
+                "epa_608_count": int(spec["epa_608_count"]),
+                "keywords": list(spec.get("keywords", [])),
+                "handout": handout_entry,
+            }
+        )
+
     handout_count = sum(1 for c in chapters if c["handout"] is not None)
     manifest: Dict[str, Any] = {
         "schema_version": 1,
@@ -1987,8 +2089,9 @@ def sync_hub(
         "hub_title": HUB_TITLE,
         "hub_subtitle": HUB_SUBTITLE,
         "totals": {
-            "total_modules": len(featured_labs) + len(chapters),
+            "total_modules": len(featured_labs) + len(chapters) + len(exams),
             "chapter_count": len(chapters),
+            "exam_guide_count": len(exams),
             "handout_count": handout_count,
             "total_exam_questions": sum(c["exam_question_count"] for c in chapters),
             "total_study_items": sum(c["study_item_count"] for c in chapters),
@@ -1997,6 +2100,7 @@ def sync_hub(
         },
         "units": UNIT_DEFINITIONS,
         "featured_labs": featured_labs,
+        "exams": exams,
         "chapters": chapters,
     }
 

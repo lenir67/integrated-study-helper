@@ -73,6 +73,8 @@ HTTP_CHECK_ROUTES = [
     "/modules/electrical-board/index.html",
     "/modules/electrical-simulator/index.html",
     "/modules/refrigerant-cycle/index.html",
+    "/modules/exams/year1_semester1_exam.html",
+    "/modules/exams/year1_semester1_handout.html",
     "/modules/chapters/ch01.html",
     "/modules/chapters/ch52.html",
     "/modules/handouts/ch11_handout.html",
@@ -217,6 +219,14 @@ def check_module_files(manifest: Dict[str, Any]) -> None:
         featured_summaries.append(f"{lab['id']}(v={lab['version']}, {size:,} B)")
 
     handout_sizes: List[Tuple[str, int, str]] = []
+    for ex in manifest.get("exams", []):
+        _verify_entry_file(f"exam:{ex['id']}", ex, check_recorded_size=True)
+        ex_handout = ex.get("handout")
+        if ex_handout is not None:
+            _verify_entry_file(
+                f"exam_handout:{ex['id']}", ex_handout, check_recorded_size=False
+            )
+
     for ch in manifest["chapters"]:
         _verify_entry_file(f"chapter:{ch['id']}", ch, check_recorded_size=True)
         handout = ch.get("handout")

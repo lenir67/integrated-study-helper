@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 1 Semester 1 HVAC/R Interactive Study Guide &amp; Matching Game</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 48px 18px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(30,41,59,0.96), rgba(15,23,42,0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .mastery-box {
+      min-width: 245px;
+      background: rgba(11,17,32,0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .mastery-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--cyan);
+      color: #0f172a;
+      border-color: var(--cyan);
+    }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--card-hover); }
+    .btn.primary { background: var(--cyan); color: #0f172a; border-color: var(--cyan); }
+    .btn.emerald { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .btn.gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Match Toolbar & Grid */
+    .match-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .badge.cyan { color: #7dd3fc; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
+    .badge.emerald { color: #6ee7b7; border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); }
+    .badge.amber { color: #fde68a; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .badge.epa { color: #fde68a; border-color: #f59e0b; background: rgba(180,83,9,0.28); font-size: 11px; padding: 2px 7px; }
+    .select-input {
+      background: #020617;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .r-pill {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .r-pill.active {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold);
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+    .match-col {
+      background: rgba(15,23,42,0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .match-col-head {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .match-card {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .match-card:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: #64748b;
+      transform: translateY(-1px);
+    }
+    .match-card.selected {
+      border-color: var(--cyan);
+      background: rgba(56,189,248,0.16);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.25);
+    }
+    .match-card.matched {
+      border-color: rgba(16,185,129,0.55);
+      background: rgba(16,185,129,0.14);
+      color: #a7f3d0;
+      cursor: default;
+      opacity: 0.85;
+    }
+    .match-card.flash-wrong {
+      border-color: var(--rose) !important;
+      background: rgba(244,63,94,0.22) !important;
+      animation: shake 0.36s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .clear-banner {
+      margin-top: 16px;
+      background: linear-gradient(135deg, rgba(6,78,59,0.9), rgba(15,23,42,0.95));
+      border: 1.5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 6-Second Knowledge Popup Modal */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .popup-backdrop.open { display: flex; }
+    .popup-modal {
+      width: 100%;
+      max-width: 680px;
+      background: #0f172a;
+      border: 2px solid var(--cyan);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      color: #f8fafc;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .popup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .popup-title {
+      margin: 4px 0 12px 0;
+      font-size: 22px;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+    .takeaway-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      line-height: 1.52;
+      margin-bottom: 12px;
+    }
+    .hl-blank {
+      background: rgba(251,191,36,0.22);
+      color: #fde68a;
+      border-bottom: 2px solid var(--gold);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .info-card {
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 11px;
+      font-size: 14.2px;
+      line-height: 1.5;
+    }
+    .info-card.why {
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.35);
+      border-left: 4px solid var(--cyan);
+    }
+    .info-card.warn {
+      background: rgba(245,158,11,0.11);
+      border: 1px solid rgba(245,158,11,0.38);
+      border-left: 4px solid var(--amber);
+    }
+    .info-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .info-card.why .info-lbl { color: #7dd3fc; }
+    .info-card.warn .info-lbl { color: #fcd34d; }
+    .lock-bar-wrap {
+      margin: 14px 0 12px 0;
+    }
+    .lock-bar-track {
+      height: 9px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .lock-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      transition: width 0.08s linear;
+    }
+    .popup-continue {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .popup-continue:disabled {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      cursor: not-allowed;
+    }
+    .popup-continue:not(:disabled) {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Study Guide Tab */
+    .sg-unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .sg-unit-card h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      color: var(--gold);
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+    .sg-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(51,65,85,0.45);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .sg-item:last-child { border-bottom: none; }
+    .sg-input {
+      background: #020617;
+      color: #f8fafc;
+      border: none;
+      border-bottom: 2px solid var(--cyan);
+      padding: 2px 6px;
+      border-radius: 4px 4px 0 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 2px;
+    }
+    .sg-input.ok { border-bottom-color: var(--emerald); background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .sg-learn-box {
+      display: none;
+      margin-top: 8px;
+      background: #1e293b;
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+    .sg-learn-box.open { display: block; }
+    .wb-box {
+      background: #0f172a;
+      border: 1px dashed #475569;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .wb-chip {
+      display: inline-block;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 3px;
+      font-size: 12.5px;
+    }
+
+    /* Flashcards Tab */
+    .fc-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .fc-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--cyan);
+      border-radius: 16px;
+      padding: 28px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      margin: 14px 0;
+    }
+    .fc-face-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .fc-main { font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+    .fc-body { font-size: 16px; line-height: 1.55; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="kicker">Taylor CTE HVAC/R &bull; MRAC 22e Chapters 01–13</div>
+          <h1>Year 1 Semester 1 Interactive Study Guide &amp; Matching Game</h1>
+          <p class="sub">Match all 50 Semester 1 concepts by Unit. Every match opens a <strong>6-second Field Tech Knowledge Popup</strong> explaining why it matters on the job.</p>
+        </div>
+        <div class="mastery-box">
+          <div class="mastery-row">
+            <span>Semester 1 Mastery</span>
+            <span id="masteryText">0 / 50</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="masteryBar"></div></div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" data-tab="panel-match">🔗 Term Match-Up (6s Info Popups)</button>
+          <button type="button" class="tab-btn" data-tab="panel-study">📝 50-Item Study Guide</button>
+          <button type="button" class="tab-btn" data-tab="panel-cards">🃏 Flashcards (50)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn" id="btnSound">🔊 Sound: On</button>
+          <button type="button" class="btn" id="btnResetProgress">↺ Reset Mastery</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: MATCHING GAME -->
+    <section id="panel-match" class="panel active">
+      <div class="round-pills" id="roundPills"></div>
+      <div class="match-toolbar">
+        <div class="stats-row">
+          <span class="badge cyan" id="matchTimer">⏱️ 00:00</span>
+          <span class="badge emerald" id="matchCount">Matched: 0 / 0</span>
+          <span class="badge amber" id="matchStreak">🔥 Streak: 0</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn primary" id="btnShuffleRound">🔄 Reshuffle Round</button>
+        </div>
+      </div>
+      <div class="match-grid" id="match-grid"></div>
+      <div id="clearBannerHost"></div>
+    </section>
+
+    <!-- TAB 2: 50-ITEM STUDY GUIDE -->
+    <section id="panel-study" class="panel">
+      <div class="match-toolbar">
+        <div class="stats-row">
+          <span class="badge emerald" id="sgProgress">Completed Blanks: 0</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnToggleWB">Toggle Word Bank</button>
+          <button type="button" class="btn primary" id="btnCheckAllSG">Reveal / Check Study Notes</button>
+          <button type="button" class="btn" id="btnClearSG">Clear Typed Blanks</button>
+        </div>
+      </div>
+      <div class="wb-box" id="sgWordBank"></div>
+      <div id="sgHost"></div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <section id="panel-cards" class="panel">
+      <div class="fc-wrap">
+        <div class="match-toolbar">
+          <select class="select-input" id="fcFilter" aria-label="Filter flashcards by unit">
+            <option value="ALL">All 50 Semester 1 Concepts</option>
+          </select>
+          <span class="badge cyan" id="fcCounter">Card 1 / 50</span>
+        </div>
+        <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flip flashcard"></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;">
+          <button type="button" class="btn" id="fcPrev">&larr; Previous</button>
+          <button type="button" class="btn gold" id="fcFlip">Flip Card (Space)</button>
+          <button type="button" class="btn primary" id="fcNext">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MANDATORY 6-SECOND MATCH KNOWLEDGE POPUP -->
+  <div class="popup-backdrop" id="matchPopup" role="dialog" aria-modal="true" aria-labelledby="popupTermTitle">
+    <div class="popup-modal">
+      <div class="popup-head">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge emerald">✅ Match Verified!</span>
+          <span class="badge cyan" id="popupUnitBadge">Unit 1 &bull; Ch. 01</span>
+          <span class="badge epa" id="popupEpaBadge" style="display:none;">EPA 608 / AIM Act</span>
+        </div>
+        <span class="badge amber" id="popupCounterBadge">+1 Mastered</span>
+      </div>
+      <h2 class="popup-title" id="popupTermTitle">Term</h2>
+      <div class="takeaway-box" id="popupTakeaway"></div>
+      <div class="info-card why">
+        <div class="info-lbl">🔧 Why It Matters in the Field</div>
+        <div id="popupWhy"></div>
+      </div>
+      <div class="info-card warn">
+        <div class="info-lbl">⚠️ Watch Out / Common Mistake</div>
+        <div id="popupWatch"></div>
+      </div>
+      <div class="lock-bar-wrap">
+        <div class="lock-bar-track"><div class="lock-bar-fill" id="popupProgressBar"></div></div>
+      </div>
+      <button type="button" class="popup-continue" id="popupContinueBtn" disabled>
+        ⏳ Read &amp; Review — Continue in 6s...
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"title": "Year 1 Semester 1 HVAC/R Interactive Study Guide & Matching Game", "subtitle": "MRAC 22e Chapters 01–13 • 50 Core Industry Concepts with Mandatory 6-Second Knowledge Popups", "min_lock_ms": 6000, "units": [{"unit": 1, "title": "Unit 1: Industry Professionalism, OSHA Safety & Service Calls (Ch. 1–3)", "chapters": "Ch. 01–03"}, {"unit": 2, "title": "Unit 2: Hand Tools, Calibration & Piping/Brazing (Ch. 4–5)", "chapters": "Ch. 04–05"}, {"unit": 3, "title": "Unit 3: Heat Transfer, Thermodynamics & Gas Laws (Ch. 6–7)", "chapters": "Ch. 06–07"}, {"unit": 4, "title": "Unit 4: Compression Refrigeration Cycle & System Components (Ch. 8–9)", "chapters": "Ch. 08–09"}, {"unit": 5, "title": "Unit 5: Refrigerants, Lubricants & Environmental Law (Ch. 10)", "chapters": "Ch. 10"}, {"unit": 6, "title": "Unit 6: Refrigerant Handling, Recovery, Evacuation, Leak Testing & Charging (Ch. 11–12)", "chapters": "Ch. 11–12"}, {"unit": 7, "title": "Unit 7: Basic Electricity, Ohm's Law & HVAC Circuits (Ch. 13)", "chapters": "Ch. 13"}], "match_items": [{"id": "m01", "num": 1, "unit": 1, "ch": 1, "epa_608": false, "term": "Continuing HVAC/R Education", "clue": "Ongoing technical training required even after earning entry-level credentials as A2L refrigerants and codes evolve.", "takeaway_html": "Even after earning an entry-level HVACR <mark class=\"hl-blank\">certification<\/mark>, technicians must <mark class=\"hl-blank\">continue learning<\/mark> throughout their careers as A2L refrigerants, electronics, and building codes evolve.", "why_it_matters": "Modern HVAC/R equipment changes rapidly—from A2L mildly flammable refrigerants and inverter-driven compressors to updated ASHRAE/IMC ventilation codes. Staying current prevents callbacks and keeps your EPA/NATE skills sharp.", "watch_out": "Passing an entry-level certification test is the starting line, not the finish line; assuming you never need to study again quickly leaves skills outdated."}, {"id": "m02", "num": 2, "unit": 1, "ch": 2, "epa_608": true, "term": "Upright Cylinder Storage (Valve Up)", "clue": "Mandatory vertical orientation for storing or transporting refrigerant tanks so the relief device stays in vapor space.", "takeaway_html": "To keep the pressure-relief device in the vapor space during storage or van transit, refrigerant tanks must remain in a <mark class=\"hl-blank\">vertical<\/mark> position with the <mark class=\"hl-blank\">valve up<\/mark>.", "why_it_matters": "Keeping the valve upright ensures the cylinder's pressure-relief device sits in the vapor space rather than liquid refrigerant. Strapping cylinders over 35 lb with a chain on a hand truck prevents valve shear if a tank tips.", "watch_out": "Never lay refrigerant tanks horizontally or upside down during storage or van transit; liquid discharge through a relief valve can cause severe frostbite and rapid overpressure hazards."}, {"id": "m03", "num": 3, "unit": 1, "ch": 2, "epa_608": false, "term": "Torch Heat Shield", "clue": "Non-combustible barrier placed between an open brazing flame and nearby wood framing, wiring, or insulation.", "takeaway_html": "Whenever brazing or soldering near wood framing, wiring, or insulation, a technician must position a <mark class=\"hl-blank\">heat shield<\/mark> between the <mark class=\"hl-blank\">torch flame<\/mark> and combustible surfaces.", "why_it_matters": "Oxy-acetylene brazing flames reach roughly 6,000 °F, which can char joists or melt wire jackets in seconds behind a tight air-handler cabinet. Always pair a heat shield with a charged fire extinguisher and a 30-minute fire watch.", "watch_out": "Simply lowering the flame temperature is unsafe and leads to cold joints—always physically shield combustibles instead."}, {"id": "m04", "num": 4, "unit": 1, "ch": 2, "epa_608": false, "term": "Safety Data Sheet (SDS)", "clue": "Standardized OSHA Hazard Communication document detailing chemical hazards, PPE, and first-aid procedures.", "takeaway_html": "Under OSHA&#x27;s Hazard Communication Standard (HCS), chemical suppliers must furnish standardized <mark class=\"hl-blank\">safety data sheets (SDS)<\/mark> detailing hazards, PPE, and first aid.", "why_it_matters": "Under OSHA's Hazard Communication Standard (HCS), chemical manufacturers and distributors must supply an SDS for refrigerants, coil cleaners, brazing flux, and oils. Technicians check Section 8 for required PPE and Section 4 for emergency exposure steps.", "watch_out": "Do not confuse SDS with generic labels or made-up acronyms; every shop binder or digital portal must keep current 16-section Safety Data Sheets accessible."}, {"id": "m05", "num": 5, "unit": 1, "ch": 2, "epa_608": false, "term": "Lockout vs. Tagout", "clue": "Distinction between physically padlocking a disconnect switch open versus attaching a written warning label.", "takeaway_html": "Physically securing an electrical disconnect switch in the open position with a padlock is called <mark class=\"hl-blank\">lockout<\/mark>, whereas attaching a written warning label is called <mark class=\"hl-blank\">tagout<\/mark>.", "why_it_matters": "Lockout physically prevents anyone from closing a disconnect or energizing a 240 V / 480 V condenser while your hands are inside the electrical cabinet. Tagout is only a visual warning tag and never replaces a physical lock when lockable hardware exists.", "watch_out": "Never rely on a paper tag alone—always verify zero energy with a calibrated voltmeter (live-dead-live check) after locking out."}, {"id": "m06", "num": 6, "unit": 1, "ch": 2, "epa_608": false, "term": "Personal Lockout Key Rule", "clue": "Strict LOTO rule requiring each technician to keep their own padlock key in their personal pocket at all times.", "takeaway_html": "For strict LOTO safety, each technician must keep their personal <mark class=\"hl-blank\">lockout key<\/mark> on their own person—<mark class=\"hl-blank\">never<\/mark> left near the disconnect where someone else could unlock it.", "why_it_matters": "Following 'one lock, one key, one person' guarantees no coworker can accidentally re-energize a circuit while you are still on the roof or inside an air handler. Multi-lock hasps allow multiple techs to each place their own lock on the same disconnect.", "watch_out": "Never leave a lockout key hanging near the panel or hidden in the unit so someone else can unlock it—only the person who placed the lock may remove it."}, {"id": "m07", "num": 7, "unit": 1, "ch": 3, "epa_608": true, "term": "Leak Repair Before Recharging", "clue": "Mandatory service rule when a system is low on charge: locate and fix the leak rather than just topping off.", "takeaway_html": "Finding a low refrigerant charge means the sealed circuit has a <mark class=\"hl-blank\">leak<\/mark>, so a technician must locate and <mark class=\"hl-blank\">repair<\/mark> it rather than merely adding refrigerant.", "why_it_matters": "Refrigeration circuits are sealed loops; low refrigerant almost always means an active leak. Finding the leak, purging with nitrogen while brazing, pressure-testing, pulling a deep vacuum, and weighing in the exact charge prevents repeat compressor failures and complies with EPA venting laws.", "watch_out": "Topping off a leaking unit wastes expensive refrigerant, allows air and moisture to enter, and violates EPA Section 608 / AIM Act leak-repair standards."}, {"id": "m08", "num": 8, "unit": 2, "ch": 4, "epa_608": false, "term": "Torque Wrench", "clue": "Precision tool used to tighten flare nuts and compressor bolts to exact manufacturer clamping specifications.", "takeaway_html": "To tighten compressor head bolts or mini-split flare nuts to exact manufacturer clamping force without stripping threads, use a <mark class=\"hl-blank\">torque wrench<\/mark>.", "why_it_matters": "Ductless mini-split flare nuts and semi-hermetic compressor heads require exact inch-pound or foot-pound torque values. Under-torquing causes slow refrigerant leaks, while over-torquing crushes soft copper flares or cracks forged brass nuts.", "watch_out": "Never tighten mini-split flare connections purely 'by feel' with an adjustable wrench—use a calibrated flare-nut torque wrench with a backup wrench."}, {"id": "m09", "num": 9, "unit": 2, "ch": 4, "epa_608": false, "term": "32 °F Ice-Water Calibration", "clue": "Reference temperature (within ±1 °F) an accurate pocket thermometer must read in a stirred crushed-ice and water bath.", "takeaway_html": "When verifying thermometer accuracy in a stirred crushed-ice and water bath, an accurate probe should read within 1 °F of <mark class=\"hl-blank\">32 °F<\/mark>.", "why_it_matters": "Even a 3 °F thermometer error ruins superheat, subcooling, and air-temperature split (ΔT) diagnostics. Stirring crushed ice and clean water creates a reliable 32 °F (0 °C) reference point right in your service van.", "watch_out": "Do not pack dry ice or freeze the probe solid, and do not test against 0 °F or 212 °F—crushed ice mixed thoroughly with liquid water stabilizes right at 32 °F."}, {"id": "m10", "num": 10, "unit": 2, "ch": 4, "epa_608": false, "term": "Manometer (in. w.c.)", "clue": "Sensitive pressure instrument measuring low gas-valve or duct static pressures in inches of water column.", "takeaway_html": "A <mark class=\"hl-blank\">manometer<\/mark> measures very low gas-valve or duct static pressures in inches of water column—<mark class=\"hl-blank\">not<\/mark> hundreds of psi.", "why_it_matters": "Natural gas furnace manifolds typically run around 3.5 in. w.c. (~0.13 psi) and residential duct static pressure runs around 0.5 in. w.c. Digital or U-tube manometers provide the fine resolution needed for combustion and airflow commissioning.", "watch_out": "Never hook a low-pressure manometer to a refrigerant line carrying hundreds of psi—it will immediately peg or damage the sensor."}, {"id": "m11", "num": 11, "unit": 2, "ch": 5, "epa_608": false, "term": "Black Steel Gas Piping", "clue": "Threaded Schedule 40 iron/steel pipe material used primarily for natural gas and propane furnace supply lines.", "takeaway_html": "Threaded Schedule 40 <mark class=\"hl-blank\">black steel<\/mark> pipe is the standard piping material installed for furnace and boiler <mark class=\"hl-blank\">gas<\/mark> supply lines.", "why_it_matters": "Black steel pipe withstands physical impact and threads cleanly with 3/4-inch-per-foot NPT tapers using pipe dope or gas-rated yellow PTFE tape. Always leak-check threaded joints with approved leak-detection solution after pressure testing.", "watch_out": "Never use galvanized steel if local fuel-gas codes prohibit flaking zinc coatings, and never substitute PVC or refrigeration copper where black iron is required."}, {"id": "m12", "num": 12, "unit": 2, "ch": 5, "epa_608": false, "term": "Silver Cadmium-Free Brazing Alloy", "clue": "Copper-joining filler rods containing silver that must be free of toxic cadmium.", "takeaway_html": "Most filler rods used to braze copper HVAC/R lines contain <mark class=\"hl-blank\">silver<\/mark> and must be completely <mark class=\"hl-blank\">cadmium-free<\/mark> to avoid toxic fumes.", "why_it_matters": "BCuP (copper-phosphorus-silver) alloys flow cleanly into capillary copper joints without flux, while higher-silver BAg alloys with white paste flux join copper to brass service valves or steel stubs. Checking the tube label guarantees cadmium-free rods.", "watch_out": "Cadmium-bearing alloys release deadly toxic fumes when heated—always verify 'cadmium-free' on the package and maintain good ventilation."}, {"id": "m13", "num": 13, "unit": 2, "ch": 5, "epa_608": false, "term": "Brazing Threshold (> 840 °F)", "clue": "Filler-metal melting line separating true brazing (above 840 °F) from lower-temperature soldering (below 840 °F).", "takeaway_html": "True <mark class=\"hl-blank\">brazing<\/mark> uses a filler alloy that melts <mark class=\"hl-blank\">above 840 °F<\/mark>, whereas filler melting below 840 °F is classified as <mark class=\"hl-blank\">soldering<\/mark>.", "why_it_matters": "Refrigeration lines operate under high pressures and vibration—up to 400+ psig on R-410A/R-454B—so joints require high-strength brazed alloys melting above 840 °F (450 °C). Soldering below 840 °F is reserved for low-pressure water or drain piping.", "watch_out": "Never use soft plumbing solder (like 95/5 or 50/50) on high-pressure refrigerant lines; vibration and head pressure can blow soft-soldered joints apart."}, {"id": "m14", "num": 14, "unit": 3, "ch": 6, "epa_608": false, "term": "Thermal Radiation", "clue": "Heat-transfer mechanism by which solar energy crosses empty space without needing a physical medium.", "takeaway_html": "Solar energy warms the Earth across the vacuum of space through heat <mark class=\"hl-blank\">radiation<\/mark>—not <mark class=\"hl-blank\">conduction<\/mark>.", "why_it_matters": "Unlike conduction (molecule-to-molecule contact) or convection (moving air/fluid), radiant heat travels as electromagnetic waves through vacuum or air. Understanding solar radiation gain explains why west-facing windows dramatically raise cooling loads in Manual J.", "watch_out": "The sun does not warm Earth by conduction through space—there is no solid or fluid medium between the sun and our atmosphere."}, {"id": "m15", "num": 15, "unit": 3, "ch": 6, "epa_608": false, "term": "Latent Heat Constant Temperature", "clue": "Phase-change principle where added or removed heat converts liquid/vapor state while thermometer reading stays steady.", "takeaway_html": "While a pure substance absorbs or releases <mark class=\"hl-blank\">latent heat<\/mark> during a phase change, its measured temperature stays <mark class=\"hl-blank\">constant<\/mark>.", "why_it_matters": "Most cooling capacity in an evaporator and heat rejection in a condenser comes from latent heat—boiling liquid to vapor and condensing vapor back to liquid—at a steady saturation temperature. That is why changing 1 lb of water to steam takes 970 BTU vs. only 1 BTU/°F of sensible heat.", "watch_out": "Temperature does NOT keep climbing while a pure substance boils or condenses at constant pressure; a steady plateau is the signature of latent heat."}, {"id": "m16", "num": 16, "unit": 3, "ch": 7, "epa_608": false, "term": "Pressure vs. Boiling Point", "clue": "Saturation rule stating that increasing pressure applied to a liquid raises the temperature at which it boils.", "takeaway_html": "Increasing the pressure exerted on water or liquid refrigerant causes its <mark class=\"hl-blank\">boiling point<\/mark> to <mark class=\"hl-blank\">rise<\/mark> accordingly.", "why_it_matters": "This is the heart of the entire HVAC/R cycle: lowering pressure at the metering device drops refrigerant boiling point to ~40 °F so indoor heat boils it, while raising pressure at the compressor lifts condensing temperature above outdoor summer air.", "watch_out": "Raising pressure never lowers a liquid's boiling point—higher pressure forces molecules together so more thermal energy is needed to vaporize."}, {"id": "m17", "num": 17, "unit": 3, "ch": 7, "epa_608": false, "term": "Absolute vs. Gauge Pressure (14.7 psi)", "clue": "Standard sea-level offset separating psia from psig readings (psia = psig + 14.7 psi).", "takeaway_html": "At sea level, absolute pressure (psia) exceeds gauge pressure (psig) by <mark class=\"hl-blank\">14.7 psi<\/mark> because gauge readings zero out atmospheric pressure.", "why_it_matters": "Manifold gauges read zero when open to the atmosphere, even though air pushes down at 14.7 psia at sea level. Whenever you calculate compression ratio (P_discharge / P_suction), you MUST convert both gauge pressures into absolute psia first.", "watch_out": "Do not confuse 14.7 psi (pounds per square inch) with 29.92 in. Hg (inches of mercury)—both represent 1 atmosphere in different units."}, {"id": "m18", "num": 18, "unit": 3, "ch": 7, "epa_608": false, "term": "Boyle's Law (Inverse P–V)", "clue": "Gas law demonstrating that at constant temperature, compressing gas into a smaller volume increases its pressure.", "takeaway_html": "When gas temperature is held steady and shrinking the cylinder volume makes pressure climb, that inverse relationship follows <mark class=\"hl-blank\">Boyle&#x27;s law<\/mark>.", "why_it_matters": "In a reciprocating or scroll compressor, reducing the trapped pocket volume drives vapor pressure rapidly upward. Knowing Boyle's inverse relationship (P₁V₁ = P₂V₂) helps you visualize compression and tank volume effects.", "watch_out": "At constant temperature, pressure and volume move in opposite directions—never assume larger volume means higher pressure."}, {"id": "m19", "num": 19, "unit": 3, "ch": 7, "epa_608": true, "term": "Dalton's Law (Non-Condensables)", "clue": "Partial-pressure law explaining why trapped air inside a condenser spikes high-side pressure above P-T chart values.", "takeaway_html": "Air or nitrogen trapped inside a condenser adds its own partial pressure to the refrigerant pressure, raising head pressure as explained by <mark class=\"hl-blank\">Dalton&#x27;s law<\/mark>.", "why_it_matters": "Dalton's law states total pressure equals the sum of each gas's partial pressure. When air or nitrogen stays trapped in a condenser due to poor evacuation, its partial pressure stacks onto the refrigerant pressure—causing high head pressure, high amps, and poor cooling.", "watch_out": "Adding more refrigerant or changing the fan won't fix non-condensables; you must recover the contaminated charge, pull a deep vacuum (<500 microns), and recharge with fresh refrigerant."}, {"id": "m20", "num": 20, "unit": 4, "ch": 8, "epa_608": false, "term": "Suction Line Insulation", "clue": "Closed-cell foam sleeve installed over cold low-side copper tubing to stop ambient moisture condensation.", "takeaway_html": "Cold copper <mark class=\"hl-blank\">suction lines<\/mark> must be <mark class=\"hl-blank\">insulated<\/mark> to stop humid air from sweating water droplets onto the pipe.", "why_it_matters": "Cold suction lines (45–55 °F) easily drop below basement or attic dew point, causing water to drip onto drywall and joists. Insulation also stops the returning vapor from picking up extra attic heat before reaching the compressor.", "watch_out": "Never insulate the warm liquid line together with the cold suction line inside the same sleeve—heat transfers from liquid to suction and hurts system efficiency."}, {"id": "m21", "num": 21, "unit": 4, "ch": 8, "epa_608": true, "term": "Compressor Inlet (Low-Pressure Vapor)", "clue": "State and pressure of refrigerant drawn into the compressor from the evaporator coil.", "takeaway_html": "During normal refrigeration operation, the compressor pulls <mark class=\"hl-blank\">low-pressure vapor<\/mark> out of the evaporator coil.", "why_it_matters": "A compressor is strictly a vapor pump designed to move cool, slightly superheated low-pressure vapor. That cool returning suction vapor also removes motor winding heat inside hermetic and scroll compressors.", "watch_out": "If suction superheat drops to 0 °F, liquid droplets can reach the compressor—risking mechanical damage and overheating if starved."}, {"id": "m22", "num": 22, "unit": 4, "ch": 8, "epa_608": true, "term": "Condenser Inlet (High-Pressure Vapor)", "clue": "State and pressure of hot discharge refrigerant pumped out of the compressor into the outdoor coil.", "takeaway_html": "After compression adds heat and pressure, the compressor discharges <mark class=\"hl-blank\">high-pressure vapor<\/mark> into the condenser.", "why_it_matters": "Compression packs both indoor absorbed heat and motor heat of compression into dense, high-pressure, high-temperature vapor. Because its saturation temperature sits above outdoor air, heat flows readily out through the condenser fins.", "watch_out": "Dirty condenser coils trap this heat, driving discharge pressure and compressor amp draw dangerously high."}, {"id": "m23", "num": 23, "unit": 4, "ch": 8, "epa_608": true, "term": "Metering Inlet (High-Pressure Liquid)", "clue": "State and pressure of subcooled refrigerant traveling down the liquid line into the expansion device.", "takeaway_html": "Leaving the condenser through the liquid line, refrigerant arrives at the metering device inlet as a <mark class=\"hl-blank\">high-pressure liquid<\/mark>.", "why_it_matters": "A steady column of solid, high-pressure, subcooled liquid at the metering inlet ensures full cooling capacity and quiet operation. Bubbles in a sight glass or warm liquid lines point to low charge, restriction, or flash gas.", "watch_out": "High-pressure liquid ENTERS the metering device; low-pressure liquid/flash gas LEAVES it—don't mix up inlet and outlet!"}, {"id": "m24", "num": 24, "unit": 4, "ch": 8, "epa_608": false, "term": "Low-Side vs. High-Side Heat Flow", "clue": "Cycle direction rule: the low-pressure evaporator absorbs indoor heat while the high-pressure condenser rejects it outdoors.", "takeaway_html": "Heat is absorbed from the conditioned space on the <mark class=\"hl-blank\">low side<\/mark> (evaporator) and rejected outdoors on the <mark class=\"hl-blank\">high side<\/mark> (condenser).", "why_it_matters": "Every refrigeration and AC unit is a heat pump moving energy 'uphill' from a cool space to a warmer outdoors. Knowing where heat enters (low side) and exits (high side) anchors every airflow and pressure check.", "watch_out": "Heat is NEVER absorbed into the refrigerant on the high side—the high side strictly rejects heat to the surrounding air or water."}, {"id": "m25", "num": 25, "unit": 4, "ch": 9, "epa_608": false, "term": "Liquid Slugging", "clue": "Destructive compressor failure caused by incompressible liquid refrigerant entering the suction port.", "takeaway_html": "Because liquids cannot be compressed, raw liquid refrigerant flooding into a compressor&#x27;s suction port causes destructive <mark class=\"hl-blank\">liquid slugging<\/mark>.", "why_it_matters": "Vapor compresses smoothly, but liquid cannot be compressed—striking pistons, reed valves, or scroll wraps like a hydraulic hammer. Common causes include severe overcharge, failed indoor blower, stuck-open TXV, or improper liquid charging into the suction port.", "watch_out": "Never dump raw liquid refrigerant rapidly into an operating compressor's suction line; throttle it slowly into the low side or weigh into the liquid line while off."}, {"id": "m26", "num": 26, "unit": 4, "ch": 9, "epa_608": false, "term": "Metering Device Pressure Drop", "clue": "Primary function of any TXV, EEV, piston, or capillary tube separating high-side and low-side pressures.", "takeaway_html": "Situated between the liquid line and evaporator, every metering device&#x27;s core function is creating <mark class=\"hl-blank\">a pressure drop<\/mark> so the refrigerant boils at low temperature.", "why_it_matters": "By forcing high-pressure liquid through a small restriction, the metering device drops refrigerant pressure so its boiling point falls well below indoor air temperature. Without that pressure drop, no cooling effect happens.", "watch_out": "A metering device does not create cold out of thin air—the pressure drop lowers the saturation boiling point so the evaporator can absorb room heat."}, {"id": "m27", "num": 27, "unit": 4, "ch": 9, "epa_608": false, "term": "TXV Sensing Bulb Placement", "clue": "Correct mounting location (evaporator outlet suction line) for a thermostatic expansion valve's temperature bulb.", "takeaway_html": "To monitor leaving suction superheat accurately, a TXV <mark class=\"hl-blank\">sensing bulb<\/mark> must be clamped tightly to the <mark class=\"hl-blank\">outlet<\/mark> of the evaporator.", "why_it_matters": "Clamping the sensing bulb tightly to clean copper at the evaporator outlet (typically 4 or 8 o'clock on larger tubing) and wrapping it with insulation lets the TXV measure true leaving suction superheat.", "watch_out": "Mounting the bulb at the evaporator inlet or leaving it loose/uninsulated causes false warm readings, flooding the coil and risking compressor slugging."}, {"id": "m28", "num": 28, "unit": 4, "ch": 9, "epa_608": false, "term": "TXV High-Load Response", "clue": "Modulating action of a TXV when rising evaporator temperature increases bulb pressure to open and feed more refrigerant.", "takeaway_html": "When cooling load climbs and the evaporator coil warms up, rising TXV bulb pressure forces the valve to deliver a <mark class=\"hl-blank\">higher flow rate<\/mark>—not a lower flow rate.", "why_it_matters": "When indoor heat load climbs, refrigerant boils away sooner and suction vapor warms up. That warmth raises pressure inside the TXV sensing bulb, pushing the diaphragm down to open the valve and maintain steady superheat.", "watch_out": "A warming/starving evaporator makes a healthy TXV OPEN wider for higher flow—never reduce flow."}, {"id": "m29", "num": 29, "unit": 5, "ch": 10, "epa_608": true, "term": "ASHRAE 34 Classes (A1 vs. A2L)", "clue": "Refrigerant safety ratings: Class A1 has lowest toxicity and zero flame propagation, while R-454B and R-32 are mildly flammable A2L.", "takeaway_html": "On the ASHRAE Standard 34 safety grid, Group <mark class=\"hl-blank\">A1<\/mark> designates refrigerants with the lowest toxicity and no flame propagation, whereas R-454B and R-32 are mildly flammable Group <mark class=\"hl-blank\">A2L<\/mark>.", "why_it_matters": "Letters A/B rate toxicity (A = lower, B = higher) and numbers 1/2L/2/3 rate flammability. As the industry transitions to A2L refrigerants like R-454B and R-32, technicians must use A2L-rated recovery machines, spark-free vacuum pumps, and leak sensors.", "watch_out": "Never braze on a system suspected of holding an A2L or A3 refrigerant without recovering the charge and purging thoroughly with dry nitrogen."}, {"id": "m30", "num": 30, "unit": 5, "ch": 10, "epa_608": true, "term": "Fractionation", "clue": "Composition shift in a zeotropic refrigerant blend when lower-boiling components vaporize or leak out faster.", "takeaway_html": "When components of a zeotropic refrigerant blend separate at different boiling rates during a vapor leak or phase change, the shift is called <mark class=\"hl-blank\">fractionation<\/mark>.", "why_it_matters": "Blends like R-407C or R-454B mix multiple refrigerants with different boiling points (creating temperature glide). If a blend leaks as a vapor or is charged as a vapor, the remaining proportions skew and performance drops.", "watch_out": "Never vapor-charge a zeotropic blend from the top of an upright cylinder—always withdraw liquid."}, {"id": "m31", "num": 31, "unit": 5, "ch": 10, "epa_608": true, "term": "HFC Refrigerants & Synthetic (POE) Oil", "clue": "Lubricant compatibility rule requiring polyolester (POE) oil because HFC refrigerants cannot mix with mineral oil.", "takeaway_html": "Because <mark class=\"hl-blank\">HFC<\/mark> refrigerants are immiscible with mineral oil, compressors running them require <mark class=\"hl-blank\">synthetic<\/mark> (POE) lubricants for oil return.", "why_it_matters": "Oil must travel with refrigerant through the evaporator and return smoothly to the compressor crankcase. HFC and HFO refrigerants use synthetic POE oil—which is highly hygroscopic (absorbs moisture from open air rapidly).", "watch_out": "Never leave POE oil bottles uncapped or a system open to humid air; moisture reacts with POE oil to form corrosive acids that eat motor windings."}, {"id": "m32", "num": 32, "unit": 5, "ch": 10, "epa_608": true, "term": "AIM Act (Lower-GWP Transition)", "clue": "Federal law authorizing the US EPA to phase down high-GWP HFCs in favor of lower-GWP refrigerants.", "takeaway_html": "Signed into federal law, the <mark class=\"hl-blank\">American Innovation and Manufacturing (AIM) Act<\/mark> directs the US EPA to phase down high-GWP HFCs in favor of lower-GWP alternatives.", "why_it_matters": "Passed to curb high Global Warming Potential (GWP) HFCs such as R-410A (GWP ~2,088), the American Innovation and Manufacturing (AIM) Act drives the transition to low-GWP alternatives like R-454B (GWP ~466) and strengthens leak-repair rules.", "watch_out": "Remember that the AIM Act targets high-GWP HFCs (unlike the older Montreal Protocol / Clean Air Act ozone-depletion focus on CFCs and HCFCs)."}, {"id": "m33", "num": 33, "unit": 5, "ch": 10, "epa_608": true, "term": "AHRI Silk-Grey Cylinder Standard", "clue": "Updated cylinder paint standard making all new virgin refrigerant tanks silk grey with the refrigerant number printed (plus red band for A2L/A3).", "takeaway_html": "Under updated AHRI color standards, new virgin refrigerant tanks are painted <mark class=\"hl-blank\">silk grey<\/mark> with the refrigerant number printed on the cylinder (plus a red band for A2L/A3 flammable gases).", "why_it_matters": "With dozens of new blends on supply-house shelves, relying on old tank colors caused costly cross-contamination. AHRI Guideline N standardized virgin tanks to silk grey (RAL 7044) with clear text labeling—plus a red stripe and left-hand CGA-166 valve threads on A2L tanks.", "watch_out": "Always read the printed ASHRAE R-number and GHS label before connecting hoses; never guess a refrigerant by tank color alone."}, {"id": "m34", "num": 34, "unit": 6, "ch": 11, "epa_608": true, "term": "Recovery Cylinder (Gray & Yellow)", "clue": "Refillable DOT-rated tank with a gray body and yellow top/shoulder dedicated exclusively to recovered refrigerant.", "takeaway_html": "Refillable DOT <mark class=\"hl-blank\">recovery<\/mark> cylinders are instantly recognized by a <mark class=\"hl-blank\">gray<\/mark> lower body and a <mark class=\"hl-blank\">yellow<\/mark> shoulder/top.", "why_it_matters": "Recovery cylinders are built with thicker steel walls, dual vapor/liquid Y-valves, and pressure-relief valves certified for repeated filling. DOT rules require a hydrostatic pressure retest every 5 years (stamped on the collar).", "watch_out": "Never mix different refrigerants inside the same recovery cylinder—mixed refrigerant often cannot be recycled and incurs hazardous-waste disposal fees."}, {"id": "m35", "num": 35, "unit": 6, "ch": 11, "epa_608": true, "term": "Back-Seated Service Valve", "clue": "Three-way valve stem turned fully counterclockwise, closing the gauge port for normal equipment operation.", "takeaway_html": "Turning a three-way compressor service valve stem fully counterclockwise places it in the <mark class=\"hl-blank\">back-seated<\/mark> position, closing the gauge port for normal operation.", "why_it_matters": "When back-seated, refrigerant flows straight between the system line and compressor while the gauge access port is sealed off so you can safely attach or remove manifold hoses. Mid-position opens all three ports for pressure checks or evacuation.", "watch_out": "Never front-seat a service valve during normal operation—front-seating shuts off the main system passageway and can deadhead the compressor!"}, {"id": "m36", "num": 36, "unit": 6, "ch": 11, "epa_608": false, "term": "White & Foamy Vacuum Pump Oil", "clue": "Visual sight-glass warning sign showing moisture has emulsified into the vacuum pump oil.", "takeaway_html": "If vacuum pump oil emulsifies with moisture pulled from a wet refrigeration circuit, the oil in the sight glass turns <mark class=\"hl-blank\">white and foamy<\/mark> and must be changed.", "why_it_matters": "Vacuum pump oil seals internal rotary vanes and lubricates tight clearances. As soon as water mixes into the oil and turns it milky white and foamy, the pump's vapor pressure rises and it can no longer pull down below 500 microns.", "watch_out": "Do not keep evacuating with milky oil—isolate the system, drain the contaminated oil while warm, and refill with clean vacuum pump oil."}, {"id": "m37", "num": 37, "unit": 6, "ch": 11, "epa_608": true, "term": "Deep Vacuum Moisture Removal", "clue": "Evacuating a sealed system below 500 microns so trapped liquid water boils into vapor and exits.", "takeaway_html": "Pulling a deep evacuation (500 microns or lower) lowers water&#x27;s boiling point so trapped <mark class=\"hl-blank\">moisture<\/mark> flashes into vapor and exits the system.", "why_it_matters": "At atmospheric pressure water boils at 212 °F, but at 500 microns water boils below freezing—allowing a two-stage vacuum pump to pull moisture and air completely out before charging. Always verify with a standing micron decay test.", "watch_out": "Never rely on a blue analog compound gauge alone to judge dryness; analog gauges cannot distinguish 500 microns from 25,000 microns."}, {"id": "m38", "num": 38, "unit": 6, "ch": 11, "epa_608": true, "term": "DOT-39 Disposable Cylinder Ban", "clue": "Rule prohibiting single-use virgin refrigerant tanks from ever being refilled or used for recovery.", "takeaway_html": "Single-use <mark class=\"hl-blank\">disposable<\/mark> (DOT-39) cylinders ship virgin refrigerant only and must <mark class=\"hl-blank\">never<\/mark> be refilled or used for refrigerant recovery.", "why_it_matters": "Disposable DOT-39 tanks are thin-walled, single-trip containers lacking internal corrosion protection and overfill-prevention hardware. Refilling or recovering into one risks catastrophic tank rupture.", "watch_out": "Once a disposable cylinder is empty, recover remaining vapor down to 0 psig, vent/puncture safely per local disposal rules, and recycle the scrap metal—never connect it to a recovery machine outlet."}, {"id": "m39", "num": 39, "unit": 6, "ch": 12, "epa_608": true, "term": "80% Recovery Cylinder Fill Limit", "clue": "Maximum safe liquid fill (80% water capacity by weight) leaving vapor headroom for thermal expansion.", "takeaway_html": "To preserve vapor expansion space so warming liquid will not rupture the tank, a recovery cylinder must never exceed <mark class=\"hl-blank\">80% water capacity by weight<\/mark>.", "why_it_matters": "Liquid refrigerant expands significantly as van temperatures climb on a hot afternoon. Leaving 20% vapor space (verified by a digital scale or 80% float switch) keeps hydrostatic pressure from blowing the relief valve or bursting the cylinder.", "watch_out": "Filling a tank to 90% or 100% leaves zero expansion cushion—remember tare weight + 80% net weight capacity on the tank collar!"}, {"id": "m40", "num": 40, "unit": 6, "ch": 12, "epa_608": true, "term": "Inert Gas (Dry Nitrogen) Leak Test", "clue": "Using regulated dry nitrogen—never oxygen or shop air—to pressurize an empty system for leak hunting.", "takeaway_html": "When an entire refrigerant charge has leaked out, pressurize the piping with a regulated <mark class=\"hl-blank\">inert gas<\/mark> (dry nitrogen)—never oxygen or compressed air—to locate leaks.", "why_it_matters": "Dry nitrogen is dry, inert, inexpensive, and safe at high test pressures when fed through a proper pressure regulator. Pressurizing above operating pressure helps soap bubbles and ultrasonic detectors pinpoint tiny pinhole leaks.", "watch_out": "NEVER pressurize any HVAC/R system with oxygen or compressed air—oxygen plus compressor oil can detonate violently inside the piping!"}, {"id": "m41", "num": 41, "unit": 6, "ch": 12, "epa_608": true, "term": "Superheat Calculation (58 °F − 34 °F)", "clue": "Subtracting evaporator saturation temperature from suction line temperature (e.g., 58 °F − 34 °F = 24 °F, ignoring 60 psig).", "takeaway_html": "Suction <mark class=\"hl-blank\">superheat<\/mark> equals suction line temperature minus evaporator saturation temperature: for a 58 °F suction line and 34 °F evaporator saturation (at 60 psig), superheat is <mark class=\"hl-blank\">24 °F<\/mark>.", "why_it_matters": "Superheat measures how many degrees vapor has warmed above boiling by the time it leaves the evaporator. Using a calibrated pipe clamp thermometer and converting suction psig to saturation temperature on a P-T chart tells you whether the coil is starved (high SH) or flooded (low SH).", "watch_out": "Never subtract psig pressure directly from °F temperature! Always convert suction pressure to saturation temperature first."}, {"id": "m42", "num": 42, "unit": 6, "ch": 12, "epa_608": true, "term": "Subcooling Calculation", "clue": "Subtracting measured liquid line temperature from saturated condenser temperature to measure liquid cooling.", "takeaway_html": "To calculate <mark class=\"hl-blank\">subcooling<\/mark>, subtract the measured liquid line temperature from the saturated <mark class=\"hl-blank\">condenser<\/mark> temperature converted from high-side pressure.", "why_it_matters": "Subcooling confirms a solid column of liquid refrigerant exists ahead of the TXV so flash gas does not starve the valve. Unlike superheat, you subtract liquid line temperature FROM condenser saturation temperature (Cond Sat °F − Liquid Line °F).", "watch_out": "Reversing the subtraction order gives a negative number—always start with the warmer Condenser Saturation Temperature."}, {"id": "m43", "num": 43, "unit": 6, "ch": 12, "epa_608": true, "term": "Liquid-Charging Zeotropic Blends", "clue": "Required charging state for 400-series blends so component ratios do not separate during transfer.", "takeaway_html": "Because vapor withdrawal shifts blend composition, <mark class=\"hl-blank\">zeotropic<\/mark> refrigerant blends (400-series) must always leave the cylinder as a <mark class=\"hl-blank\">liquid<\/mark> during charging.", "why_it_matters": "All 400-series refrigerants (R-404A, R-407C, R-410A, R-454B) are zeotropic blends and must leave the tank as a liquid. While charging into a running system's suction side, throttle liquid slowly through a charging adapter/manifold so it flashes to vapor before reaching the compressor.", "watch_out": "Never charge a 400-series blend as a vapor from the top of an upright cylinder—liquid must leave the tank so the refrigerant blend stays on-ratio."}, {"id": "m44", "num": 44, "unit": 6, "ch": 12, "epa_608": false, "term": "Flowing Nitrogen Brazing Purge", "clue": "Circulating 2–5 SCFH of low-pressure dry nitrogen inside copper lines during brazing to prevent oxide scale.", "takeaway_html": "Before brazing any leak repair on copper refrigeration piping, purge the lines continuously with low-pressure flowing <mark class=\"hl-blank\">nitrogen<\/mark> to prevent black copper-oxide scale.", "why_it_matters": "When copper exceeds ~400 °F in open air, oxygen reacts inside the pipe to form black flaking copper-oxide scale. Flowing dry nitrogen sweeps oxygen away, keeping TXV screens, EEV stepper valves, and POE oil completely clean.", "watch_out": "Do not blast high-pressure nitrogen while brazing—high pressure blows molten alloy out of the joint; regulate down to a gentle 2–5 SCFH purge."}, {"id": "m45", "num": 45, "unit": 6, "ch": 12, "epa_608": true, "term": "Fixed-Orifice vs. TXV Charging", "clue": "Charging rule: verify fixed-orifice (piston/cap tube) units by target superheat, and TXV/EEV units by subcooling.", "takeaway_html": "System charge on a <mark class=\"hl-blank\">fixed-orifice<\/mark> unit is verified using target <mark class=\"hl-blank\">superheat<\/mark>—never subcooling, which is the charging method for a <mark class=\"hl-blank\">TXV<\/mark>.", "why_it_matters": "A TXV automatically holds constant superheat by throttling flow, so adding or removing charge barely changes superheat—it stacks up in the condenser and changes subcooling instead. On fixed-orifice units, extra charge floods the evaporator and lowers superheat.", "watch_out": "Checking a fixed-orifice system by subcooling (or charging a TXV unit solely by superheat) leads to severe overcharging or undercharging."}, {"id": "m46", "num": 46, "unit": 7, "ch": 13, "epa_608": false, "term": "Ohm's Law Inverse Resistance Rule", "clue": "Circuit behavior where lowering electrical resistance at constant supply voltage causes current (amperes) to rise.", "takeaway_html": "By Ohm&#x27;s law, when supply voltage stays steady and circuit resistance drops, total current flow <mark class=\"hl-blank\">increases<\/mark>.", "why_it_matters": "This explains why a shorted compressor or blower winding draws massive locked-rotor or dead-short current and immediately trips the breaker, whereas corroded loose wire nuts add resistance and starve loads of voltage.", "watch_out": "Never install an oversized fuse or breaker when current climbs—find the low-resistance short or failing motor winding causing the high amps."}, {"id": "m47", "num": 47, "unit": 7, "ch": 13, "epa_608": false, "term": "Parallel Circuit Voltage Drop (120 V)", "clue": "Circuit property where every parallel branch connected across a 120 V supply receives the full 120 V.", "takeaway_html": "In a <mark class=\"hl-blank\">parallel<\/mark> circuit wired to a 120 V power source, every individual load receives the full <mark class=\"hl-blank\">120 V<\/mark> across its terminals regardless of how many branches exist.", "why_it_matters": "Residential receptacles, fan motors, crankcase heaters, and condensing contactor coils are wired in parallel so each load gets full rated voltage independently. If one parallel branch opens, the other branches keep running normally.", "watch_out": "Never divide source voltage by the number of parallel loads (e.g., 120 V ÷ 3 = 40 V)—that is series-circuit math, not parallel!"}, {"id": "m48", "num": 48, "unit": 7, "ch": 13, "epa_608": false, "term": "Ohm's Law Current Formula (I = E ÷ R)", "clue": "Fundamental electrical equation dividing voltage (E) by resistance (R) to solve for current (I) in amperes.", "takeaway_html": "Using Ohm&#x27;s law to solve for circuit amperage (current), divide voltage by resistance with the equation <mark class=\"hl-blank\">I = E ÷ R<\/mark>.", "why_it_matters": "Technicians use the Ohm's law wheel daily to verify whether a 24 V gas valve or 240 V heat strip is drawing expected amperage before condemning a relay or sequencer.", "watch_out": "Watch the algebra: I = E ÷ R and R = E ÷ I, whereas E = I × R. Multiplying voltage by resistance is a classic mistake."}, {"id": "m49", "num": 49, "unit": 7, "ch": 13, "epa_608": false, "term": "Series Circuit Equal Current", "clue": "Circuit rule where amperage stays identical everywhere in a series loop while voltage divides across loads.", "takeaway_html": "In a <mark class=\"hl-blank\">series<\/mark> circuit, <mark class=\"hl-blank\">current<\/mark> stays equal through every load while voltage divides proportionally across resistances.", "why_it_matters": "HVAC safety switches—high-limit switches, rollout switches, pressure switches, and float switches—are wired in series with control coils so any single open switch stops current flow throughout the loop. Measuring voltage across a closed switch should read 0 V; reading 24 V means the switch is open.", "watch_out": "Voltage across different loads in a series circuit is NOT equal unless their resistances match—current is what stays equal throughout a series path."}, {"id": "m50", "num": 50, "unit": 7, "ch": 13, "epa_608": false, "term": "Step-Down Transformer Turns Ratio", "clue": "Control transformer design having more wire turns on its primary coil than its secondary coil (e.g., 240 V → 24 V).", "takeaway_html": "An HVAC control <mark class=\"hl-blank\">step-down transformer<\/mark> reduces 240 V to 24 V because it winds <mark class=\"hl-blank\">more<\/mark> turns of wire on its primary coil than on its secondary coil.", "why_it_matters": "Almost every residential and commercial HVAC control board runs at 24 VAC supplied by a step-down transformer rated in VA (volt-amperes, commonly 40 VA). Checking 120/240 V primary and 24 V secondary voltage is step one in any 'no cool / no heat' call.", "watch_out": "If a 24 V secondary shorts to ground, the transformer overheats and burns open unless protected by an inline 3 A or 5 A purple/tan automotive blade fuse."}], "study_items": [{"num": 1, "unit": 1, "ch": 1, "epa_608": false, "segments": [{"t": "text", "v": "Even after earning an entry-level HVACR "}, {"t": "blank", "v": "certification", "w": "med"}, {"t": "text", "v": ", technicians must "}, {"t": "blank", "v": "continue learning", "w": "long"}, {"t": "text", "v": " throughout their careers as A2L refrigerants, electronics, and building codes evolve."}], "blanks": ["certification", "continue learning"], "why_it_matters": "Modern HVAC/R equipment changes rapidly—from A2L mildly flammable refrigerants and inverter-driven compressors to updated ASHRAE/IMC ventilation codes. Staying current prevents callbacks and keeps your EPA/NATE skills sharp.", "watch_out": "Passing an entry-level certification test is the starting line, not the finish line; assuming you never need to study again quickly leaves skills outdated."}, {"num": 2, "unit": 1, "ch": 2, "epa_608": true, "segments": [{"t": "text", "v": "To keep the pressure-relief device in the vapor space during storage or van transit, refrigerant tanks must remain in a "}, {"t": "blank", "v": "vertical", "w": "med"}, {"t": "text", "v": " position with the "}, {"t": "blank", "v": "valve up", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["vertical", "valve up"], "why_it_matters": "Keeping the valve upright ensures the cylinder's pressure-relief device sits in the vapor space rather than liquid refrigerant. Strapping cylinders over 35 lb with a chain on a hand truck prevents valve shear if a tank tips.", "watch_out": "Never lay refrigerant tanks horizontally or upside down during storage or van transit; liquid discharge through a relief valve can cause severe frostbite and rapid overpressure hazards."}, {"num": 3, "unit": 1, "ch": 2, "epa_608": false, "segments": [{"t": "text", "v": "Whenever brazing or soldering near wood framing, wiring, or insulation, a technician must position a "}, {"t": "blank", "v": "heat shield", "w": "med"}, {"t": "text", "v": " between the "}, {"t": "blank", "v": "torch flame", "w": "med"}, {"t": "text", "v": " and combustible surfaces."}], "blanks": ["heat shield", "torch flame"], "why_it_matters": "Oxy-acetylene brazing flames reach roughly 6,000 °F, which can char joists or melt wire jackets in seconds behind a tight air-handler cabinet. Always pair a heat shield with a charged fire extinguisher and a 30-minute fire watch.", "watch_out": "Simply lowering the flame temperature is unsafe and leads to cold joints—always physically shield combustibles instead."}, {"num": 4, "unit": 1, "ch": 2, "epa_608": false, "segments": [{"t": "text", "v": "Under OSHA's Hazard Communication Standard (HCS), chemical suppliers must furnish standardized "}, {"t": "blank", "v": "safety data sheets (SDS)", "w": "long"}, {"t": "text", "v": " detailing hazards, PPE, and first aid."}], "blanks": ["safety data sheets (SDS)"], "why_it_matters": "Under OSHA's Hazard Communication Standard (HCS), chemical manufacturers and distributors must supply an SDS for refrigerants, coil cleaners, brazing flux, and oils. Technicians check Section 8 for required PPE and Section 4 for emergency exposure steps.", "watch_out": "Do not confuse SDS with generic labels or made-up acronyms; every shop binder or digital portal must keep current 16-section Safety Data Sheets accessible."}, {"num": 5, "unit": 1, "ch": 2, "epa_608": false, "segments": [{"t": "text", "v": "Physically securing an electrical disconnect switch in the open position with a padlock is called "}, {"t": "blank", "v": "lockout", "w": "short"}, {"t": "text", "v": ", whereas attaching a written warning label is called "}, {"t": "blank", "v": "tagout", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["lockout", "tagout"], "why_it_matters": "Lockout physically prevents anyone from closing a disconnect or energizing a 240 V / 480 V condenser while your hands are inside the electrical cabinet. Tagout is only a visual warning tag and never replaces a physical lock when lockable hardware exists.", "watch_out": "Never rely on a paper tag alone—always verify zero energy with a calibrated voltmeter (live-dead-live check) after locking out."}, {"num": 6, "unit": 1, "ch": 2, "epa_608": false, "segments": [{"t": "text", "v": "For strict LOTO safety, each technician must keep their personal "}, {"t": "blank", "v": "lockout key", "w": "med"}, {"t": "text", "v": " on their own person—"}, {"t": "blank", "v": "never", "w": "short"}, {"t": "text", "v": " left near the disconnect where someone else could unlock it."}], "blanks": ["lockout key", "never"], "why_it_matters": "Following 'one lock, one key, one person' guarantees no coworker can accidentally re-energize a circuit while you are still on the roof or inside an air handler. Multi-lock hasps allow multiple techs to each place their own lock on the same disconnect.", "watch_out": "Never leave a lockout key hanging near the panel or hidden in the unit so someone else can unlock it—only the person who placed the lock may remove it."}, {"num": 7, "unit": 1, "ch": 3, "epa_608": true, "segments": [{"t": "text", "v": "Finding a low refrigerant charge means the sealed circuit has a "}, {"t": "blank", "v": "leak", "w": "short"}, {"t": "text", "v": ", so a technician must locate and "}, {"t": "blank", "v": "repair", "w": "short"}, {"t": "text", "v": " it rather than merely adding refrigerant."}], "blanks": ["leak", "repair"], "why_it_matters": "Refrigeration circuits are sealed loops; low refrigerant almost always means an active leak. Finding the leak, purging with nitrogen while brazing, pressure-testing, pulling a deep vacuum, and weighing in the exact charge prevents repeat compressor failures and complies with EPA venting laws.", "watch_out": "Topping off a leaking unit wastes expensive refrigerant, allows air and moisture to enter, and violates EPA Section 608 / AIM Act leak-repair standards."}, {"num": 8, "unit": 2, "ch": 4, "epa_608": false, "segments": [{"t": "text", "v": "To tighten compressor head bolts or mini-split flare nuts to exact manufacturer clamping force without stripping threads, use a "}, {"t": "blank", "v": "torque wrench", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["torque wrench"], "why_it_matters": "Ductless mini-split flare nuts and semi-hermetic compressor heads require exact inch-pound or foot-pound torque values. Under-torquing causes slow refrigerant leaks, while over-torquing crushes soft copper flares or cracks forged brass nuts.", "watch_out": "Never tighten mini-split flare connections purely 'by feel' with an adjustable wrench—use a calibrated flare-nut torque wrench with a backup wrench."}, {"num": 9, "unit": 2, "ch": 4, "epa_608": false, "segments": [{"t": "text", "v": "When verifying thermometer accuracy in a stirred crushed-ice and water bath, an accurate probe should read within 1 °F of "}, {"t": "blank", "v": "32 °F", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["32 °F"], "why_it_matters": "Even a 3 °F thermometer error ruins superheat, subcooling, and air-temperature split (ΔT) diagnostics. Stirring crushed ice and clean water creates a reliable 32 °F (0 °C) reference point right in your service van.", "watch_out": "Do not pack dry ice or freeze the probe solid, and do not test against 0 °F or 212 °F—crushed ice mixed thoroughly with liquid water stabilizes right at 32 °F."}, {"num": 10, "unit": 2, "ch": 4, "epa_608": false, "segments": [{"t": "text", "v": "A "}, {"t": "blank", "v": "manometer", "w": "med"}, {"t": "text", "v": " measures very low gas-valve or duct static pressures in inches of water column—"}, {"t": "blank", "v": "not", "w": "short"}, {"t": "text", "v": " hundreds of psi."}], "blanks": ["manometer", "not"], "why_it_matters": "Natural gas furnace manifolds typically run around 3.5 in. w.c. (~0.13 psi) and residential duct static pressure runs around 0.5 in. w.c. Digital or U-tube manometers provide the fine resolution needed for combustion and airflow commissioning.", "watch_out": "Never hook a low-pressure manometer to a refrigerant line carrying hundreds of psi—it will immediately peg or damage the sensor."}, {"num": 11, "unit": 2, "ch": 5, "epa_608": false, "segments": [{"t": "text", "v": "Threaded Schedule 40 "}, {"t": "blank", "v": "black steel", "w": "med"}, {"t": "text", "v": " pipe is the standard piping material installed for furnace and boiler "}, {"t": "blank", "v": "gas", "w": "short"}, {"t": "text", "v": " supply lines."}], "blanks": ["black steel", "gas"], "why_it_matters": "Black steel pipe withstands physical impact and threads cleanly with 3/4-inch-per-foot NPT tapers using pipe dope or gas-rated yellow PTFE tape. Always leak-check threaded joints with approved leak-detection solution after pressure testing.", "watch_out": "Never use galvanized steel if local fuel-gas codes prohibit flaking zinc coatings, and never substitute PVC or refrigeration copper where black iron is required."}, {"num": 12, "unit": 2, "ch": 5, "epa_608": false, "segments": [{"t": "text", "v": "Most filler rods used to braze copper HVAC/R lines contain "}, {"t": "blank", "v": "silver", "w": "short"}, {"t": "text", "v": " and must be completely "}, {"t": "blank", "v": "cadmium-free", "w": "med"}, {"t": "text", "v": " to avoid toxic fumes."}], "blanks": ["silver", "cadmium-free"], "why_it_matters": "BCuP (copper-phosphorus-silver) alloys flow cleanly into capillary copper joints without flux, while higher-silver BAg alloys with white paste flux join copper to brass service valves or steel stubs. Checking the tube label guarantees cadmium-free rods.", "watch_out": "Cadmium-bearing alloys release deadly toxic fumes when heated—always verify 'cadmium-free' on the package and maintain good ventilation."}, {"num": 13, "unit": 2, "ch": 5, "epa_608": false, "segments": [{"t": "text", "v": "True "}, {"t": "blank", "v": "brazing", "w": "short"}, {"t": "text", "v": " uses a filler alloy that melts "}, {"t": "blank", "v": "above 840 °F", "w": "med"}, {"t": "text", "v": ", whereas filler melting below 840 °F is classified as "}, {"t": "blank", "v": "soldering", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["brazing", "above 840 °F", "soldering"], "why_it_matters": "Refrigeration lines operate under high pressures and vibration—up to 400+ psig on R-410A/R-454B—so joints require high-strength brazed alloys melting above 840 °F (450 °C). Soldering below 840 °F is reserved for low-pressure water or drain piping.", "watch_out": "Never use soft plumbing solder (like 95/5 or 50/50) on high-pressure refrigerant lines; vibration and head pressure can blow soft-soldered joints apart."}, {"num": 14, "unit": 3, "ch": 6, "epa_608": false, "segments": [{"t": "text", "v": "Solar energy warms the Earth across the vacuum of space through heat "}, {"t": "blank", "v": "radiation", "w": "med"}, {"t": "text", "v": "—not "}, {"t": "blank", "v": "conduction", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["radiation", "conduction"], "why_it_matters": "Unlike conduction (molecule-to-molecule contact) or convection (moving air/fluid), radiant heat travels as electromagnetic waves through vacuum or air. Understanding solar radiation gain explains why west-facing windows dramatically raise cooling loads in Manual J.", "watch_out": "The sun does not warm Earth by conduction through space—there is no solid or fluid medium between the sun and our atmosphere."}, {"num": 15, "unit": 3, "ch": 6, "epa_608": false, "segments": [{"t": "text", "v": "While a pure substance absorbs or releases "}, {"t": "blank", "v": "latent heat", "w": "med"}, {"t": "text", "v": " during a phase change, its measured temperature stays "}, {"t": "blank", "v": "constant", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["latent heat", "constant"], "why_it_matters": "Most cooling capacity in an evaporator and heat rejection in a condenser comes from latent heat—boiling liquid to vapor and condensing vapor back to liquid—at a steady saturation temperature. That is why changing 1 lb of water to steam takes 970 BTU vs. only 1 BTU/°F of sensible heat.", "watch_out": "Temperature does NOT keep climbing while a pure substance boils or condenses at constant pressure; a steady plateau is the signature of latent heat."}, {"num": 16, "unit": 3, "ch": 7, "epa_608": false, "segments": [{"t": "text", "v": "Increasing the pressure exerted on water or liquid refrigerant causes its "}, {"t": "blank", "v": "boiling point", "w": "med"}, {"t": "text", "v": " to "}, {"t": "blank", "v": "rise", "w": "short"}, {"t": "text", "v": " accordingly."}], "blanks": ["boiling point", "rise"], "why_it_matters": "This is the heart of the entire HVAC/R cycle: lowering pressure at the metering device drops refrigerant boiling point to ~40 °F so indoor heat boils it, while raising pressure at the compressor lifts condensing temperature above outdoor summer air.", "watch_out": "Raising pressure never lowers a liquid's boiling point—higher pressure forces molecules together so more thermal energy is needed to vaporize."}, {"num": 17, "unit": 3, "ch": 7, "epa_608": false, "segments": [{"t": "text", "v": "At sea level, absolute pressure (psia) exceeds gauge pressure (psig) by "}, {"t": "blank", "v": "14.7 psi", "w": "short"}, {"t": "text", "v": " because gauge readings zero out atmospheric pressure."}], "blanks": ["14.7 psi"], "why_it_matters": "Manifold gauges read zero when open to the atmosphere, even though air pushes down at 14.7 psia at sea level. Whenever you calculate compression ratio (P_discharge / P_suction), you MUST convert both gauge pressures into absolute psia first.", "watch_out": "Do not confuse 14.7 psi (pounds per square inch) with 29.92 in. Hg (inches of mercury)—both represent 1 atmosphere in different units."}, {"num": 18, "unit": 3, "ch": 7, "epa_608": false, "segments": [{"t": "text", "v": "When gas temperature is held steady and shrinking the cylinder volume makes pressure climb, that inverse relationship follows "}, {"t": "blank", "v": "Boyle's law", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["Boyle's law"], "why_it_matters": "In a reciprocating or scroll compressor, reducing the trapped pocket volume drives vapor pressure rapidly upward. Knowing Boyle's inverse relationship (P₁V₁ = P₂V₂) helps you visualize compression and tank volume effects.", "watch_out": "At constant temperature, pressure and volume move in opposite directions—never assume larger volume means higher pressure."}, {"num": 19, "unit": 3, "ch": 7, "epa_608": true, "segments": [{"t": "text", "v": "Air or nitrogen trapped inside a condenser adds its own partial pressure to the refrigerant pressure, raising head pressure as explained by "}, {"t": "blank", "v": "Dalton's law", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["Dalton's law"], "why_it_matters": "Dalton's law states total pressure equals the sum of each gas's partial pressure. When air or nitrogen stays trapped in a condenser due to poor evacuation, its partial pressure stacks onto the refrigerant pressure—causing high head pressure, high amps, and poor cooling.", "watch_out": "Adding more refrigerant or changing the fan won't fix non-condensables; you must recover the contaminated charge, pull a deep vacuum (<500 microns), and recharge with fresh refrigerant."}, {"num": 20, "unit": 4, "ch": 8, "epa_608": false, "segments": [{"t": "text", "v": "Cold copper "}, {"t": "blank", "v": "suction lines", "w": "med"}, {"t": "text", "v": " must be "}, {"t": "blank", "v": "insulated", "w": "med"}, {"t": "text", "v": " to stop humid air from sweating water droplets onto the pipe."}], "blanks": ["suction lines", "insulated"], "why_it_matters": "Cold suction lines (45–55 °F) easily drop below basement or attic dew point, causing water to drip onto drywall and joists. Insulation also stops the returning vapor from picking up extra attic heat before reaching the compressor.", "watch_out": "Never insulate the warm liquid line together with the cold suction line inside the same sleeve—heat transfers from liquid to suction and hurts system efficiency."}, {"num": 21, "unit": 4, "ch": 8, "epa_608": true, "segments": [{"t": "text", "v": "During normal refrigeration operation, the compressor pulls "}, {"t": "blank", "v": "low-pressure vapor", "w": "long"}, {"t": "text", "v": " out of the evaporator coil."}], "blanks": ["low-pressure vapor"], "why_it_matters": "A compressor is strictly a vapor pump designed to move cool, slightly superheated low-pressure vapor. That cool returning suction vapor also removes motor winding heat inside hermetic and scroll compressors.", "watch_out": "If suction superheat drops to 0 °F, liquid droplets can reach the compressor—risking mechanical damage and overheating if starved."}, {"num": 22, "unit": 4, "ch": 8, "epa_608": true, "segments": [{"t": "text", "v": "After compression adds heat and pressure, the compressor discharges "}, {"t": "blank", "v": "high-pressure vapor", "w": "long"}, {"t": "text", "v": " into the condenser."}], "blanks": ["high-pressure vapor"], "why_it_matters": "Compression packs both indoor absorbed heat and motor heat of compression into dense, high-pressure, high-temperature vapor. Because its saturation temperature sits above outdoor air, heat flows readily out through the condenser fins.", "watch_out": "Dirty condenser coils trap this heat, driving discharge pressure and compressor amp draw dangerously high."}, {"num": 23, "unit": 4, "ch": 8, "epa_608": true, "segments": [{"t": "text", "v": "Leaving the condenser through the liquid line, refrigerant arrives at the metering device inlet as a "}, {"t": "blank", "v": "high-pressure liquid", "w": "long"}, {"t": "text", "v": "."}], "blanks": ["high-pressure liquid"], "why_it_matters": "A steady column of solid, high-pressure, subcooled liquid at the metering inlet ensures full cooling capacity and quiet operation. Bubbles in a sight glass or warm liquid lines point to low charge, restriction, or flash gas.", "watch_out": "High-pressure liquid ENTERS the metering device; low-pressure liquid/flash gas LEAVES it—don't mix up inlet and outlet!"}, {"num": 24, "unit": 4, "ch": 8, "epa_608": false, "segments": [{"t": "text", "v": "Heat is absorbed from the conditioned space on the "}, {"t": "blank", "v": "low side", "w": "short"}, {"t": "text", "v": " (evaporator) and rejected outdoors on the "}, {"t": "blank", "v": "high side", "w": "short"}, {"t": "text", "v": " (condenser)."}], "blanks": ["low side", "high side"], "why_it_matters": "Every refrigeration and AC unit is a heat pump moving energy 'uphill' from a cool space to a warmer outdoors. Knowing where heat enters (low side) and exits (high side) anchors every airflow and pressure check.", "watch_out": "Heat is NEVER absorbed into the refrigerant on the high side—the high side strictly rejects heat to the surrounding air or water."}, {"num": 25, "unit": 4, "ch": 9, "epa_608": false, "segments": [{"t": "text", "v": "Because liquids cannot be compressed, raw liquid refrigerant flooding into a compressor's suction port causes destructive "}, {"t": "blank", "v": "liquid slugging", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["liquid slugging"], "why_it_matters": "Vapor compresses smoothly, but liquid cannot be compressed—striking pistons, reed valves, or scroll wraps like a hydraulic hammer. Common causes include severe overcharge, failed indoor blower, stuck-open TXV, or improper liquid charging into the suction port.", "watch_out": "Never dump raw liquid refrigerant rapidly into an operating compressor's suction line; throttle it slowly into the low side or weigh into the liquid line while off."}, {"num": 26, "unit": 4, "ch": 9, "epa_608": false, "segments": [{"t": "text", "v": "Situated between the liquid line and evaporator, every metering device's core function is creating "}, {"t": "blank", "v": "a pressure drop", "w": "med"}, {"t": "text", "v": " so the refrigerant boils at low temperature."}], "blanks": ["a pressure drop"], "why_it_matters": "By forcing high-pressure liquid through a small restriction, the metering device drops refrigerant pressure so its boiling point falls well below indoor air temperature. Without that pressure drop, no cooling effect happens.", "watch_out": "A metering device does not create cold out of thin air—the pressure drop lowers the saturation boiling point so the evaporator can absorb room heat."}, {"num": 27, "unit": 4, "ch": 9, "epa_608": false, "segments": [{"t": "text", "v": "To monitor leaving suction superheat accurately, a TXV "}, {"t": "blank", "v": "sensing bulb", "w": "med"}, {"t": "text", "v": " must be clamped tightly to the "}, {"t": "blank", "v": "outlet", "w": "short"}, {"t": "text", "v": " of the evaporator."}], "blanks": ["sensing bulb", "outlet"], "why_it_matters": "Clamping the sensing bulb tightly to clean copper at the evaporator outlet (typically 4 or 8 o'clock on larger tubing) and wrapping it with insulation lets the TXV measure true leaving suction superheat.", "watch_out": "Mounting the bulb at the evaporator inlet or leaving it loose/uninsulated causes false warm readings, flooding the coil and risking compressor slugging."}, {"num": 28, "unit": 4, "ch": 9, "epa_608": false, "segments": [{"t": "text", "v": "When cooling load climbs and the evaporator coil warms up, rising TXV bulb pressure forces the valve to deliver a "}, {"t": "blank", "v": "higher flow rate", "w": "long"}, {"t": "text", "v": "—not a lower flow rate."}], "blanks": ["higher flow rate"], "why_it_matters": "When indoor heat load climbs, refrigerant boils away sooner and suction vapor warms up. That warmth raises pressure inside the TXV sensing bulb, pushing the diaphragm down to open the valve and maintain steady superheat.", "watch_out": "A warming/starving evaporator makes a healthy TXV OPEN wider for higher flow—never reduce flow."}, {"num": 29, "unit": 5, "ch": 10, "epa_608": true, "segments": [{"t": "text", "v": "On the ASHRAE Standard 34 safety grid, Group "}, {"t": "blank", "v": "A1", "w": "short"}, {"t": "text", "v": " designates refrigerants with the lowest toxicity and no flame propagation, whereas R-454B and R-32 are mildly flammable Group "}, {"t": "blank", "v": "A2L", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["A1", "A2L"], "why_it_matters": "Letters A/B rate toxicity (A = lower, B = higher) and numbers 1/2L/2/3 rate flammability. As the industry transitions to A2L refrigerants like R-454B and R-32, technicians must use A2L-rated recovery machines, spark-free vacuum pumps, and leak sensors.", "watch_out": "Never braze on a system suspected of holding an A2L or A3 refrigerant without recovering the charge and purging thoroughly with dry nitrogen."}, {"num": 30, "unit": 5, "ch": 10, "epa_608": true, "segments": [{"t": "text", "v": "When components of a zeotropic refrigerant blend separate at different boiling rates during a vapor leak or phase change, the shift is called "}, {"t": "blank", "v": "fractionation", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["fractionation"], "why_it_matters": "Blends like R-407C or R-454B mix multiple refrigerants with different boiling points (creating temperature glide). If a blend leaks as a vapor or is charged as a vapor, the remaining proportions skew and performance drops.", "watch_out": "Never vapor-charge a zeotropic blend from the top of an upright cylinder—always withdraw liquid."}, {"num": 31, "unit": 5, "ch": 10, "epa_608": true, "segments": [{"t": "text", "v": "Because "}, {"t": "blank", "v": "HFC", "w": "short"}, {"t": "text", "v": " refrigerants are immiscible with mineral oil, compressors running them require "}, {"t": "blank", "v": "synthetic", "w": "med"}, {"t": "text", "v": " (POE) lubricants for oil return."}], "blanks": ["HFC", "synthetic"], "why_it_matters": "Oil must travel with refrigerant through the evaporator and return smoothly to the compressor crankcase. HFC and HFO refrigerants use synthetic POE oil—which is highly hygroscopic (absorbs moisture from open air rapidly).", "watch_out": "Never leave POE oil bottles uncapped or a system open to humid air; moisture reacts with POE oil to form corrosive acids that eat motor windings."}, {"num": 32, "unit": 5, "ch": 10, "epa_608": true, "segments": [{"t": "text", "v": "Signed into federal law, the "}, {"t": "blank", "v": "American Innovation and Manufacturing (AIM) Act", "w": "long"}, {"t": "text", "v": " directs the US EPA to phase down high-GWP HFCs in favor of lower-GWP alternatives."}], "blanks": ["American Innovation and Manufacturing (AIM) Act"], "why_it_matters": "Passed to curb high Global Warming Potential (GWP) HFCs such as R-410A (GWP ~2,088), the American Innovation and Manufacturing (AIM) Act drives the transition to low-GWP alternatives like R-454B (GWP ~466) and strengthens leak-repair rules.", "watch_out": "Remember that the AIM Act targets high-GWP HFCs (unlike the older Montreal Protocol / Clean Air Act ozone-depletion focus on CFCs and HCFCs)."}, {"num": 33, "unit": 5, "ch": 10, "epa_608": true, "segments": [{"t": "text", "v": "Under updated AHRI color standards, new virgin refrigerant tanks are painted "}, {"t": "blank", "v": "silk grey", "w": "med"}, {"t": "text", "v": " with the refrigerant number printed on the cylinder (plus a red band for A2L/A3 flammable gases)."}], "blanks": ["silk grey"], "why_it_matters": "With dozens of new blends on supply-house shelves, relying on old tank colors caused costly cross-contamination. AHRI Guideline N standardized virgin tanks to silk grey (RAL 7044) with clear text labeling—plus a red stripe and left-hand CGA-166 valve threads on A2L tanks.", "watch_out": "Always read the printed ASHRAE R-number and GHS label before connecting hoses; never guess a refrigerant by tank color alone."}, {"num": 34, "unit": 6, "ch": 11, "epa_608": true, "segments": [{"t": "text", "v": "Refillable DOT "}, {"t": "blank", "v": "recovery", "w": "med"}, {"t": "text", "v": " cylinders are instantly recognized by a "}, {"t": "blank", "v": "gray", "w": "short"}, {"t": "text", "v": " lower body and a "}, {"t": "blank", "v": "yellow", "w": "short"}, {"t": "text", "v": " shoulder/top."}], "blanks": ["recovery", "gray", "yellow"], "why_it_matters": "Recovery cylinders are built with thicker steel walls, dual vapor/liquid Y-valves, and pressure-relief valves certified for repeated filling. DOT rules require a hydrostatic pressure retest every 5 years (stamped on the collar).", "watch_out": "Never mix different refrigerants inside the same recovery cylinder—mixed refrigerant often cannot be recycled and incurs hazardous-waste disposal fees."}, {"num": 35, "unit": 6, "ch": 11, "epa_608": true, "segments": [{"t": "text", "v": "Turning a three-way compressor service valve stem fully counterclockwise places it in the "}, {"t": "blank", "v": "back-seated", "w": "med"}, {"t": "text", "v": " position, closing the gauge port for normal operation."}], "blanks": ["back-seated"], "why_it_matters": "When back-seated, refrigerant flows straight between the system line and compressor while the gauge access port is sealed off so you can safely attach or remove manifold hoses. Mid-position opens all three ports for pressure checks or evacuation.", "watch_out": "Never front-seat a service valve during normal operation—front-seating shuts off the main system passageway and can deadhead the compressor!"}, {"num": 36, "unit": 6, "ch": 11, "epa_608": false, "segments": [{"t": "text", "v": "If vacuum pump oil emulsifies with moisture pulled from a wet refrigeration circuit, the oil in the sight glass turns "}, {"t": "blank", "v": "white and foamy", "w": "long"}, {"t": "text", "v": " and must be changed."}], "blanks": ["white and foamy"], "why_it_matters": "Vacuum pump oil seals internal rotary vanes and lubricates tight clearances. As soon as water mixes into the oil and turns it milky white and foamy, the pump's vapor pressure rises and it can no longer pull down below 500 microns.", "watch_out": "Do not keep evacuating with milky oil—isolate the system, drain the contaminated oil while warm, and refill with clean vacuum pump oil."}, {"num": 37, "unit": 6, "ch": 11, "epa_608": true, "segments": [{"t": "text", "v": "Pulling a deep evacuation (500 microns or lower) lowers water's boiling point so trapped "}, {"t": "blank", "v": "moisture", "w": "med"}, {"t": "text", "v": " flashes into vapor and exits the system."}], "blanks": ["moisture"], "why_it_matters": "At atmospheric pressure water boils at 212 °F, but at 500 microns water boils below freezing—allowing a two-stage vacuum pump to pull moisture and air completely out before charging. Always verify with a standing micron decay test.", "watch_out": "Never rely on a blue analog compound gauge alone to judge dryness; analog gauges cannot distinguish 500 microns from 25,000 microns."}, {"num": 38, "unit": 6, "ch": 11, "epa_608": true, "segments": [{"t": "text", "v": "Single-use "}, {"t": "blank", "v": "disposable", "w": "med"}, {"t": "text", "v": " (DOT-39) cylinders ship virgin refrigerant only and must "}, {"t": "blank", "v": "never", "w": "short"}, {"t": "text", "v": " be refilled or used for refrigerant recovery."}], "blanks": ["disposable", "never"], "why_it_matters": "Disposable DOT-39 tanks are thin-walled, single-trip containers lacking internal corrosion protection and overfill-prevention hardware. Refilling or recovering into one risks catastrophic tank rupture.", "watch_out": "Once a disposable cylinder is empty, recover remaining vapor down to 0 psig, vent/puncture safely per local disposal rules, and recycle the scrap metal—never connect it to a recovery machine outlet."}, {"num": 39, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "To preserve vapor expansion space so warming liquid will not rupture the tank, a recovery cylinder must never exceed "}, {"t": "blank", "v": "80% water capacity by weight", "w": "long"}, {"t": "text", "v": "."}], "blanks": ["80% water capacity by weight"], "why_it_matters": "Liquid refrigerant expands significantly as van temperatures climb on a hot afternoon. Leaving 20% vapor space (verified by a digital scale or 80% float switch) keeps hydrostatic pressure from blowing the relief valve or bursting the cylinder.", "watch_out": "Filling a tank to 90% or 100% leaves zero expansion cushion—remember tare weight + 80% net weight capacity on the tank collar!"}, {"num": 40, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "When an entire refrigerant charge has leaked out, pressurize the piping with a regulated "}, {"t": "blank", "v": "inert gas", "w": "med"}, {"t": "text", "v": " (dry nitrogen)—never oxygen or compressed air—to locate leaks."}], "blanks": ["inert gas"], "why_it_matters": "Dry nitrogen is dry, inert, inexpensive, and safe at high test pressures when fed through a proper pressure regulator. Pressurizing above operating pressure helps soap bubbles and ultrasonic detectors pinpoint tiny pinhole leaks.", "watch_out": "NEVER pressurize any HVAC/R system with oxygen or compressed air—oxygen plus compressor oil can detonate violently inside the piping!"}, {"num": 41, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "Suction "}, {"t": "blank", "v": "superheat", "w": "med"}, {"t": "text", "v": " equals suction line temperature minus evaporator saturation temperature: for a 58 °F suction line and 34 °F evaporator saturation (at 60 psig), superheat is "}, {"t": "blank", "v": "24 °F", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["superheat", "24 °F"], "why_it_matters": "Superheat measures how many degrees vapor has warmed above boiling by the time it leaves the evaporator. Using a calibrated pipe clamp thermometer and converting suction psig to saturation temperature on a P-T chart tells you whether the coil is starved (high SH) or flooded (low SH).", "watch_out": "Never subtract psig pressure directly from °F temperature! Always convert suction pressure to saturation temperature first."}, {"num": 42, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "To calculate "}, {"t": "blank", "v": "subcooling", "w": "med"}, {"t": "text", "v": ", subtract the measured liquid line temperature from the saturated "}, {"t": "blank", "v": "condenser", "w": "med"}, {"t": "text", "v": " temperature converted from high-side pressure."}], "blanks": ["subcooling", "condenser"], "why_it_matters": "Subcooling confirms a solid column of liquid refrigerant exists ahead of the TXV so flash gas does not starve the valve. Unlike superheat, you subtract liquid line temperature FROM condenser saturation temperature (Cond Sat °F − Liquid Line °F).", "watch_out": "Reversing the subtraction order gives a negative number—always start with the warmer Condenser Saturation Temperature."}, {"num": 43, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "Because vapor withdrawal shifts blend composition, "}, {"t": "blank", "v": "zeotropic", "w": "med"}, {"t": "text", "v": " refrigerant blends (400-series) must always leave the cylinder as a "}, {"t": "blank", "v": "liquid", "w": "short"}, {"t": "text", "v": " during charging."}], "blanks": ["zeotropic", "liquid"], "why_it_matters": "All 400-series refrigerants (R-404A, R-407C, R-410A, R-454B) are zeotropic blends and must leave the tank as a liquid. While charging into a running system's suction side, throttle liquid slowly through a charging adapter/manifold so it flashes to vapor before reaching the compressor.", "watch_out": "Never charge a 400-series blend as a vapor from the top of an upright cylinder—liquid must leave the tank so the refrigerant blend stays on-ratio."}, {"num": 44, "unit": 6, "ch": 12, "epa_608": false, "segments": [{"t": "text", "v": "Before brazing any leak repair on copper refrigeration piping, purge the lines continuously with low-pressure flowing "}, {"t": "blank", "v": "nitrogen", "w": "med"}, {"t": "text", "v": " to prevent black copper-oxide scale."}], "blanks": ["nitrogen"], "why_it_matters": "When copper exceeds ~400 °F in open air, oxygen reacts inside the pipe to form black flaking copper-oxide scale. Flowing dry nitrogen sweeps oxygen away, keeping TXV screens, EEV stepper valves, and POE oil completely clean.", "watch_out": "Do not blast high-pressure nitrogen while brazing—high pressure blows molten alloy out of the joint; regulate down to a gentle 2–5 SCFH purge."}, {"num": 45, "unit": 6, "ch": 12, "epa_608": true, "segments": [{"t": "text", "v": "System charge on a "}, {"t": "blank", "v": "fixed-orifice", "w": "med"}, {"t": "text", "v": " unit is verified using target "}, {"t": "blank", "v": "superheat", "w": "med"}, {"t": "text", "v": "—never subcooling, which is the charging method for a "}, {"t": "blank", "v": "TXV", "w": "short"}, {"t": "text", "v": "."}], "blanks": ["fixed-orifice", "superheat", "TXV"], "why_it_matters": "A TXV automatically holds constant superheat by throttling flow, so adding or removing charge barely changes superheat—it stacks up in the condenser and changes subcooling instead. On fixed-orifice units, extra charge floods the evaporator and lowers superheat.", "watch_out": "Checking a fixed-orifice system by subcooling (or charging a TXV unit solely by superheat) leads to severe overcharging or undercharging."}, {"num": 46, "unit": 7, "ch": 13, "epa_608": false, "segments": [{"t": "text", "v": "By Ohm's law, when supply voltage stays steady and circuit resistance drops, total current flow "}, {"t": "blank", "v": "increases", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["increases"], "why_it_matters": "This explains why a shorted compressor or blower winding draws massive locked-rotor or dead-short current and immediately trips the breaker, whereas corroded loose wire nuts add resistance and starve loads of voltage.", "watch_out": "Never install an oversized fuse or breaker when current climbs—find the low-resistance short or failing motor winding causing the high amps."}, {"num": 47, "unit": 7, "ch": 13, "epa_608": false, "segments": [{"t": "text", "v": "In a "}, {"t": "blank", "v": "parallel", "w": "med"}, {"t": "text", "v": " circuit wired to a 120 V power source, every individual load receives the full "}, {"t": "blank", "v": "120 V", "w": "short"}, {"t": "text", "v": " across its terminals regardless of how many branches exist."}], "blanks": ["parallel", "120 V"], "why_it_matters": "Residential receptacles, fan motors, crankcase heaters, and condensing contactor coils are wired in parallel so each load gets full rated voltage independently. If one parallel branch opens, the other branches keep running normally.", "watch_out": "Never divide source voltage by the number of parallel loads (e.g., 120 V ÷ 3 = 40 V)—that is series-circuit math, not parallel!"}, {"num": 48, "unit": 7, "ch": 13, "epa_608": false, "segments": [{"t": "text", "v": "Using Ohm's law to solve for circuit amperage (current), divide voltage by resistance with the equation "}, {"t": "blank", "v": "I = E ÷ R", "w": "med"}, {"t": "text", "v": "."}], "blanks": ["I = E ÷ R"], "why_it_matters": "Technicians use the Ohm's law wheel daily to verify whether a 24 V gas valve or 240 V heat strip is drawing expected amperage before condemning a relay or sequencer.", "watch_out": "Watch the algebra: I = E ÷ R and R = E ÷ I, whereas E = I × R. Multiplying voltage by resistance is a classic mistake."}, {"num": 49, "unit": 7, "ch": 13, "epa_608": false, "segments": [{"t": "text", "v": "In a "}, {"t": "blank", "v": "series", "w": "short"}, {"t": "text", "v": " circuit, "}, {"t": "blank", "v": "current", "w": "short"}, {"t": "text", "v": " stays equal through every load while voltage divides proportionally across resistances."}], "blanks": ["series", "current"], "why_it_matters": "HVAC safety switches—high-limit switches, rollout switches, pressure switches, and float switches—are wired in series with control coils so any single open switch stops current flow throughout the loop. Measuring voltage across a closed switch should read 0 V; reading 24 V means the switch is open.", "watch_out": "Voltage across different loads in a series circuit is NOT equal unless their resistances match—current is what stays equal throughout a series path."}, {"num": 50, "unit": 7, "ch": 13, "epa_608": false, "segments": [{"t": "text", "v": "An HVAC control "}, {"t": "blank", "v": "step-down transformer", "w": "long"}, {"t": "text", "v": " reduces 240 V to 24 V because it winds "}, {"t": "blank", "v": "more", "w": "short"}, {"t": "text", "v": " turns of wire on its primary coil than on its secondary coil."}], "blanks": ["step-down transformer", "more"], "why_it_matters": "Almost every residential and commercial HVAC control board runs at 24 VAC supplied by a step-down transformer rated in VA (volt-amperes, commonly 40 VA). Checking 120/240 V primary and 24 V secondary voltage is step one in any 'no cool / no heat' call.", "watch_out": "If a 24 V secondary shorts to ground, the transformer overheats and burns open unless protected by an inline 3 A or 5 A purple/tan automotive blade fuse."}], "word_bank": ["120 V", "14.7 psi", "24 °F", "32 °F", "80% water capacity by weight", "a pressure drop", "A1", "A2L", "above 840 °F", "American Innovation and Manufacturing (AIM) Act", "back-seated", "black steel", "boiling point", "Boyle's law", "brazing", "cadmium-free", "certification", "condenser", "conduction", "constant", "continue learning", "current", "Dalton's law", "disposable", "fixed-orifice", "fractionation", "gas", "gray", "heat shield", "HFC", "high side", "high-pressure liquid", "high-pressure vapor", "higher flow rate", "I = E ÷ R", "increases", "inert gas", "insulated", "latent heat", "leak", "liquid", "liquid slugging", "lockout", "lockout key", "low side", "low-pressure vapor", "manometer", "moisture", "more", "never", "nitrogen", "not", "outlet", "parallel", "radiation", "recovery", "repair", "rise", "safety data sheets (SDS)", "sensing bulb", "series", "silk grey", "silver", "soldering", "step-down transformer", "subcooling", "suction lines", "superheat", "synthetic", "tagout", "torch flame", "torque wrench", "TXV", "valve up", "vertical", "white and foamy", "yellow", "zeotropic"]};
+    const MIN_LOCK_MS = 6000;
+    const STORAGE_KEY = "mrac_sem1_match_study_v1";
+
+    let savedState = { masteredIds: [], sgInputs: {}, soundOn: true };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          savedState.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          savedState.sgInputs = parsed.sgInputs && typeof parsed.sgInputs === "object" ? parsed.sgInputs : {};
+          savedState.soundOn = parsed.soundOn !== false;
+        }
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Minimal Web Audio tones (zero external files)
+    let audioCtx = null;
+    function playTone(type) {
+      if (!savedState.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "click") {
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === "match") {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.34);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.setValueAtTime(150, now + 0.1);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "unlock") {
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now); osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function updateMasteryUI() {
+      const total = DATA.match_items.length;
+      const done = savedState.masteredIds.length;
+      document.getElementById("masteryText").textContent = done + " / " + total;
+      document.getElementById("masteryBar").style.width = Math.round((done / total) * 100) + "%";
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        playTone("click");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === target); });
+      });
+    });
+
+    const btnSound = document.getElementById("btnSound");
+    function syncSoundLabel() {
+      btnSound.textContent = savedState.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+    }
+    syncSoundLabel();
+    btnSound.addEventListener("click", function () {
+      savedState.soundOn = !savedState.soundOn;
+      persistState();
+      syncSoundLabel();
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", function () {
+      if (confirm("Reset your Semester 1 mastered-term count?")) {
+        savedState.masteredIds = [];
+        persistState();
+        updateMasteryUI();
+        renderRoundPills();
+        setupRound(roundState.mode);
+      }
+    });
+
+    // === MATCHING GAME + MANDATORY 6s POPUP ===
+    const ROUNDS = [
+      { id: "U1", label: "Unit 1 (7)", filter: function (m) { return m.unit === 1; } },
+      { id: "U2", label: "Unit 2 (6)", filter: function (m) { return m.unit === 2; } },
+      { id: "U3", label: "Unit 3 (6)", filter: function (m) { return m.unit === 3; } },
+      { id: "U4", label: "Unit 4 (9)", filter: function (m) { return m.unit === 4; } },
+      { id: "U5", label: "Unit 5 (5)", filter: function (m) { return m.unit === 5; } },
+      { id: "U6", label: "Unit 6 (12)", filter: function (m) { return m.unit === 6; } },
+      { id: "U7", label: "Unit 7 (5)", filter: function (m) { return m.unit === 7; } },
+      { id: "EPA", label: "🛡️ EPA 608 Focus", filter: function (m) { return m.epa_608; } },
+      { id: "MIX", label: "🔀 Random 8 Mix", filter: function () { return true; }, limit: 8 },
+    ];
+
+    let roundState = {
+      mode: "U1",
+      pairs: [],
+      shuffledClues: [],
+      matchedIds: [],
+      selectedTermId: null,
+      selectedClueId: null,
+      streak: 0,
+      elapsedSec: 0,
+      paused: false,
+      cleared: false,
+      timerHandle: null,
+    };
+
+    // Hard 6-second popup lock state
+    let popupOpen = false;
+    let popupLockedUntil = 0;
+    let popupTickHandle = null;
+    let popupUnlockChimed = false;
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function startTimerIfNeeded() {
+      if (roundState.timerHandle) return;
+      roundState.timerHandle = window.setInterval(function () {
+        if (!roundState.paused && !roundState.cleared && !popupOpen) {
+          roundState.elapsedSec++;
+          const el = document.getElementById("matchTimer");
+          if (el) el.textContent = "⏱️ " + formatTime(roundState.elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function renderRoundPills() {
+      const host = document.getElementById("roundPills");
+      host.innerHTML = ROUNDS.map(function (r) {
+        const cls = "r-pill" + (roundState.mode === r.id ? " active" : "");
+        return '<button type="button" class="' + cls + '" data-round="' + r.id + '">' + esc(r.label) + '</button>';
+      }).join("");
+      host.querySelectorAll("[data-round]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (popupOpen) return;
+          playTone("click");
+          setupRound(b.getAttribute("data-round"));
+        });
+      });
+    }
+
+    function setupRound(modeId) {
+      roundState.mode = modeId;
+      const spec = ROUNDS.find(function (r) { return r.id === modeId; }) || ROUNDS[0];
+      let pool = DATA.match_items.filter(spec.filter);
+      if (spec.limit) {
+        pool = shuffleArr(pool).slice(0, spec.limit);
+      } else if (modeId === "EPA") {
+        pool = shuffleArr(pool).slice(0, 10);
+      }
+      roundState.pairs = shuffleArr(pool);
+      roundState.shuffledClues = shuffleArr(pool);
+      roundState.matchedIds = [];
+      roundState.selectedTermId = null;
+      roundState.selectedClueId = null;
+      roundState.streak = 0;
+      roundState.elapsedSec = 0;
+      roundState.paused = false;
+      roundState.cleared = false;
+      renderRoundPills();
+      renderMatchGrid();
+    }
+
+    function renderMatchGrid() {
+      document.getElementById("matchTimer").textContent = "⏱️ " + formatTime(roundState.elapsedSec);
+      document.getElementById("matchCount").textContent = "Matched: " + roundState.matchedIds.length + " / " + roundState.pairs.length;
+      document.getElementById("matchStreak").textContent = "🔥 Streak: " + roundState.streak;
+
+      const grid = document.getElementById("match-grid");
+      const leftHtml =
+        '<div class="match-col"><div class="match-col-head">1. Select Key Concept / Term</div>' +
+        roundState.pairs.map(function (p) {
+          const matched = roundState.matchedIds.indexOf(p.id) !== -1;
+          const sel = roundState.selectedTermId === p.id;
+          const epa = p.epa_608 ? '<span class="badge epa">EPA 608</span>' : "";
+          return '<button type="button" class="match-card' + (matched ? " matched" : (sel ? " selected" : "")) + '" data-term-id="' + p.id + '"' + (matched ? " disabled" : "") + '>' +
+            '<span>' + (matched ? "✅ " : "") + esc(p.term) + '</span>' + epa + '</button>';
+        }).join("") + '</div>';
+
+      const rightHtml =
+        '<div class="match-col"><div class="match-col-head">2. Match Field Function / Rule</div>' +
+        roundState.shuffledClues.map(function (p) {
+          const matched = roundState.matchedIds.indexOf(p.id) !== -1;
+          const sel = roundState.selectedClueId === p.id;
+          return '<button type="button" class="match-card' + (matched ? " matched" : (sel ? " selected" : "")) + '" data-clue-id="' + p.id + '"' + (matched ? " disabled" : "") + '>' +
+            '<span>' + esc(p.clue) + '</span></button>';
+        }).join("") + '</div>';
+
+      grid.innerHTML = leftHtml + rightHtml;
+
+      const clearHost = document.getElementById("clearBannerHost");
+      if (roundState.cleared && !popupOpen) {
+        const curIdx = ROUNDS.findIndex(function (r) { return r.id === roundState.mode; });
+        const nextRound = ROUNDS[(curIdx + 1) % ROUNDS.length];
+        clearHost.innerHTML =
+          '<div class="clear-banner">' +
+            '<div><strong style="font-size:16px;">🎉 Round Cleared in ' + formatTime(roundState.elapsedSec) + '!</strong>' +
+            '<div style="font-size:13px;color:#d1fae5;">All ' + roundState.pairs.length + ' terms matched and reviewed.</div></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn" id="btnReplayRound">↺ Replay</button>' +
+              '<button type="button" class="btn emerald" id="btnNextRound">Next: ' + esc(nextRound.label) + ' &rarr;</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("btnReplayRound").addEventListener("click", function () { setupRound(roundState.mode); });
+        document.getElementById("btnNextRound").addEventListener("click", function () { setupRound(nextRound.id); });
+      } else {
+        clearHost.innerHTML = "";
+      }
+
+      grid.querySelectorAll("[data-term-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (popupOpen) return;
+          startTimerIfNeeded();
+          playTone("click");
+          const id = btn.getAttribute("data-term-id");
+          roundState.selectedTermId = roundState.selectedTermId === id ? null : id;
+          if (roundState.selectedTermId && roundState.selectedClueId) checkMatchAttempt();
+          else renderMatchGrid();
+        });
+      });
+
+      grid.querySelectorAll("[data-clue-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (popupOpen) return;
+          startTimerIfNeeded();
+          playTone("click");
+          const id = btn.getAttribute("data-clue-id");
+          roundState.selectedClueId = roundState.selectedClueId === id ? null : id;
+          if (roundState.selectedTermId && roundState.selectedClueId) checkMatchAttempt();
+          else renderMatchGrid();
+        });
+      });
+    }
+
+    function checkMatchAttempt() {
+      const tId = roundState.selectedTermId;
+      const cId = roundState.selectedClueId;
+      if (!tId || !cId) return;
+
+      if (tId === cId) {
+        const pair = roundState.pairs.find(function (p) { return p.id === tId; });
+        if (roundState.matchedIds.indexOf(tId) === -1) roundState.matchedIds.push(tId);
+        if (savedState.masteredIds.indexOf(tId) === -1) {
+          savedState.masteredIds.push(tId);
+          persistState();
+          updateMasteryUI();
+        }
+        roundState.streak++;
+        roundState.selectedTermId = null;
+        roundState.selectedClueId = null;
+        if (roundState.matchedIds.length === roundState.pairs.length) {
+          roundState.cleared = true;
+        }
+        playTone("match");
+        renderMatchGrid();
+        if (pair) openKnowledgePopup(pair);
+      } else {
+        playTone("wrong");
+        roundState.streak = 0;
+        const tBtn = document.querySelector('[data-term-id="' + tId + '"]');
+        const cBtn = document.querySelector('[data-clue-id="' + cId + '"]');
+        if (tBtn) tBtn.classList.add("flash-wrong");
+        if (cBtn) cBtn.classList.add("flash-wrong");
+        roundState.selectedTermId = null;
+        roundState.selectedClueId = null;
+        window.setTimeout(renderMatchGrid, 420);
+      }
+    }
+
+    function openKnowledgePopup(pair) {
+      popupOpen = true;
+      roundState.paused = true;
+      popupUnlockChimed = false;
+      const startedAt = performance.now();
+      popupLockedUntil = startedAt + MIN_LOCK_MS;
+
+      document.getElementById("popupUnitBadge").textContent = "Unit " + pair.unit + " • Ch. " + String(pair.ch).padStart(2, "0");
+      document.getElementById("popupEpaBadge").style.display = pair.epa_608 ? "inline-flex" : "none";
+      document.getElementById("popupCounterBadge").textContent = "Mastered: " + savedState.masteredIds.length + " / 50";
+      document.getElementById("popupTermTitle").textContent = pair.term;
+      document.getElementById("popupTakeaway").innerHTML = pair.takeaway_html;
+      document.getElementById("popupWhy").textContent = pair.why_it_matters;
+      document.getElementById("popupWatch").textContent = pair.watch_out;
+
+      const bar = document.getElementById("popupProgressBar");
+      const btn = document.getElementById("popupContinueBtn");
+      bar.style.width = "0%";
+      btn.disabled = true;
+
+      function updatePopupLock() {
+        const now = performance.now();
+        const elapsed = now - startedAt;
+        const remainingMs = Math.max(0, popupLockedUntil - now);
+        const pct = Math.min(100, (elapsed / MIN_LOCK_MS) * 100);
+        bar.style.width = pct.toFixed(1) + "%";
+
+        if (remainingMs > 0) {
+          const secsLeft = Math.ceil(remainingMs / 1000);
+          btn.disabled = true;
+          btn.textContent = "⏳ Read & Review — Continue in " + secsLeft + "s...";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "✅ Got It — Continue Matching";
+          if (!popupUnlockChimed) {
+            popupUnlockChimed = true;
+            playTone("unlock");
+          }
+          if (popupTickHandle) {
+            window.clearInterval(popupTickHandle);
+            popupTickHandle = null;
+          }
+        }
+      }
+
+      if (popupTickHandle) window.clearInterval(popupTickHandle);
+      updatePopupLock();
+      popupTickHandle = window.setInterval(updatePopupLock, 80);
+
+      document.getElementById("matchPopup").classList.add("open");
+    }
+
+    function closeKnowledgePopup() {
+      // Hard guard: impossible to close before 6.0 seconds elapse
+      if (!popupOpen || performance.now() < popupLockedUntil) return;
+      if (popupTickHandle) {
+        window.clearInterval(popupTickHandle);
+        popupTickHandle = null;
+      }
+      popupOpen = false;
+      roundState.paused = false;
+      document.getElementById("matchPopup").classList.remove("open");
+      renderMatchGrid();
+    }
+
+    document.getElementById("popupContinueBtn").addEventListener("click", closeKnowledgePopup);
+    document.getElementById("matchPopup").addEventListener("click", function (e) {
+      // Backdrop clicks do nothing while locked (and modal clicks do not propagate)
+      if (e.target === document.getElementById("matchPopup")) {
+        if (performance.now() >= popupLockedUntil) closeKnowledgePopup();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (popupOpen) {
+        if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (performance.now() >= popupLockedUntil && (e.key === "Enter" || e.key === " ")) {
+            closeKnowledgePopup();
+          }
+        }
+        return;
+      }
+      const fcPanel = document.getElementById("panel-cards");
+      if (fcPanel.classList.contains("active")) {
+        if (e.key === "ArrowRight") { fcIdx = (fcIdx + 1) % fcFiltered.length; fcFlipped = false; renderFlashcard(); }
+        else if (e.key === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderFlashcard(); }
+        else if (e.key === " ") { e.preventDefault(); fcFlipped = !fcFlipped; renderFlashcard(); }
+      }
+    });
+
+    document.getElementById("btnShuffleRound").addEventListener("click", function () {
+      if (popupOpen) return;
+      playTone("click");
+      setupRound(roundState.mode);
+    });
+
+    // === TAB 2: 50-ITEM STUDY GUIDE ===
+    let showAllNotes = false;
+    function renderStudyGuide() {
+      document.getElementById("sgWordBank").innerHTML =
+        '<div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase;margin-bottom:6px;">Scrambled Word Bank (All 50 Questions)</div>' +
+        DATA.word_bank.map(function (w) { return '<span class="wb-chip">' + esc(w) + '</span>'; }).join("");
+
+      const host = document.getElementById("sgHost");
+      host.innerHTML = DATA.units.map(function (u) {
+        const items = DATA.study_items.filter(function (s) { return s.unit === u.unit; });
+        const itemsHtml = items.map(function (s) {
+          let bIdx = 0;
+          const lineHtml = s.segments.map(function (seg) {
+            if (seg.t === "text") return esc(seg.v);
+            bIdx++;
+            const fid = "s" + s.num + "_b" + bIdx;
+            const val = savedState.sgInputs[fid] || "";
+            const isOk = val.trim().toLowerCase() === seg.v.trim().toLowerCase();
+            const wCh = Math.max(10, Math.min(34, seg.v.length + 3));
+            return '<input type="text" class="sg-input' + (isOk ? " ok" : "") + '" data-sg="' + fid + '" data-ans="' + esc(seg.v) + '" value="' + esc(val) + '" style="width:' + wCh + 'ch;" aria-label="Study Guide #' + s.num + ' blank ' + bIdx + '" />';
+          }).join("");
+
+          return '<div class="sg-item">' +
+            '<div><strong>' + s.num + '.</strong> ' + lineHtml +
+            ' <button type="button" class="btn" style="padding:2px 8px;font-size:11.5px;margin-left:6px;" data-learn="' + s.num + '">Field Tip</button></div>' +
+            '<div class="sg-learn-box' + (showAllNotes ? " open" : "") + '" id="learn_' + s.num + '">' +
+              '<strong>Answer(s):</strong> <span style="color:#fde68a;">' + esc(s.blanks.join(" / ")) + '</span><br>' +
+              '<strong>Field Insight:</strong> ' + esc(s.why_it_matters) +
+            '</div>' +
+          '</div>';
+        }).join("");
+        return '<div class="sg-unit-card"><h2>' + esc(u.title) + '</h2>' + itemsHtml + '</div>';
+      }).join("");
+
+      function updateSGCount() {
+        const allInputs = host.querySelectorAll("[data-sg]");
+        let okCount = 0;
+        allInputs.forEach(function (el) {
+          if (el.value.trim().toLowerCase() === el.getAttribute("data-ans").trim().toLowerCase()) okCount++;
+        });
+        document.getElementById("sgProgress").textContent = "Verified Blanks: " + okCount + " / " + allInputs.length;
+      }
+      updateSGCount();
+
+      host.querySelectorAll("[data-sg]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          const fid = inp.getAttribute("data-sg");
+          savedState.sgInputs[fid] = inp.value;
+          persistState();
+          const ok = inp.value.trim().toLowerCase() === inp.getAttribute("data-ans").trim().toLowerCase();
+          inp.classList.toggle("ok", ok);
+          updateSGCount();
+        });
+      });
+      host.querySelectorAll("[data-learn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const box = document.getElementById("learn_" + btn.getAttribute("data-learn"));
+          if (box) box.classList.toggle("open");
+        });
+      });
+    }
+
+    document.getElementById("btnToggleWB").addEventListener("click", function () {
+      const wb = document.getElementById("sgWordBank");
+      wb.style.display = wb.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("btnCheckAllSG").addEventListener("click", function () {
+      showAllNotes = !showAllNotes;
+      document.querySelectorAll(".sg-learn-box").forEach(function (b) { b.classList.toggle("open", showAllNotes); });
+    });
+    document.getElementById("btnClearSG").addEventListener("click", function () {
+      if (confirm("Clear all typed study guide blanks?")) {
+        savedState.sgInputs = {};
+        persistState();
+        renderStudyGuide();
+      }
+    });
+
+    // === TAB 3: FLASHCARDS ===
+    let fcFiltered = DATA.match_items.slice();
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    const fcFilterEl = document.getElementById("fcFilter");
+    DATA.units.forEach(function (u) {
+      const opt = document.createElement("option");
+      opt.value = String(u.unit);
+      opt.textContent = u.title;
+      fcFilterEl.appendChild(opt);
+    });
+
+    function renderFlashcard() {
+      if (!fcFiltered.length) return;
+      const item = fcFiltered[fcIdx];
+      document.getElementById("fcCounter").textContent = "Card " + (fcIdx + 1) + " / " + fcFiltered.length;
+      const card = document.getElementById("fcCard");
+      if (!fcFlipped) {
+        card.innerHTML =
+          '<div class="fc-face-lbl">Front &bull; Unit ' + item.unit + ' (Ch. ' + String(item.ch).padStart(2, "0") + ') &bull; Click or Press Space to Flip</div>' +
+          '<div class="fc-main">' + esc(item.term) + '</div>' +
+          '<div class="fc-body">' + esc(item.clue) + '</div>';
+      } else {
+        card.innerHTML =
+          '<div class="fc-face-lbl" style="color:#6ee7b7;">Back &bull; Field Knowledge &amp; Study Takeaway</div>' +
+          '<div class="takeaway-box">' + item.takeaway_html + '</div>' +
+          '<div class="fc-body" style="font-size:14.5px;margin-bottom:8px;"><strong>Why It Matters:</strong> ' + esc(item.why_it_matters) + '</div>' +
+          '<div class="fc-body" style="font-size:14px;color:#fcd34d;"><strong>Watch Out:</strong> ' + esc(item.watch_out) + '</div>';
+      }
+    }
+
+    fcFilterEl.addEventListener("change", function () {
+      const val = fcFilterEl.value;
+      fcFiltered = val === "ALL" ? DATA.match_items.slice() : DATA.match_items.filter(function (m) { return String(m.unit) === val; });
+      fcIdx = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fcCard").addEventListener("click", function () { fcFlipped = !fcFlipped; renderFlashcard(); });
+    document.getElementById("fcFlip").addEventListener("click", function () { fcFlipped = !fcFlipped; renderFlashcard(); });
+    document.getElementById("fcPrev").addEventListener("click", function () { fcIdx = (fcIdx - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fcNext").addEventListener("click", function () { fcIdx = (fcIdx + 1) % fcFiltered.length; fcFlipped = false; renderFlashcard(); });
+
+    // Boot
+    updateMasteryUI();
+    setupRound("U1");
+    renderStudyGuide();
+    renderFlashcard();
+  </script>
+</body>
+</html>

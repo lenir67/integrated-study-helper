@@ -201,13 +201,19 @@
     dom.matchStatus = document.getElementById('search-match-status');
     dom.vocabViewSwitch = document.getElementById('vocab-view-switch');
     dom.btnViewChapters = document.getElementById('btn-view-chapters');
+    dom.btnViewExams = document.getElementById('btn-view-exams');
     dom.btnViewVocab = document.getElementById('btn-view-vocab');
+    dom.filterToolbar = document.querySelector('#curriculum-section .filter-toolbar');
     dom.unitTabs = document.getElementById('unit-tabs');
     dom.chipEpa = document.getElementById('chip-epa608');
     dom.chipHandout = document.getElementById('chip-handout');
     dom.chipInProgress = document.getElementById('chip-inprogress');
     dom.chaptersGrid = document.getElementById('chapters-grid');
     dom.chaptersEmpty = document.getElementById('chapters-empty');
+    dom.examsExplorerPanel = document.getElementById('exams-explorer-panel');
+    dom.examsGrid = document.getElementById('exams-grid');
+    dom.examsEmpty = document.getElementById('exams-empty');
+    dom.btnResetExamFilters = document.getElementById('btn-reset-exam-filters');
     dom.resetFiltersBtn = document.getElementById('btn-reset-filters');
     dom.vocabExplorerPanel = document.getElementById('vocab-explorer-panel');
     dom.vocabChapterSelect = document.getElementById('vocab-chapter-select');
@@ -485,6 +491,7 @@
   function normalizeManifest(raw) {
     if (!raw || typeof raw !== 'object') return null;
     const featuredLabs = Array.isArray(raw.featured_labs) ? raw.featured_labs.slice() : [];
+    const exams = Array.isArray(raw.exams) ? raw.exams.slice() : [];
     const chapters = Array.isArray(raw.chapters)
       ? raw.chapters.slice().sort(function (a, b) {
           return (Number(a.chapter_num) || 0) - (Number(b.chapter_num) || 0);
@@ -498,6 +505,7 @@
       totals: raw.totals || {},
       units: units,
       featured_labs: featuredLabs,
+      exams: exams,
       chapters: chapters
     };
   }
@@ -507,6 +515,10 @@
     const parts = [m.generated_at_utc || ''];
     m.featured_labs.forEach(function (lab) {
       parts.push(String(lab.id) + ':' + String(lab.version || ''));
+    });
+    m.exams.forEach(function (ex) {
+      const hv = ex.handout && ex.handout.version ? ex.handout.version : '';
+      parts.push(String(ex.id) + ':' + String(ex.version || '') + ':' + String(hv));
     });
     m.chapters.forEach(function (ch) {
       const hv = ch.handout && ch.handout.version ? ch.handout.version : '';
@@ -534,13 +546,19 @@
     });
 
     normalized.featured_labs.forEach(function (lab) {
-      const entry = Object.assign({ isLab: true }, lab);
+      const entry = Object.assign({ isLab: true, isExam: false }, lab);
       state.moduleById.set(String(lab.id).toLowerCase(), entry);
       state.orderedModules.push(entry);
     });
 
+    normalized.exams.forEach(function (ex) {
+      const entry = Object.assign({ isLab: false, isExam: true }, ex);
+      state.moduleById.set(String(ex.id).toLowerCase(), entry);
+      state.orderedModules.push(entry);
+    });
+
     normalized.chapters.forEach(function (ch) {
-      const entry = Object.assign({ isLab: false }, ch);
+      const entry = Object.assign({ isLab: false, isExam: false }, ch);
       state.moduleById.set(String(ch.id).toLowerCase(), entry);
       state.orderedModules.push(entry);
     });
@@ -744,6 +762,8 @@
     const parts = [
       entry.id || '',
       entry.chapter_code || '',
+      entry.term_badge || '',
+      entry.chapters_covered || '',
       entry.title || '',
       entry.subtitle || '',
       entry.badge || '',
@@ -777,7 +797,7 @@
 
     // Handle explicit chapter patterns like "11", "ch11", "ch 11", "chapter 11"
     const chPrefixMatch = q.match(/^(ch(?:apter)?\s*)?0*(\d{1,2})$/i);
-    if (chPrefixMatch && !entry.isLab) {
+    if (chPrefixMatch && !entry.isLab && !entry.isExam) {
       const hasPrefix = Boolean(chPrefixMatch[1]);
       const targetNum = Number(chPrefixMatch[2]);
       if (entry.chapter_num === targetNum) {
@@ -1048,16 +1068,16 @@
       });
     }
 
-    const isVocabView = state.curriculumView === 'vocab';
-    if (!isVocabView && dom.matchStatus) {
+    const isChapterView = state.curriculumView === 'chapters';
+    if (isChapterView && dom.matchStatus) {
       dom.matchStatus.textContent = matched.length + ' of ' + chapters.length + ' chapters';
     }
 
-    if (dom.chaptersGrid) dom.chaptersGrid.classList.toggle('hidden', isVocabView);
+    if (dom.chaptersGrid) dom.chaptersGrid.classList.toggle('hidden', !isChapterView);
 
     if (matched.length === 0) {
       dom.chaptersGrid.innerHTML = '';
-      if (dom.chaptersEmpty) dom.chaptersEmpty.classList.toggle('hidden', isVocabView);
+      if (dom.chaptersEmpty) dom.chaptersEmpty.classList.toggle('hidden', !isChapterView);
       return;
     }
 
@@ -1180,25 +1200,118 @@
     }
   }
 
+  function renderExamsGrid() {
+    if (!state.manifest) return;
+    const exams = Array.isArray(state.manifest.exams) ? state.manifest.exams : [];
+    if (dom.btnViewExams) {
+      dom.btnViewExams.textContent = '🎓 Quarter / Semester Exams (' + exams.length + ')';
+    }
+    if (!dom.examsGrid) return;
+
+    const q = state.filters.search;
+    const matched = exams.filter(function (ex) {
+      return matchesEntrySearch(Object.assign({ isLab: false, isExam: true }, ex), q).match;
+    });
+
+    const isExamsView = state.curriculumView === 'exams';
+    if (isExamsView && dom.matchStatus) {
+      dom.matchStatus.textContent = matched.length + ' of ' + exams.length + ' exam guide' + (exams.length === 1 ? '' : 's');
+    }
+
+    if (matched.length === 0) {
+      dom.examsGrid.innerHTML = '';
+      if (dom.examsEmpty) dom.examsEmpty.classList.remove('hidden');
+      return;
+    }
+
+    if (dom.examsEmpty) dom.examsEmpty.classList.add('hidden');
+
+    dom.examsGrid.innerHTML = matched.map(function (ex) {
+      const prog = readModuleProgress(ex.storage_key);
+      const studyTotal = Math.max(0, Number(ex.study_item_count) || 0);
+      const masteredCount = prog.masteredIds.length;
+      const pct = studyTotal > 0 ? Math.min(100, Math.max(0, Math.round((masteredCount / studyTotal) * 100))) : 0;
+
+      const handoutBtn = ex.handout
+        ? '<button type="button" class="btn-secondary" data-nav-id="' + escapeHtml(ex.id) + '" data-nav-query="handout=1" title="Open Student Worksheet: ' + escapeHtml(ex.handout.title || 'Student Worksheet') + '">📄 Worksheet</button>'
+        : '';
+
+      return (
+        '<article class="chapter-card" data-nav-id="' + escapeHtml(ex.id) + '">' +
+          '<div class="chapter-top">' +
+            '<div class="chapter-badges-left">' +
+              '<span class="exam-term-pill">' + escapeHtml(ex.term_badge || 'Semester Exam') + '</span>' +
+              '<span class="engine-pill">' + escapeHtml(ex.chapters_covered || 'Comprehensive') + '</span>' +
+            '</div>' +
+            '<div class="chapter-badges-right">' +
+              '<span class="exam-popup-pill" title="Mandatory 6-second knowledge popup after each match">⏱️ ' + (Number(ex.popup_lock_sec) || 6) + 's Popups</span>' +
+              (Number(ex.epa_608_count) > 0 ? '<span class="tag-608">🛡️ 608</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<h3 class="chapter-title">' + escapeHtml(ex.title) + '</h3>' +
+          (ex.subtitle ? '<p class="lab-subtitle" style="margin:0;font-size:13px;">' + escapeHtml(ex.subtitle) + '</p>' : '') +
+          '<div class="chapter-stats">' +
+            '<span>' + studyTotal + ' Study Items</span>' +
+            '<span>•</span>' +
+            '<span>' + (Number(ex.exam_question_count) || 0) + ' Exam Qs</span>' +
+            '<span>•</span>' +
+            '<span>' + (Number(ex.unit_count) || 0) + ' Units</span>' +
+            '<span>•</span>' +
+            '<span>3 Modes (Match / Guide / Cards)</span>' +
+          '</div>' +
+          '<div class="chapter-progress">' +
+            '<div class="progress-meta">' +
+              '<span class="progress-pct">' + masteredCount + ' / ' + studyTotal + ' mastered (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>' +
+          '<div class="chapter-footer">' +
+            '<button type="button" class="btn-primary" data-nav-id="' + escapeHtml(ex.id) + '">Open Matching &amp; Study Guide →</button>' +
+            handoutBtn +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
   function setCurriculumView(view) {
-    const isVocab = view === 'vocab';
-    state.curriculumView = isVocab ? 'vocab' : 'chapters';
+    const mode = (view === 'vocab' || view === 'exams') ? view : 'chapters';
+    state.curriculumView = mode;
+    const isChapters = mode === 'chapters';
+    const isExams = mode === 'exams';
+    const isVocab = mode === 'vocab';
+
     if (dom.btnViewChapters) {
-      dom.btnViewChapters.classList.toggle('active', !isVocab);
-      dom.btnViewChapters.setAttribute('aria-pressed', String(!isVocab));
+      dom.btnViewChapters.classList.toggle('active', isChapters);
+      dom.btnViewChapters.setAttribute('aria-pressed', String(isChapters));
+    }
+    if (dom.btnViewExams) {
+      dom.btnViewExams.classList.toggle('active', isExams);
+      dom.btnViewExams.setAttribute('aria-pressed', String(isExams));
     }
     if (dom.btnViewVocab) {
       dom.btnViewVocab.classList.toggle('active', isVocab);
       dom.btnViewVocab.setAttribute('aria-pressed', String(isVocab));
     }
+    if (dom.filterToolbar) {
+      dom.filterToolbar.classList.toggle('hidden', isExams);
+    }
+    if (dom.examsExplorerPanel) {
+      dom.examsExplorerPanel.classList.toggle('hidden', !isExams);
+    }
     if (dom.vocabExplorerPanel) {
       dom.vocabExplorerPanel.classList.toggle('hidden', !isVocab);
     }
+
     if (isVocab) {
       if (dom.chaptersGrid) dom.chaptersGrid.classList.add('hidden');
       if (dom.chaptersEmpty) dom.chaptersEmpty.classList.add('hidden');
       syncVocabControlButtons();
       renderVocabExplorer();
+    } else if (isExams) {
+      if (dom.chaptersGrid) dom.chaptersGrid.classList.add('hidden');
+      if (dom.chaptersEmpty) dom.chaptersEmpty.classList.add('hidden');
+      renderExamsGrid();
     } else {
       renderChaptersGrid();
     }
@@ -1433,6 +1546,7 @@
     renderFeaturedLabs();
     renderUnitTabs();
     renderChaptersGrid();
+    renderExamsGrid();
     renderVocabExplorer();
   }
 
@@ -1443,7 +1557,14 @@
     renderUnitTabs();
     syncVocabControlButtons();
     renderChaptersGrid();
+    renderExamsGrid();
     renderVocabExplorer();
+    if (dom.filterToolbar) {
+      dom.filterToolbar.classList.toggle('hidden', state.curriculumView === 'exams');
+    }
+    if (dom.examsExplorerPanel) {
+      dom.examsExplorerPanel.classList.toggle('hidden', state.curriculumView !== 'exams');
+    }
     if (dom.vocabExplorerPanel) {
       dom.vocabExplorerPanel.classList.toggle('hidden', state.curriculumView !== 'vocab');
     }
@@ -1463,6 +1584,16 @@
         '<optgroup label="Certification &amp; Interactive Labs">' +
           m.featured_labs.map(function (lab) {
             return '<option value="' + escapeHtml(lab.id) + '">' + escapeHtml((lab.icon ? lab.icon + ' ' : '') + lab.title) + '</option>';
+          }).join('') +
+        '</optgroup>'
+      );
+    }
+
+    if (Array.isArray(m.exams) && m.exams.length) {
+      groups.push(
+        '<optgroup label="Quarter &amp; Semester Exams">' +
+          m.exams.map(function (ex) {
+            return '<option value="' + escapeHtml(ex.id) + '">' + escapeHtml('🎓 ' + (ex.term_badge ? ex.term_badge + ' — ' : '') + ex.title) + '</option>';
           }).join('') +
         '</optgroup>'
       );
@@ -1831,6 +1962,7 @@
         updateSearchClearState();
         renderFeaturedLabs();
         renderChaptersGrid();
+        renderExamsGrid();
         renderVocabExplorer();
       });
 
@@ -1930,6 +2062,10 @@
 
     if (dom.btnResetVocabFilters) {
       dom.btnResetVocabFilters.addEventListener('click', resetAllCurriculumFilters);
+    }
+
+    if (dom.btnResetExamFilters) {
+      dom.btnResetExamFilters.addEventListener('click', resetAllCurriculumFilters);
     }
 
     if (dom.vocabViewSwitch) {
@@ -2141,6 +2277,7 @@
         renderTelemetry();
         renderFeaturedLabs();
         renderChaptersGrid();
+        renderExamsGrid();
         renderVocabExplorer();
       }
     });
@@ -2150,6 +2287,7 @@
         renderTelemetry();
         renderFeaturedLabs();
         renderChaptersGrid();
+        renderExamsGrid();
         renderVocabExplorer();
       }
     });
@@ -2171,6 +2309,7 @@
           renderTelemetry();
           renderFeaturedLabs();
           renderChaptersGrid();
+          renderExamsGrid();
           renderVocabExplorer();
         }
       }
@@ -2190,6 +2329,7 @@
     updateSearchClearState();
     renderFeaturedLabs();
     renderChaptersGrid();
+    renderExamsGrid();
     renderVocabExplorer();
   }
 

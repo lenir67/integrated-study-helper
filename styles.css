@@ -1178,6 +1178,63 @@ html.theme-light .view-switch-btn.active {
   gap: 16px;
 }
 
+.exams-explorer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exams-intro-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold, #fbbf24);
+}
+
+.exams-intro-banner strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.exams-intro-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.exam-term-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+html.theme-light .exam-term-pill {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #b45309;
+}
+
+.exam-popup-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+}
+
 .vocab-controls-bar {
   display: flex;
   align-items: center;
